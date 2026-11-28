@@ -62,6 +62,7 @@ Popular and emerging LoRA / PEFT adapters and fine-tunes for AI audio, speech, a
 - [SAILResearch](https://github.com/SAILResearch/awesome-foundation-model-leaderboards?tab=readme-ov-file#audio): A list of audio model ranking from Sail Research
 - [HEAR](https://hearbenchmark.com/hear-leaderboard.html): Holistic Evaluation of Audio Representations
 - [MSEB](https://research.google/blog/from-waveforms-to-wisdom-the-new-benchmark-for-auditory-intelligence/): The Massive Sound Embedding Benchmark (MSEB) from Google Research
+- [state-of-open-audio](https://huggingface.co/spaces/eustlb/state-of-open-audio): The State of Open Source Audio — open audio models across 7 tasks, and who ships them
 
 ## Dataset
 
