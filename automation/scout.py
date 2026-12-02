@@ -20,7 +20,7 @@ from pathlib import Path
 
 # --- v1 locked config (keep in sync with automation/SPEC.md) ---
 
-MAX_QUERIES = 11
+MAX_QUERIES = 13
 MAX_RESULTS_PER_QUERY = 10
 MAX_CANDIDATES = 30
 MIN_STARS = 10
@@ -28,7 +28,7 @@ RECENCY_DAYS = 90
 HIGH_QUALITY_THRESHOLD = 55
 KEEP_THRESHOLD = 70  # PR body: Keep (≥70) vs Review (55–69)
 PR_THRESHOLD = 1
-MAX_PR_ENTRIES = 10
+MAX_PR_ENTRIES = 12
 MAX_PER_SECTION = 3  # max entries per Domain > Subsection in one PR
 # Reserve PR slots for Audio|Music|Speech > Model (latest open-source models task).
 MIN_MODEL_PR_SLOTS = 2
@@ -40,6 +40,9 @@ MIN_PIPELINE_SCORE = 8  # chain / multi-capability floor for Pipelines routing
 # Reserve PR slots for LoRA > Applications (popular/emerging audio LoRAs).
 MIN_LORA_PR_SLOTS = 2
 MIN_LORA_SCORE = 6
+# Reserve PR slots for Local > Model (on-device / macOS / resource-constrained).
+MIN_LOCAL_PR_SLOTS = 2
+MIN_LOCAL_SCORE = 8
 MIN_DESCRIPTION_LEN = 15  # skip empty / placeholder descriptions
 BOT_BRANCH_PREFIX = "bot/daily-candidates-"
 README_PATH = Path("README.md")
@@ -180,6 +183,56 @@ LORA_AUDIO_CONTEXT: list[tuple[str, int]] = [
     ("sound effect", 4),
     ("foley", 4),
     ("singing", 3),
+]
+
+# Local / on-device models for resource-constrained hardware (macOS, MLX, laptop).
+LOCAL_DOMAIN = "Local"
+LOCAL_SECTION = (LOCAL_DOMAIN, "Model")
+LOCAL_RUN_SIGNALS: list[tuple[str, int]] = [
+    ("mlx", 7),
+    ("apple silicon", 7),
+    ("apple-silicon", 7),
+    ("coreml", 6),
+    ("apple metal", 5),
+    ("metal gpu", 5),
+    ("macos", 5),
+    ("mac os", 5),
+    ("on-device", 6),
+    ("on device", 6),
+    ("edge device", 5),
+    ("run locally", 6),
+    ("runs locally", 6),
+    ("local inference", 6),
+    ("local-first", 5),
+    ("offline", 4),
+    ("no gpu", 5),
+    ("cpu-only", 5),
+    ("cpu only", 5),
+    ("consumer gpu", 5),
+    ("laptop", 4),
+    ("quantized", 4),
+    ("gguf", 5),
+    ("whisper.cpp", 6),
+    ("llama.cpp", 3),
+    ("ollama", 3),
+]
+LOCAL_MODALITY_SIGNALS: list[tuple[str, int]] = [
+    ("audio", 3),
+    ("speech", 3),
+    ("music", 3),
+    ("voice", 3),
+    ("whisper", 4),
+    ("tts", 4),
+    ("asr", 4),
+    ("text-to-speech", 4),
+    ("speech-to-text", 4),
+    ("multimodal", 5),
+    ("audio-visual", 5),
+    ("audiovisual", 5),
+    ("video", 3),
+    ("text-to-video", 4),
+    ("speech + vision", 5),
+    ("vision-language-audio", 5),
 ]
 
 FRIENDLY_LICENSES = {
@@ -369,6 +422,7 @@ NOTABLE_ORGS = {
 #   Commercial OK > Model        (featured demos; all licenses labeled)
 #   Pipelines > Applications     (AI audio pipelines: speech/music/film/gaming/…)
 #   LoRA > Applications          (popular/emerging audio LoRA / PEFT adapters)
+#   Local > Model                (on-device / macOS / MLX / resource-constrained)
 #   Audio  > Benchmark | Dataset | Annotation | Model | Security | Framework
 #   Music  > Model | Benchmark | Analysis | Production | Generation
 #   Speech > Model | Benchmark | Recognition | Production | Synthesis
@@ -385,6 +439,7 @@ MIN_MODEL_SECTION_SCORE = 6
 
 # Hard rejects: generic / off-list products that match loose search terms.
 # Matched against name + description + topics (same blob as categorization).
+# Note: gguf / ollama are allowed — Local band targets on-device inference.
 NEGATIVE_KEYWORDS: list[str] = [
     "discord bot",
     "telegram bot",
@@ -399,8 +454,6 @@ NEGATIVE_KEYWORDS: list[str] = [
     "vscode extension",
     "chrome extension",
     "clipboard",
-    "gguf",
-    "ollama",
     "party game",
     "music quiz",
     "home assistant",
@@ -413,7 +466,7 @@ NEGATIVE_KEYWORDS: list[str] = [
 
 # Bonus when GitHub topics include these (cleaner signal than free-text).
 # Confidence bonus when GitHub topics match curated tags (includes industry
-# conference surface + pipeline/LoRA extras).
+# conference surface + pipeline/LoRA/Local extras).
 TOPIC_BONUS: set[str] = set(AUDIO_INDUSTRY_CONFERENCE_TOPICS) | {
     "pretrained-model",
     "voice-agent",
@@ -423,6 +476,11 @@ TOPIC_BONUS: set[str] = set(AUDIO_INDUSTRY_CONFERENCE_TOPICS) | {
     "pipecat",
     "lora",
     "peft",
+    "mlx",
+    "apple-silicon",
+    "on-device",
+    "gguf",
+    "coreml",
 }
 
 # Ideal applications for the latest-models task (soft preference, not a hard filter).
@@ -872,6 +930,14 @@ def format_license_annotation(spdx: str | None, tier: str) -> str:
     return f"unknown · {tier_label}"
 
 
+_FEATURED_DOMAINS = {
+    COMMERCIAL_OK_DOMAIN,
+    PIPELINES_DOMAIN,
+    LORA_DOMAIN,
+    LOCAL_DOMAIN,
+}
+
+
 def should_route_commercial_ok(
     category: tuple[str, str],
     topics: list[str] | set[str],
@@ -883,7 +949,7 @@ def should_route_commercial_ok(
     `tier` is kept for call-site compatibility and labeling.
     """
     del tier  # labeling only — do not filter Commercial OK by license
-    if category[0] in {COMMERCIAL_OK_DOMAIN, PIPELINES_DOMAIN, LORA_DOMAIN}:
+    if category[0] in _FEATURED_DOMAINS:
         return False
     if category[1] == "Model":
         return True
@@ -923,7 +989,7 @@ def should_route_pipeline(
     category: tuple[str, str],
 ) -> bool:
     """Route AI audio pipeline apps into Pipelines > Applications."""
-    if category[0] in {COMMERCIAL_OK_DOMAIN, PIPELINES_DOMAIN, LORA_DOMAIN}:
+    if category[0] in _FEATURED_DOMAINS:
         return False
     # Single foundation/pretrained models stay in Model / Commercial OK bands.
     if category[1] == "Model" and category[0] in {"Audio", "Music", "Speech"}:
@@ -964,10 +1030,146 @@ def should_route_lora(
     category: tuple[str, str],
 ) -> bool:
     """Route audio LoRA / PEFT adapters into LoRA > Applications."""
-    if category[0] in {COMMERCIAL_OK_DOMAIN, PIPELINES_DOMAIN, LORA_DOMAIN}:
+    if category[0] in _FEATURED_DOMAINS:
         return False
     score, _ = lora_score(full_name, description, topics)
     return score >= MIN_LORA_SCORE
+
+
+def local_run_score(
+    full_name: str,
+    description: str,
+    topics: list[str] | set[str],
+) -> tuple[int, list[str]]:
+    """Score on-device / local / resource-constrained run signals + modality."""
+    topic_str = " ".join(topics)
+    blob = f"{full_name} {description} {topic_str}".lower()
+    run_pts, _ = _weighted_score(blob, LOCAL_RUN_SIGNALS)
+    mod_pts, _ = _weighted_score(blob, LOCAL_MODALITY_SIGNALS)
+    labels: list[str] = [
+        phrase
+        for phrase, _weight in LOCAL_RUN_SIGNALS
+        if _phrase_matches(blob, phrase)
+    ]
+    if mod_pts > 0:
+        labels.append("A/V modality")
+    # Require both local-run intent and audio/video/multimodal context.
+    if run_pts <= 0 or mod_pts <= 0:
+        return 0, labels
+    return run_pts + min(6, mod_pts), labels
+
+
+def should_route_local(
+    full_name: str,
+    description: str,
+    topics: list[str] | set[str],
+    category: tuple[str, str],
+) -> bool:
+    """Route on-device / macOS / MLX-friendly models into Local > Model."""
+    if category[0] in _FEATURED_DOMAINS:
+        return False
+    score, _ = local_run_score(full_name, description, topics)
+    return score >= MIN_LOCAL_SCORE
+
+
+def infer_local_hw(
+    full_name: str,
+    description: str,
+    topics: list[str] | set[str] | None = None,
+) -> dict[str, str]:
+    """Heuristic HW/OS/accel hints from name + description + topics.
+
+    Rule-based only (no README fetch). Unknown fields stay explicit so
+    maintainers verify against the repo README.
+    """
+    topic_str = " ".join(topics or [])
+    blob = f"{full_name} {description} {topic_str}".lower()
+
+    has_mlx = any(
+        _phrase_matches(blob, p)
+        for p in (
+            "mlx",
+            "apple silicon",
+            "apple-silicon",
+            "apple metal",
+            "metal gpu",
+            "coreml",
+        )
+    )
+    has_cuda = any(
+        _phrase_matches(blob, p) for p in ("cuda", "nvidia", "gpu required")
+    )
+    has_cpu = any(
+        _phrase_matches(blob, p) for p in ("cpu-only", "cpu only", "no gpu")
+    )
+    if has_mlx and has_cuda:
+        accel = "MLX + CUDA"
+    elif has_mlx:
+        accel = "MLX"
+    elif has_cuda and not has_cpu:
+        accel = "CUDA"
+    elif has_cpu:
+        accel = "CPU"
+    elif _phrase_matches(blob, "gguf") or _phrase_matches(blob, "quantized"):
+        accel = "CPU/quantized"
+    else:
+        accel = "unknown"
+
+    os_bits: list[str] = []
+    if any(
+        _phrase_matches(blob, p)
+        for p in ("macos", "mac os", "osx", "apple silicon", "apple-silicon", "mlx")
+    ):
+        os_bits.append("macOS")
+    if _phrase_matches(blob, "linux") or _phrase_matches(blob, "ubuntu"):
+        os_bits.append("Linux")
+    if _phrase_matches(blob, "windows"):
+        os_bits.append("Windows")
+    if _phrase_matches(blob, "cross-platform") or _phrase_matches(
+        blob, "cross platform"
+    ):
+        os_compat = "cross-platform"
+    elif os_bits:
+        os_compat = " / ".join(os_bits)
+    else:
+        os_compat = "unknown"
+
+    ram = "unknown"
+    ram_match = re.search(
+        r"(\d+)\s*gb(?:\s*(?:of\s+)?)?(?:ram|memory|vram|unified)?",
+        blob,
+    )
+    if ram_match:
+        ram = f"{ram_match.group(1)}GB+"
+
+    disk = "unknown"
+    disk_match = re.search(
+        r"(\d+)\s*gb(?:\s*(?:of\s+)?)?(?:disk|storage|download|weights?|model size)",
+        blob,
+    )
+    if disk_match:
+        disk = f"~{disk_match.group(1)}GB"
+
+    min_bits: list[str] = []
+    if has_mlx or _phrase_matches(blob, "apple silicon"):
+        min_bits.append("Apple Silicon")
+    if has_cuda:
+        min_bits.append("NVIDIA GPU")
+    if has_cpu or accel.startswith("CPU"):
+        min_bits.append("CPU OK")
+    if ram != "unknown":
+        min_bits.append(ram)
+    if _phrase_matches(blob, "laptop") or _phrase_matches(blob, "consumer gpu"):
+        min_bits.append("laptop/consumer")
+    min_hw = ", ".join(min_bits) if min_bits else "see README"
+
+    return {
+        "accel": accel,
+        "os": os_compat,
+        "min_hw": min_hw,
+        "ram": ram,
+        "disk": disk,
+    }
 
 
 def search_repositories(query: str) -> list[dict]:
@@ -1211,6 +1413,29 @@ def score_repo(
             score += 3
             reasons.append("emerging + popular")
 
+    # Local: on-device / macOS / MLX / resource-constrained A/V models.
+    if category == LOCAL_SECTION:
+        local_pts, local_labels = local_run_score(
+            repo.get("full_name") or "",
+            description,
+            topics,
+        )
+        if local_pts >= MIN_LOCAL_SCORE:
+            score += min(10, 4 + local_pts // 2)
+            reasons.append(
+                f"local/on-device ({', '.join(local_labels[:3]) or 'signals'})"
+            )
+        hw = infer_local_hw(repo.get("full_name") or "", description, topics)
+        if hw["accel"] in {"MLX", "MLX + CUDA", "CPU", "CPU/quantized"}:
+            score += 3
+            reasons.append(f"accel ({hw['accel']})")
+        if "macOS" in hw["os"]:
+            score += 2
+            reasons.append("macOS signal")
+        if stars >= 30 and pushed_at >= recency_cutoff:
+            score += 3
+            reasons.append("emerging + popular")
+
     score = min(score, 100)
     rationale = "; ".join(reasons) if reasons else "matched search filters"
     return score, rationale
@@ -1232,11 +1457,16 @@ def _is_pipeline_candidate(c: Candidate) -> bool:
 
 def _is_model_candidate(c: Candidate) -> bool:
     """Audio|Music|Speech > Model (excludes featured bands)."""
-    return c.category[1] == "Model" and c.category[0] not in {
-        COMMERCIAL_OK_DOMAIN,
-        PIPELINES_DOMAIN,
-        LORA_DOMAIN,
-    }
+    return c.category[1] == "Model" and c.category[0] not in _FEATURED_DOMAINS
+
+
+def _is_local_candidate(c: Candidate) -> bool:
+    return c.category == LOCAL_SECTION
+
+
+def _local_rank_score(c: Candidate) -> int:
+    score, _ = local_run_score(c.full_name, c.description, [])
+    return score
 
 
 def _production_app_score(c: Candidate) -> int:
@@ -1276,9 +1506,10 @@ def _lora_rank_score(c: Candidate) -> int:
 def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidate]:
     """Rank by ToC fit, then confidence; cap per README section.
 
-    Reserves Commercial OK, Pipelines, LoRA, then Audio|Music|Speech > Model.
-    Prefer popular + recent for pipelines/LoRA/models; soft-prefer MIT/Apache
-    for Commercial OK (all license tiers labeled).
+    Reserves Commercial OK, Pipelines, LoRA, Local, then
+    Audio|Music|Speech > Model. Prefer popular + recent for
+    pipelines/LoRA/Local/models; soft-prefer MIT/Apache for Commercial OK
+    (all license tiers labeled).
     """
     ranked = sorted(
         candidates,
@@ -1308,6 +1539,15 @@ def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidat
             -c.stars,
             -c.pushed_at.timestamp(),
             -_lora_rank_score(c),
+            -c.confidence,
+        ),
+    )
+    locals_ = sorted(
+        [c for c in ranked if _is_local_candidate(c)],
+        key=lambda c: (
+            -c.stars,
+            -c.pushed_at.timestamp(),
+            -_local_rank_score(c),
             -c.confidence,
         ),
     )
@@ -1367,7 +1607,15 @@ def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidat
         if try_add(c):
             lora_added += 1
 
-    # 4) Seed Audio|Music|Speech > Model band.
+    # 4) Seed Local (on-device / macOS / MLX / resource-constrained).
+    local_added = 0
+    for c in locals_:
+        if local_added >= MIN_LOCAL_PR_SLOTS:
+            break
+        if try_add(c):
+            local_added += 1
+
+    # 5) Seed Audio|Music|Speech > Model band.
     model_added = 0
     for c in models:
         if model_added >= MIN_MODEL_PR_SLOTS:
@@ -1375,13 +1623,13 @@ def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidat
         if try_add(c):
             model_added += 1
 
-    # 5) Fill remaining slots with the overall ranked list.
+    # 6) Fill remaining slots with the overall ranked list.
     for c in ranked:
         if len(selected) >= MAX_PR_ENTRIES:
             break
         try_add(c)
 
-    # Order: Commercial OK → Pipelines → LoRA → ToC models → others.
+    # Order: Commercial OK → Pipelines → LoRA → Local → ToC models → others.
     def _band(c: Candidate) -> int:
         if _is_commercial_ok_candidate(c):
             return 0
@@ -1389,16 +1637,18 @@ def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidat
             return 1
         if _is_lora_candidate(c):
             return 2
-        if _is_model_candidate(c):
+        if _is_local_candidate(c):
             return 3
-        return 4
+        if _is_model_candidate(c):
+            return 4
+        return 5
 
     selected.sort(
         key=lambda c: (
             _band(c),
             _preferred_license_rank(c) if _is_commercial_ok_candidate(c) else 0,
-            -c.stars if _band(c) <= 3 else 0,
-            -c.pushed_at.timestamp() if _band(c) <= 3 else 0,
+            -c.stars if _band(c) <= 4 else 0,
+            -c.pushed_at.timestamp() if _band(c) <= 4 else 0,
             -c.category_score,
             -c.confidence,
             -c.stars,
@@ -1476,12 +1726,15 @@ def collect_candidates(existing: set[str], rejected: set[str], stats: RunStats) 
 
             spdx = repo_license_spdx(repo)
             tier = license_tier(spdx)
-            # Featured bands: Pipelines → LoRA → Commercial OK (all licenses labeled).
+            # Featured bands: Pipelines → LoRA → Local → Commercial OK.
             if should_route_pipeline(full_name, description, topics, category):
                 category = PIPELINES_SECTION
                 category_score = max(category_score, MIN_CATEGORY_SCORE)
             elif should_route_lora(full_name, description, topics, category):
                 category = LORA_SECTION
+                category_score = max(category_score, MIN_CATEGORY_SCORE)
+            elif should_route_local(full_name, description, topics, category):
+                category = LOCAL_SECTION
                 category_score = max(category_score, MIN_CATEGORY_SCORE)
             elif should_route_commercial_ok(category, topics, tier):
                 category = COMMERCIAL_OK_SECTION
@@ -1528,6 +1781,13 @@ def format_readme_line(candidate: Candidate) -> str:
         ann = format_license_annotation(
             candidate.license_spdx, candidate.license_tier
         )
+        return f"- [{name}]({candidate.html_url}) ({ann}): {desc}"
+    if _is_local_candidate(candidate):
+        hw = infer_local_hw(candidate.full_name, candidate.description)
+        bits = [hw["accel"], hw["os"]]
+        if hw["ram"] != "unknown":
+            bits.append(hw["ram"])
+        ann = " · ".join(bits)
         return f"- [{name}]({candidate.html_url}) ({ann}): {desc}"
     return f"- [{name}]({candidate.html_url}): {desc}"
 
@@ -1632,6 +1892,14 @@ def build_pr_body(run_date: str, stats: RunStats, candidates: list[Candidate]) -
             -_lora_rank_score(c),
         ),
     )
+    locals_ = sorted(
+        [c for c in candidates if _is_local_candidate(c)],
+        key=lambda c: (
+            -c.stars,
+            -c.pushed_at.timestamp(),
+            -_local_rank_score(c),
+        ),
+    )
     models = _sort_models_latest_popular(
         [c for c in candidates if _is_model_candidate(c)]
     )
@@ -1642,6 +1910,7 @@ def build_pr_body(run_date: str, stats: RunStats, candidates: list[Candidate]) -
         if not _is_commercial_ok_candidate(c)
         and not _is_pipeline_candidate(c)
         and not _is_lora_candidate(c)
+        and not _is_local_candidate(c)
         and not _is_model_candidate(c)
     ]
     keep = [c for c in others if c.confidence >= KEEP_THRESHOLD]
@@ -1658,6 +1927,8 @@ def build_pr_body(run_date: str, stats: RunStats, candidates: list[Candidate]) -
         f"(reserved up to {MIN_PIPELINE_PR_SLOTS})",
         f"- LoRA (audio adapters): {len(loras)} "
         f"(reserved up to {MIN_LORA_PR_SLOTS})",
+        f"- Local (on-device / macOS / MLX): {len(locals_)} "
+        f"(reserved up to {MIN_LOCAL_PR_SLOTS})",
         f"- Latest & popular models (Audio|Music|Speech > Model): {len(models)} "
         f"(reserved up to {MIN_MODEL_PR_SLOTS})",
         f"- Keep (≥{KEEP_THRESHOLD}): {len(keep)} · Review ({HIGH_QUALITY_THRESHOLD}–{KEEP_THRESHOLD - 1}): {len(review)}",
@@ -1769,6 +2040,36 @@ def build_pr_body(run_date: str, stats: RunStats, candidates: list[Candidate]) -
                 f"| [{c.full_name}]({c.html_url}) | {c.stars} | "
                 f"{c.pushed_at.date().isoformat()} | {c.confidence} | "
                 f"{_md_cell(c.description)} |"
+            )
+        lines.append("")
+
+    lines.extend(
+        [
+            "## Local — on-device / macOS / resource-constrained",
+            "",
+            "AI **audio / video / multimodal** models and runtimes feasible on "
+            "**local** hardware (no cloud farm): macOS, Apple Silicon / **MLX**, "
+            "CPU/quantized, consumer GPU. HW fields are **heuristic** from the "
+            "GitHub description/topics — verify against each repo README. Ordered "
+            "by **stars** then **last push**.",
+            "",
+        ]
+    )
+    if not locals_:
+        lines.extend(["_None in this run._", ""])
+    else:
+        lines.extend(
+            [
+                "| Repo | Stars | Accel | OS | Min HW | RAM | Disk | Description |",
+                "|------|------:|-------|----|--------|-----|------|-------------|",
+            ]
+        )
+        for c in locals_:
+            hw = infer_local_hw(c.full_name, c.description)
+            lines.append(
+                f"| [{c.full_name}]({c.html_url}) | {c.stars} | "
+                f"{hw['accel']} | {hw['os']} | {_md_cell(hw['min_hw'], 40)} | "
+                f"{hw['ram']} | {hw['disk']} | {_md_cell(c.description)} |"
             )
         lines.append("")
 
