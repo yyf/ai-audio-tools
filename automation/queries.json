@@ -6,6 +6,8 @@
   "(\"voice agent\" OR \"audio pipeline\" OR \"speech pipeline\" OR \"music pipeline\" OR pipecat OR \"multi-model\" OR orchestration) (audio OR speech OR voice OR music OR tts OR asr) stars:>10",
   "(\"music production\" OR \"music creation\" OR \"sound production\" OR \"sound design\" OR \"film audio\" OR \"game audio\" OR realtime OR \"real-time\" OR \"meeting transcription\") (audio OR speech OR music OR pipeline OR agent OR studio) stars:>10",
   "(lora OR peft OR \"low-rank\") (audio OR speech OR music OR tts OR asr OR voice OR foley OR singing OR acoustics) stars:>10",
+  "(mlx OR \"apple silicon\" OR metal OR coreml OR \"on-device\" OR macos OR \"mac os\") (audio OR speech OR music OR whisper OR tts OR asr OR multimodal OR video OR audiovisual) stars:>10",
+  "(\"run locally\" OR \"local inference\" OR \"local-first\" OR gguf OR quantized OR \"consumer gpu\" OR \"no gpu\" OR laptop OR \"cpu-only\") (audio OR speech OR music OR whisper OR \"text-to-speech\" OR multimodal OR video) stars:>10",
   "(\"foundation model\" OR \"pretrained model\" OR \"audio language model\" OR \"music foundation\" OR \"speech foundation\") (music OR film OR game OR Foley OR soundtrack OR \"sound design\" OR production OR cinematic OR acoustics) stars:>10",
   "\"text-to-speech\" OR \"speech recognition\" OR \"speech-to-text\" stars:>10",
   "\"music generation\" OR \"text-to-music\" OR MusicGen stars:>10",

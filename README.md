@@ -11,21 +11,23 @@ Community list of open-source AI tools, models, and datasets for audio, music, a
   - [Applications](#applications)
 - [LoRA](#lora)
   - [Applications](#applications-1)
+- [Local](#local)
+  - [Model](#model-1)
 - [Audio](#audio)
   - [Benchmark](#benchmark)
   - [Dataset](#dataset)
   - [Annotation](#annotation)
-  - [Model](#model-1)
+  - [Model](#model-2)
   - [Security](#security)
   - [Framework](#framework)
 - [Music](#music)
-  - [Model](#model-2)
+  - [Model](#model-3)
   - [Benchmark](#benchmark-1)
   - [Analysis](#analysis)
   - [Production](#production)
   - [Generation](#generation)
 - [Speech](#speech)
-  - [Model](#model-3)
+  - [Model](#model-4)
   - [Benchmark](#benchmark-2)
   - [Recognition](#recognition)
   - [Production](#production-1)
@@ -52,6 +54,12 @@ Emerging and popular AI audio pipelines that chain or orchestrate models for rea
 Popular and emerging LoRA / PEFT adapters and fine-tunes for AI audio, speech, and music applications.
 
 ## Applications
+
+# Local
+
+AI audio, video, and multimodal models / runtimes that can run **locally** on resource-constrained hardware (macOS, Apple Silicon / MLX, CPU or quantized, consumer GPU) — not cloud server farms. Entries note accelerator (MLX vs CUDA), OS, and RAM/disk when discoverable from the repo description; always verify against the README.
+
+## Model
 
 # Audio
 

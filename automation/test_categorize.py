@@ -12,10 +12,12 @@ from scout import (  # noqa: E402
     COMMERCIAL_OK_SECTION,
     CONFERENCE_TOPICS_SOURCE,
     KEEP_THRESHOLD,
+    LOCAL_SECTION,
     LORA_SECTION,
     MAX_PER_SECTION,
     MIN_CATEGORY_SCORE,
     MIN_COMMERCIAL_OK_PR_SLOTS,
+    MIN_LOCAL_PR_SLOTS,
     MIN_LORA_PR_SLOTS,
     MIN_MODEL_PR_SLOTS,
     MIN_PIPELINE_PR_SLOTS,
@@ -25,10 +27,12 @@ from scout import (  # noqa: E402
     build_pr_body,
     categorize,
     format_license_annotation,
+    infer_local_hw,
     license_tier,
     negative_hit,
     select_for_pr,
     should_route_commercial_ok,
+    should_route_local,
     should_route_lora,
     should_route_pipeline,
 )
@@ -203,12 +207,6 @@ NEGATIVE_CASES: list[tuple[str, str, list[str], str]] = [
         "My homelab media stack with Whisper and TTS",
         ["homelab"],
         "homelab",
-    ),
-    (
-        "someone/gguf-whisper-ui",
-        "Run Whisper and LLMs locally with GGUF models",
-        ["gguf", "whisper"],
-        "gguf",
     ),
     (
         "strawberrymusicplayer/strawberry",
@@ -637,7 +635,98 @@ def main() -> int:
         f"first={selected5[0].full_name if selected5 else None}"
     )
 
-    total = len(CASES) + len(WEAK) + len(NEGATIVE_CASES) + 9
+    # Local: on-device / macOS / MLX audio-video-multimodal.
+    ok_local_route = (
+        should_route_local(
+            "org/mlx-whisper",
+            "Run Whisper on Apple Silicon with MLX for local speech recognition",
+            ["mlx", "whisper", "asr"],
+            ("Speech", "Recognition"),
+        )
+        and should_route_local(
+            "org/gguf-tts",
+            "Quantized GGUF text-to-speech that runs locally on a laptop",
+            ["gguf", "tts"],
+            ("Speech", "Synthesis"),
+        )
+        and should_route_local(
+            "org/macos-multimodal",
+            "On-device multimodal audio-visual model for macOS CoreML",
+            ["coreml", "multimodal"],
+            ("Audio", "Model"),
+        )
+        and not should_route_local(
+            "org/cloud-asr",
+            "Cloud speech recognition API with GPU server farm",
+            ["asr"],
+            ("Speech", "Recognition"),
+        )
+        and not should_route_local(
+            "org/mlx-llm",
+            "MLX chat LLM for Apple Silicon text generation",
+            ["mlx"],
+            ("Speech", "Recognition"),
+        )
+    )
+    hw = infer_local_hw(
+        "org/mlx-whisper",
+        "MLX Whisper on Apple Silicon macOS, needs 8GB RAM",
+        ["mlx"],
+    )
+    ok_hw = (
+        hw["accel"] == "MLX"
+        and "macOS" in hw["os"]
+        and hw["ram"] == "8GB+"
+    )
+    status = "OK" if ok_local_route and ok_hw else "FAIL"
+    if not (ok_local_route and ok_hw):
+        failed += 1
+    print(f"{status}: should_route_local + infer_local_hw")
+
+    stats6 = RunStats()
+    local_pool = [
+        _fake_candidate("org/hot-mlx", LOCAL_SECTION, 20, 72, stars=280),
+        _fake_candidate("org/new-local", LOCAL_SECTION, 18, 66, stars=35),
+    ]
+    local_pool[0].description = (
+        "Popular MLX speech recognition for macOS Apple Silicon"
+    )
+    local_pool[1].description = (
+        "Emerging quantized GGUF music model that runs locally"
+    )
+    hot_pool6 = [
+        _fake_candidate(f"org/tool-{i}", ("Speech", "Recognition"), 50 - i, 90 - i)
+        for i in range(8)
+    ]
+    selected6 = select_for_pr(local_pool + hot_pool6, stats6)
+    local_count = sum(1 for c in selected6 if c.category == LOCAL_SECTION)
+    ok_local_slots = local_count >= min(MIN_LOCAL_PR_SLOTS, len(local_pool))
+    ok_local_first = selected6 and selected6[0].category == LOCAL_SECTION
+    ok_local_popular = selected6 and selected6[0].full_name == "org/hot-mlx"
+    body6 = build_pr_body("2026-05-02", RunStats(scanned=1), selected6)
+    ok_local_body = (
+        "Local — on-device / macOS / resource-constrained" in body6
+        and "| Accel | OS | Min HW | RAM | Disk |" in body6
+        and "org/hot-mlx" in body6
+        and body6.index("## Local") < body6.index("## Latest & popular models")
+        and body6.index("## LoRA") < body6.index("## Local")
+    )
+    status = (
+        "OK"
+        if ok_local_slots and ok_local_first and ok_local_popular and ok_local_body
+        else "FAIL"
+    )
+    if not (
+        ok_local_slots and ok_local_first and ok_local_popular and ok_local_body
+    ):
+        failed += 1
+    print(
+        f"{status}: local count={local_count} "
+        f"(min={MIN_LOCAL_PR_SLOTS}); "
+        f"first={selected6[0].full_name if selected6 else None}"
+    )
+
+    total = len(CASES) + len(WEAK) + len(NEGATIVE_CASES) + 11
     print(f"\n{total - failed}/{total} passed")
     return 1 if failed else 0
 
