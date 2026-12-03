@@ -1,10 +1,10 @@
 # ai-audio-tools
 
-Community list of open-source AI tools, models, and datasets for audio, music, and speech applications
+Community list of **open-source** AI tools, models, and datasets for audio, music, and speech.
 
 ## Table of Contents
 
-- [To contribute to the list](#to-contribute-to-the-list)
+- [Contribute](#contribute)
 - [Commercial OK](#commercial-ok)
   - [Model](#model)
 - [Pipelines](#pipelines)
@@ -33,15 +33,16 @@ Community list of open-source AI tools, models, and datasets for audio, music, a
   - [Production](#production-1)
   - [Synthesis](#synthesis)
 
-# To contribute to the list
+# Contribute
 
-Edit the README and make a PR
+Edit this README and open a pull request. Prefer open-source projects with a clear license and a short, concrete description.
 
 # Commercial OK
 
-Featured demos across the music-technology conference surface (see [yyf/music-technology-conferences](https://github.com/yyf/music-technology-conferences) — NIME, ICMC/SMC/TENOR, DAFx, ISMIR/DCASE, ICASSP/WASPAA/Interspeech, LAC, WAC, ADC, AES, and related ML/AI music venues). Topics include speech, music, sound effects, **acoustics**, spatial/immersive audio, DSP/plugins, and more. Entries are labeled by license tier — **Commercial OK** (MIT, Apache-2.0, BSD-2/3, ISC, Unlicense, 0BSD, CC0), **OK with care** (CC-BY-4.0, MPL-2.0, LGPL), **Restricted** (GPL/AGPL, CC-BY-NC, CC-BY-SA, RAIL / research-only, unknown). Prefer MIT / Apache-2.0 on code and weights (repo license ≠ weights).
+Featured demos across the music-technology conference surface (see [yyf/music-technology-conferences](https://github.com/yyf/music-technology-conferences) — NIME, ICMC/SMC/TENOR, DAFx, ISMIR/DCASE, ICASSP/WASPAA/Interspeech, LAC, WAC, ADC, AES, and related ML/AI music venues). Topics include speech, music, sound effects, acoustics, spatial/immersive audio, DSP/plugins, and more. Entries are labeled by license tier — **Commercial OK** (MIT, Apache-2.0, BSD-2/3, ISC, Unlicense, 0BSD, CC0), **OK with care** (CC-BY-4.0, MPL-2.0, LGPL), **Restricted** (GPL/AGPL, CC-BY-NC, CC-BY-SA, RAIL / research-only, unknown). Prefer MIT / Apache-2.0 on code and weights (repo license ≠ weights).
 
 ## Model
+
 
 # Pipelines
 
@@ -49,34 +50,81 @@ Emerging and popular AI audio pipelines that chain or orchestrate models for rea
 
 ## Applications
 
+- [dograh](https://github.com/dograh-hq/dograh): Open source voice AI platform. Self-hosted alternative to Vapi and Retell. On Prem, BYOK across Speech to Speech or LLM/STT/TTS, with a visual workflow builder, MCP native and telephony support
+- [OpenVoiceUI](https://github.com/MCERQUA/OpenVoiceUI): Voice-powered AI assistant platform — connect any LLM, any TTS, with a live web canvas, music generation, and agent orchestration using openclaw. Install: npx openvoiceui setup
+- [pipecat](https://github.com/pipecat-ai/pipecat): Open Source framework for voice and multimodal conversational AI
+- [sglang-omni](https://github.com/sgl-project/sglang-omni): SGLang-Omni is a high-performance serving framework for audio models (TTS, ASR) and unified multimodal models
+- [voice-ai](https://github.com/rapidaai/voice-ai): Rapida is an open-source, end-to-end voice AI orchestration platform for building real-time conversational voice agents with audio streaming, STT, TTS, VAD, multi-channel integration, agent state management, and observability
+- [voiceblender](https://github.com/VoiceBlender/voiceblender): A programmable Voice AI platform: SIP and WebRTC call control, multi-party mixing, recording, TTS/STT, and pluggable AI agents (ElevenLabs, VAPI, Pipecat, Deepgram) — all driven through a REST API, webhooks, and a WebSocket event stream
+
 # LoRA
 
 Popular and emerging LoRA / PEFT adapters and fine-tunes for AI audio, speech, and music applications.
 
 ## Applications
 
+
 # Local
 
-AI audio, video, and multimodal models / runtimes that can run **locally** on resource-constrained hardware (macOS, Apple Silicon / MLX, CPU or quantized, consumer GPU) — not cloud server farms. Entries note accelerator (MLX vs CUDA), OS, and RAM/disk when discoverable from the repo description; always verify against the README.
+AI audio, video, and multimodal models and runtimes that run **locally** on resource-constrained hardware (macOS, Apple Silicon / MLX, CPU or quantized, consumer GPU, edge devices) — not cloud server farms. Prefer on-device / offline tools; verify accelerator, OS, and RAM/disk requirements in each README.
 
 ## Model
+
+- [ACE-Step-Studio](https://github.com/timoncool/ACE-Step-Studio): Portable AI music generator — full songs with vocals, covers, music videos. One-click install, 100% offline, NVIDIA GPU
+- [ACE-Step-Studio-pinokio](https://github.com/timoncool/ACE-Step-Studio-pinokio): One-click Pinokio launcher for ACE-Step Studio — local AI music generation (Suno at home). Cross-platform: Win/Linux/macOS
+- [akou](https://github.com/GeiserX/akou): Open-source local-first call/meeting recorder and transcription for Apple Silicon Macs (on-device diarization); also runs as a self-hosted transcription server
+- [audio.cpp](https://github.com/0xShug0/audio.cpp): An all-in-one, pure C++ inference engine for audio models, powered by ggml. Supports TTS, STT, VAD, voice conversion, music generation, and more, with highly optimized performance. No Python dependency
+- [CrispASR](https://github.com/CrispStrobe/CrispASR): C++ ggml runtime hub for multilingual ASR and TTS models: Cohere Transcribe, Parakeet TDT, Voxtral, Canary 1B v2, etc, plus universal forced alignment, and more
+- [dictus-ios](https://github.com/getdictus/dictus-ios): Open-source iOS voice dictation keyboard — fully offline, private, no subscription required for core features
+- [FluidAudio](https://github.com/FluidInference/FluidAudio): Frontier CoreML audio models in your apps — text-to-speech, speech-to-text, voice activity detection, and speaker diarization. In Swift, powered by SOTA open source
+- [franken_tts](https://github.com/Dicklesworthstone/franken_tts): Pure-Rust, CPU-hyper-optimized runtime for Qwen3-TTS zero-shot voice cloning — turns the model's hidden 15-step residual-code microdecoder from its largest CPU liability into its largest optimization advantage
+- [HoldSpeak](https://github.com/karolswdev/HoldSpeak): Cross-platform local voice typing and meeting transcription for macOS and Linux
+- [HOT-Step-CPP](https://github.com/scragnog/HOT-Step-CPP): Turn dials. Summon bangers! NOW WITH MORE C++! Local AI music generation powered by GGML
+- [Ito](https://github.com/lokutor-ai/ito): Streaming on-device TTS for ESP32-S3 (TinyML, no cloud); GPLv3 code, non-commercial voice weights
+- [izwi](https://github.com/izwi-ai/izwi): Voice AI runtime. Local first transcription, speaker diarization, TTS, and voice cloning with an OpenAI compatible API
+- [KittenTTS](https://github.com/KittenML/KittenTTS): State-of-the-art TTS model under 25MB
+- [LocalAI](https://github.com/mudler/LocalAI): LocalAI is the open-source AI engine. Run any model - LLMs, vision, voice, image, video - on any hardware. No GPU required
+- [localvoxtral](https://github.com/T0mSIlver/localvoxtral): Talk to your coding agents by voice. Realtime, fully local macOS dictation that streams words as you speak and grounds LLM polishing in the exact Claude Code session under your cursor — Ghostty, iTerm2, Terminal.app, even a herdr pane. 100% on-device on Apple Silicon
+- [lokalbot](https://github.com/stevyhacker/lokalbot): A local LLM workhorse that keeps a memory of your workday. On-device meeting notes, dictation, autocomplete, and recall for macOS. GPLv3
+- [macparakeet](https://github.com/moona3k/macparakeet): Fast, private, local-first voice app for Apple Silicon Macs — dictation, file/media transcription, meeting recording, Transforms, and a public automation CLI. Free and open-source
+- [matrix-live-diarizer](https://github.com/lgy1027/matrix-live-diarizer): Local-first meeting transcription — audio & transcripts never leave your machine. Live captions + upload diarization + voice matching
+- [mila](https://github.com/island-io/mila): Mila — native macOS local transcription app (whisper.cpp) with optional speaker diarization. Apache-2.0
+- [mlx-audio](https://github.com/Blaizzy/mlx-audio): A text-to-speech (TTS), speech-to-text (STT) and speech-to-speech (STS) library built on Apple's MLX framework, providing efficient speech analysis on Apple Silicon
+- [murmur](https://github.com/janisbelozerovs-dev/murmur): Private, on-device voice dictation for macOS
+- [MusicGPT](https://github.com/gabotechs/MusicGPT): Generate music based on natural language prompts using LLMs running locally
+- [OGAM](https://github.com/off-grid-ai/OGAM): The Swiss Army Knife of Offline AI. Chat, see, speak, and generate images on your phone or Mac — GGUF LLMs, vision, Whisper speech-to-text, Stable Diffusion, tool calling, and local-network servers. Runs on your CPU, GPU, or NPU. No account, no API key, zero data leaves your device
+- [openwhispr](https://github.com/OpenWhispr/openwhispr): Voice-to-text dictation app with local (Nvidia Parakeet/Whisper) and cloud models (BYOK). Privacy-first and available cross-platform
+- [petal](https://github.com/Aayush9029/petal): Petal is a native macOS menu bar app for fast, local-first audio transcription
+- [Picovoice](https://github.com/Picovoice/picovoice): On-device voice assistant platform powered by deep learning (wake word, NLU, speech recognition)
+- [piper](https://github.com/rhasspy/piper): A fast, local neural text to speech system
+- [remiqora](https://github.com/inikolax/remiqora): Local AI music studio unifying ACE-Step 1.5 and YuE2-3B in one Vue interface — text-to-music generation, stem separation, MIDI transcription, and LoRA fine-tuning, with a built-in multitrack DAW
+- [Sotto](https://github.com/stofll/Sotto): Free, open-source, local-first voice dictation for Windows and macOS. Offline speech-to-text with Whisper, Parakeet and GigaAM. Dictate into any app with a hotkey
+- [speech-android](https://github.com/soniqo/speech-android): On-device speech SDK for Android — ASR, TTS, VAD, and noise cancellation powered by ONNX Runtime with Qualcomm NNAPI acceleration
+- [typewhisper-win](https://github.com/TypeWhisper/typewhisper-win): TypeWhisper for Windows - Local speech-to-text with translation
+- [vernacula](https://github.com/christopherthompson81/vernacula): ONNX speech pipeline library for ASR (diarization, VAD), and TTS
+- [vocalinux](https://github.com/VocaHQ/vocalinux): Free, open-source, 100% offline voice dictation for Linux. Speak and type anywhere via whisper.cpp, Whisper & VOSK engines, GPU-accelerated, works on X11 + Wayland!
+- [Vocello](https://github.com/PowerBeef/Vocello): Vocello: a local, private voice studio for Apple Silicon. Write a script, pick or describe a voice, and generate speech on-device, faster than realtime on an 8 GB M2 Mac mini. Native Swift + MLX, no Python. Mac app out now, iPhone beta on TestFlight. (Formerly QwenVoice.)
+- [VoiceStudio](https://github.com/debpalash/VoiceStudio): VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages
+- [yovoice](https://github.com/leemysw/yovoice): Open-source local AI audio & music studio for macOS and Windows — TTS, voice cloning, songs with lyrics, and multi-track scores, 100% offline
+- [YuE2-Studio](https://github.com/timoncool/YuE2-Studio): Local AI song generator with an editable score — YuE2 on your GPU: full songs with vocals, sheet music, covers, exact replay. Native Windows app, no Python, installer with auto-update
 
 # Audio
 
 ## Benchmark
 
+- [audio-ai-hub](https://github.com/BinWang28/audio-ai-hub): The hub for audio AI research: papers, open models, benchmarks & datasets across audio LLMs, speech recognition, TTS, music & audio generation
+- [HEAR](https://hearbenchmark.com/hear-leaderboard.html): Holistic Evaluation of Audio Representations
+- [MSEB](https://research.google/blog/from-waveforms-to-wisdom-the-new-benchmark-for-auditory-intelligence/): The Massive Sound Embedding Benchmark (MSEB) from Google Research
 - [PaperWithCode](https://paperswithcode.com/area/audio): SoTA audio benchmarks on Paper with Code
 - [PaperWithCode](https://paperswithcode.com/area/music): SoTA music benchmarks on Paper with Code
 - [SAILResearch](https://github.com/SAILResearch/awesome-foundation-model-leaderboards?tab=readme-ov-file#audio): A list of audio model ranking from Sail Research
-- [HEAR](https://hearbenchmark.com/hear-leaderboard.html): Holistic Evaluation of Audio Representations
-- [MSEB](https://research.google/blog/from-waveforms-to-wisdom-the-new-benchmark-for-auditory-intelligence/): The Massive Sound Embedding Benchmark (MSEB) from Google Research
 - [state-of-open-audio](https://huggingface.co/spaces/eustlb/state-of-open-audio): The State of Open Source Audio — open audio models across 7 tasks, and who ships them
 
 ## Dataset
 
 - [HuggingFace](https://huggingface.co/datasets?modality=modality:audio): datasets with tag "audio" on Hugging Face
-- [PaperWithCode](https://paperswithcode.com/datasets?mod=audio&page=1): datasets with tag "audio" on Paper with Code
 - [Kaggle](https://www.kaggle.com/datasets?search=audio): datasets with tag "audio" on Kaggle
+- [PaperWithCode](https://paperswithcode.com/datasets?mod=audio&page=1): datasets with tag "audio" on Paper with Code
 
 ## Annotation
 
@@ -88,15 +136,15 @@ AI audio, video, and multimodal models / runtimes that can run **locally** on re
 - [Kaggle](https://www.kaggle.com/models?query=audio): models with tag "audio" on Kaggle
 - [Audio-Flamingo-2](https://github.com/NVIDIA/audio-flamingo): Audio Flamingo 2: An Audio-Language Model with Long-Audio Understanding and Expert Reasoning Abilities
 - [Audio-Flamingo-3](https://huggingface.co/nvidia/audio-flamingo-3): Audio Flamingo 3 (AF3) is a fully open, state-of-the-art Large Audio-Language Model (LALM) that advances reasoning and understanding across speech, sounds, and music
-- [Sci-Phi](https://sci-phi-audio.github.io/demo/): A Large Language Model Spatial Audio Descriptor
 - [Covo-Audio](https://github.com/Tencent/Covo-Audio): Covo-Audio is a 7B-parameter end-to-end large audio language model that directly processes continuous audio inputs and generates audio outputs within a single unified architecture
+- [Sci-Phi](https://sci-phi-audio.github.io/demo/): A Large Language Model Spatial Audio Descriptor
 
 ## Security
 
-- [Wavmark](https://github.com/wavmark/wavmark): AI-based Audio Watermarking Tool
 - [audio-steganography-algorithms](https://github.com/ktekeli/audio-steganography-algorithms): A Library of Audio Steganography & Watermarking Algorithms
 - [LibriSeVoc](https://github.com/csun22/Synthetic-Voice-Detection-Vocoder-Artifacts): AI-Synthesized Voice Detection Using Neural Vocoder Artifacts, CVPR Workshop on Media Forensic 2023
-- [SynthID](https://github.com/google-deepmind/synthid-text): This repository provides a reference implementation of the SynthID Text watermarking and detection capabilities for the research paper published in Nature. It is not intended for production use.
+- [SynthID](https://github.com/google-deepmind/synthid-text): This repository provides a reference implementation of the SynthID Text watermarking and detection capabilities for the research paper published in Nature. It is not intended for production use
+- [Wavmark](https://github.com/wavmark/wavmark): AI-based Audio Watermarking Tool
 
 ## Framework
 
@@ -108,9 +156,9 @@ AI audio, video, and multimodal models / runtimes that can run **locally** on re
 
 - [HuggingFace](https://huggingface.co/models?other=music): models with tag "music" on Hugging Face
 - [HuggingFace](https://huggingface.co/models?pipeline_tag=text-to-audio): text-to-audio models on Hugging Face
-- [YuE](https://github.com/multimodal-art-projection/YuE): Open Full-song Music Generation Foundation Model, something similar to Suno.ai but open
 - [ACE-Step-1.5](https://github.com/ace-step/ACE-Step-1.5): a highly efficient open-source music foundation model that brings commercial-grade generation to consumer hardware
 - [heartlib](https://github.com/HeartMuLa/heartlib): HeartMuLa Official Repo: The Most Powerful Open-Source Music Generation Model of 2026
+- [YuE](https://github.com/multimodal-art-projection/YuE): Open Full-song Music Generation Foundation Model, something similar to Suno.ai but open
 
 ## Benchmark
 
@@ -119,101 +167,94 @@ AI audio, video, and multimodal models / runtimes that can run **locally** on re
 
 ## Analysis
 
-- [Essentia](https://github.com/MTG/essentia): open-source C++ library for audio analysis and audio-based music information retrieval
-- [Librosa](https://github.com/librosa/librosa): Python library for audio and music analysis
-- [DDSP](https://github.com/magenta/ddsp): DDSP is a library of differentiable versions of common DSP functions (such as synthesizers, waveshapers, and filters). This allows these interpretable elements to be used as part of an deep learning model, especially as the output layers for audio generation
-- [MIDI-DDSP](https://github.com/magenta/midi-ddsp?tab=readme-ov-file): MIDI-DDSP is a hierarchical audio generation model for synthesizing MIDI expanded from DDSP
-- [TorchAudio](https://github.com/pytorch/audio): Data manipulation and transformation for audio signal processing, powered by PyTorch
-- [nnAudio](https://github.com/KinWaiCheuk/nnAudio): Audio processing by using pytorch 1D convolution network
-- [pyAudioAnalysis](https://github.com/tyiannak/pyAudioAnalysis/): Python Audio Analysis Library: Feature Extraction, Classification, Segmentation and Applications
-- [mutagen](https://mutagen.readthedocs.io/en/latest/#): a Python module to handle audio metadata
-- [dejavu](https://github.com/worldveil/dejavu): Audio fingerprinting and recognition in Python
 - [audiomentations](https://github.com/iver56/audiomentations): A Python library for audio data augmentation. Inspired by albumentations. Useful for machine learning
-- [soundata](https://github.com/soundata/soundata): Python library for downloading, loading, and working with sound datasets
-- [EfficientAT](https://github.com/fschmid56/EfficientAT): This repository aims at providing efficient CNNs for Audio Tagging. We provide AudioSet pre-trained models ready for downstream training and extraction of audio embeddings
+- [AudioMuse-AI](https://github.com/NeptuneHub/AudioMuse-AI): AudioMuse-AI uses sonic analysis to rediscover forgotten songs, uncover hidden connections in your music library, and generate intelligent playlists for Navidrome, Jellyfin, LMS, Lyrion, Emby and Plex: no metadata or external services required
 - [AugLy](https://github.com/facebookresearch/AugLy): A data augmentations library for audio, image, text, and video
-- [Pedalboard](https://github.com/spotify/pedalboard?tab=readme-ov-file): A Python library for working with audio
-- [TinyTag](https://github.com/devsnd/tinytag): a Python library for reading audio file metadata
-- [OpenSmile](https://github.com/audeering/opensmile): The Munich Open-Source Large-Scale Multimedia Feature Extractor
-- [Madmom](https://github.com/CPJKU/madmom): Python audio and music signal processing library
-- [Beets](https://beets.io/): a music library manager and MusicBrainz tagger
-- [Mirdata](https://github.com/mir-dataset-loaders/mirdata): Python library for working with Music Information Retrieval datasets
-- [Partitura](https://github.com/CPJKU/partitura): A python package for handling modern staff notation of music
-- [msaf](https://msaf.readthedocs.io/en/latest/#): a python package for the analysis of music structural segmentation algorithms
 - [basic-pitch](https://github.com/spotify/basic-pitch): A lightweight yet powerful audio-to-MIDI converter with pitch bend detection
+- [Beets](https://beets.io/): a music library manager and MusicBrainz tagger
+- [DDSP](https://github.com/magenta/ddsp): DDSP is a library of differentiable versions of common DSP functions (such as synthesizers, waveshapers, and filters). This allows these interpretable elements to be used as part of an deep learning model, especially as the output layers for audio generation
+- [dejavu](https://github.com/worldveil/dejavu): Audio fingerprinting and recognition in Python
+- [EfficientAT](https://github.com/fschmid56/EfficientAT): This repository aims at providing efficient CNNs for Audio Tagging. We provide AudioSet pre-trained models ready for downstream training and extraction of audio embeddings
+- [Essentia](https://github.com/MTG/essentia): open-source C++ library for audio analysis and audio-based music information retrieval
 - [jams](https://github.com/marl/jams): A JSON Annotated Music Specification for Reproducible MIR Research
+- [Librosa](https://github.com/librosa/librosa): Python library for audio and music analysis
 - [machinehearing](https://github.com/jonnor/machinehearing): Machine Learning applied to sound
 - [machinelistening](https://machinelistening.github.io): The slides & materials for the lecture Computational Analysis of Sound and Music at TU Ilmenau
+- [Madmom](https://github.com/CPJKU/madmom): Python audio and music signal processing library
+- [MIDI-DDSP](https://github.com/magenta/midi-ddsp?tab=readme-ov-file): MIDI-DDSP is a hierarchical audio generation model for synthesizing MIDI expanded from DDSP
+- [Mirdata](https://github.com/mir-dataset-loaders/mirdata): Python library for working with Music Information Retrieval datasets
+- [msaf](https://msaf.readthedocs.io/en/latest/#): a python package for the analysis of music structural segmentation algorithms
+- [mutagen](https://mutagen.readthedocs.io/en/latest/#): a Python module to handle audio metadata
+- [nnAudio](https://github.com/KinWaiCheuk/nnAudio): Audio processing by using pytorch 1D convolution network
+- [OpenSmile](https://github.com/audeering/opensmile): The Munich Open-Source Large-Scale Multimedia Feature Extractor
+- [Partitura](https://github.com/CPJKU/partitura): A python package for handling modern staff notation of music
+- [Pedalboard](https://github.com/spotify/pedalboard?tab=readme-ov-file): A Python library for working with audio
+- [pyAudioAnalysis](https://github.com/tyiannak/pyAudioAnalysis/): Python Audio Analysis Library: Feature Extraction, Classification, Segmentation and Applications
+- [soundata](https://github.com/soundata/soundata): Python library for downloading, loading, and working with sound datasets
 - [speex](https://github.com/xiph/speex): Speex voice codec mirror - THIS IS A MIRROR, DEVELOPMENT HAPPENS AT https://gitlab.xiph.org/xiph/speex
-- [AudioMuse-AI](https://github.com/NeptuneHub/AudioMuse-AI): AudioMuse-AI uses sonic analysis to rediscover forgotten songs, uncover hidden connections in your music library, and generate intelligent playlists for Navidrome, Jellyfin, LMS, Lyrion, Emby and Plex: no metadata or external services required
+- [TinyTag](https://github.com/devsnd/tinytag): a Python library for reading audio file metadata
+- [TorchAudio](https://github.com/pytorch/audio): Data manipulation and transformation for audio signal processing, powered by PyTorch
 
 ## Production
 
-- [OpenVINO](https://github.com/intel/openvino-plugins-ai-audacity/tree/main): OpenVINO AI effects for Audacity (Windows, Linux)
-- [TuneFlow](https://github.com/tuneflow/tuneflow-py): TuneFlow is a next-gen DAW that aims to boost music making productivity through the power of AI
-- [Spleeter](https://github.com/deezer/spleeter): Deezer source separation library including pretrained models
-- [DeepAFx](https://github.com/adobe-research/DeepAFx?tab=readme-ov-file): Third-party audio effects plugins as differentiable layers within deep neural networks
-- [matchering](https://github.com/sergree/matchering): open source audio matching and mastering
-- [AudioDec](https://github.com/facebookresearch/AudioDec): An Open-source Streaming High-fidelity Neural Audio Codec
-- [USS](https://github.com/bytedance/uss): This is the PyTorch implementation of the Universal Source Separation with Weakly labelled Data
-- [FAST-RIR](https://github.com/anton-jeran/FAST-RIR): This is the official implementation of our neural-network-based fast diffuse room impulse response generator (FAST-RIR) for generating room impulse responses (RIRs) for a given rectangular acoustic environment
-- [FoleyCrafter](https://foleycrafter.github.io/): FoleyCrafter is a video-to-audio generation framework which can produce realistic sound effects semantically relevant and synchronized with videos.
-- [Woosh](https://github.com/SonyResearch/Woosh): Public release of the Sound Effect Foundation model by Sony AI.
 - [anklang](https://github.com/tim-janik/anklang): MIDI and Audio Synthesizer and Composer
-- [Dplug](https://github.com/AuburnSounds/Dplug): Make VST2 / VST3 / AU / AAX / CLAP / LV2 / FLP  plug-ins for Linux/macOS/Windows, using D
+- [AudioDec](https://github.com/facebookresearch/AudioDec): An Open-source Streaming High-fidelity Neural Audio Codec
+- [DeepAFx](https://github.com/adobe-research/DeepAFx?tab=readme-ov-file): Third-party audio effects plugins as differentiable layers within deep neural networks
+- [Dplug](https://github.com/AuburnSounds/Dplug): Make VST2 / VST3 / AU / AAX / CLAP / LV2 / FLP plug-ins for Linux/macOS/Windows, using D
+- [FAST-RIR](https://github.com/anton-jeran/FAST-RIR): This is the official implementation of our neural-network-based fast diffuse room impulse response generator (FAST-RIR) for generating room impulse responses (RIRs) for a given rectangular acoustic environment
+- [FoleyCrafter](https://foleycrafter.github.io/): FoleyCrafter is a video-to-audio generation framework which can produce realistic sound effects semantically relevant and synchronized with videos
+- [matchering](https://github.com/sergree/matchering): open source audio matching and mastering
 - [milimomusic](https://github.com/mainza-ai/milimomusic): Open-source AI music generation, neural transcription, multitrack DAW, stem separation, and music video studio powered by MiniMax Music 3
+- [OpenVINO](https://github.com/intel/openvino-plugins-ai-audacity/tree/main): OpenVINO AI effects for Audacity (Windows, Linux)
+- [Spleeter](https://github.com/deezer/spleeter): Deezer source separation library including pretrained models
+- [TuneFlow](https://github.com/tuneflow/tuneflow-py): TuneFlow is a next-gen DAW that aims to boost music making productivity through the power of AI
+- [USS](https://github.com/bytedance/uss): This is the PyTorch implementation of the Universal Source Separation with Weakly labelled Data
+- [Woosh](https://github.com/SonyResearch/Woosh): Public release of the Sound Effect Foundation model by Sony AI
 
 ## Generation
 
-- [StableAudio](https://github.com/Stability-AI/stable-audio-tools): Generative models for conditional audio generation
-- [AudioCraft](https://github.com/facebookresearch/audiocraft): a PyTorch library for deep learning research on audio generation. AudioCraft contains inference and training code for two state-of-the-art AI generative models producing high-quality audio: AudioGen and MusicGen.
+- [ai-dj](https://github.com/innermost47/ai-dj): AI music generation for live performance - Standalone (Ableton Link) + VST3/AU. 8 tracks, 9 AI models. It occasionally hallucinates. Not a song generator - you still have to do the work. Stay human
+- [Amphion](https://github.com/open-mmlab/Amphion): Amphion is a toolkit for Audio, Music, and Speech Generation
+- [audiobox](https://audiobox.metademolab.com/): Audiobox is Meta’s new foundation research model for audio generation. It can generate voices and sound effects using a combination of voice inputs and natural language text prompts
+- [AudioCraft](https://github.com/facebookresearch/audiocraft): a PyTorch library for deep learning research on audio generation. AudioCraft contains inference and training code for two state-of-the-art AI generative models producing high-quality audio: AudioGen and MusicGen
+- [AudioGPT](https://github.com/AIGC-Audio/AudioGPT): AudioGPT: Understanding and Generating Speech, Music, Sound, and Talking Head
+- [AudioLDM](https://audioldm.github.io/): This toolbox aims to unify audio generation model evaluation for easier comparison
+- [AudioX](https://github.com/ZeyueT/AudioX): A Unified Framework for Anything-to-Audio Generation
+- [awesome-YuE](https://github.com/RevolutionLA/awesome-YuE): Curated list of the YuE / YuE2 open-source music generation ecosystem — UIs, quantization, ComfyUI nodes, Mac/MLX ports, cloud serving & tutorials. 70+ projects
+- [Bark](https://github.com/suno-ai/bark): Bark is Suno's open-source text-to-speech+ model. Text-Prompted Generative Audio Model
+- [ComfyUI-FL-YuE2](https://github.com/filliptm/ComfyUI-FL-YuE2): YuE2 music generation and an editable piano roll for ComfyUI
+- [ComfyUI-MiniMax-Music-Production-Toolkit](https://github.com/jplenio/ComfyUI-MiniMax-Music-Production-Toolkit): Complete Production Environment for professional MiniMax Music 3 audio generation, including Prompt Generation, Metadata generation including Cover Art, Sound Enhancement to improve Minimax weaknesses, mastering, and saving in various file formats
+- [ComfyUI-SongScribe](https://github.com/TheLocalLab/ComfyUI-SongScribe): AI music prompt nodes for ComfyUI — 73 style presets plus song analysis for MiniMax Music 3 and YuE2. Runs on CPU
+- [ComfyUI_FL-HeartMuLa](https://github.com/filliptm/ComfyUI_FL-HeartMuLa): FL HeartMuLa - Multilingual AI music generation nodes for ComfyUI. Generate full songs with lyrics using HeartMuLa
+- [ComfyUI_YuE](https://github.com/smthemex/ComfyUI_YuE): YuE is a groundbreaking series of open-source foundation models designed for music generation, specifically for transforming lyrics into full songs (lyrics2song). you can use it in comfyUI
+- [Diffuser](https://github.com/huggingface/diffusers): Diffusers is the go-to library for state-of-the-art pretrained diffusion models for generating images, audio, and even 3D structures of molecules
+- [genmusic_demo_list](https://github.com/affige/genmusic_demo_list): a list of demo websites for automatic music generation research
+- [InspireMusic](https://github.com/FunAudioLLM/InspireMusic): InspireMusic: A Unified Framework for Music, Song, Audio Generation
 - [Jukebox](https://github.com/openai/jukebox): A generative model for music
 - [Magenta](https://github.com/magenta/symbolic-music-diffusion): symbolic music generation with diffusion models
-- [TorchSynth](https://github.com/torchsynth/torchsynth): A GPU-optional modular synthesizer in pytorch, 16200x faster than realtime, for audio ML researchers
-- [audiobox](https://audiobox.metademolab.com/): Audiobox is Meta’s new foundation research model for audio generation. It can generate voices and sound effects using a combination of voice inputs and natural language text prompts
-- [Amphion](https://github.com/open-mmlab/Amphion): Amphion is a toolkit for Audio, Music, and Speech Generation
-- [AudioGPT](https://github.com/AIGC-Audio/AudioGPT): AudioGPT: Understanding and Generating Speech, Music, Sound, and Talking Head
-- [WaveGAN](https://github.com/chrisdonahue/wavegan): WaveGAN: Learn to synthesize raw audio with generative adversarial networks
-- [RAVE](https://github.com/acids-ircam/RAVE): Official implementation of the RAVE model: a Realtime Audio Variational autoEncoder
-- [AudioLDM](https://audioldm.github.io/): This toolbox aims to unify audio generation model evaluation for easier comparison
-- [Make-An-Audio](https://github.com/Text-to-Audio/Make-An-Audio): a conditional diffusion probabilistic model capable of generating high fidelity audio efficiently from X modality
-- [Diffuser](https://github.com/huggingface/diffusers): Diffusers is the go-to library for state-of-the-art pretrained diffusion models for generating images, audio, and even 3D structures of molecules
-- [MidiTok](https://github.com/Natooz/MidiTok): MIDI / symbolic music tokenizers for Deep Learning models
-- [muspy](https://salu133445.github.io/muspy/): an open source Python library for symbolic music generation
-- [MusicLM](https://google-research.github.io/seanet/musiclm/examples/): a model generating high-fidelity music from text descriptions
-- [riffusion](https://github.com/riffusion/riffusion): Stable diffusion for real-time music generation
-- [muzic](https://github.com/microsoft/muzic): Music Understanding and Generation with Artificial Intelligence
-- [midi-lm](https://github.com/jeremyjordan/midi-lm): Generative modeling of MIDI files
-- [UniAudio](https://github.com/yangdongchao/UniAudio): The Open Source Code of UniAudio
-- [MuseGAN](https://github.com/salu133445/musegan): An AI for Music Generation
-- [Bark](https://github.com/suno-ai/bark): Bark is Suno's open-source text-to-speech+ model. Text-Prompted Generative Audio Model
-- [MG²](https://github.com/shaopengw/Awesome-Music-Generation): Awesome music generation model——MG²
-- [MusicGPT](https://github.com/gabotechs/MusicGPT): Generate music based on natural language prompts using LLMs running locally
-- [InspireMusic](https://github.com/FunAudioLLM/InspireMusic): InspireMusic: A Unified Framework for Music, Song, Audio Generation.
-- [riffusion-hobby](https://github.com/riffusion/riffusion-hobby): Stable diffusion for real-time music generation
-- [MusicVAE](https://github.com/magenta/magenta/blob/main/magenta/models/music_vae/README.md): A hierarchical recurrent variational autoencoder for music
 - [MagentaRT](https://github.com/magenta/magenta-realtime): a Python library for live music audio generation on your local device
-- [OmniAudio](https://github.com/liuhuadai/OmniAudio): a model for generating spatial audio from 360-degree videos.
+- [Make-An-Audio](https://github.com/Text-to-Audio/Make-An-Audio): a conditional diffusion probabilistic model capable of generating high fidelity audio efficiently from X modality
+- [MG²](https://github.com/shaopengw/Awesome-Music-Generation): Awesome music generation model——MG²
+- [midi-lm](https://github.com/jeremyjordan/midi-lm): Generative modeling of MIDI files
 - [MidiLLM](https://github.com/slSeanWU/MIDI-LLM): an LLM for generating multitrack MIDI music from free-form text prompts
-- [Vision2Audio](https://github.com/Xiaohao-Liu/Awesome-Vison2Audio): A curated list of Vision (video/image) to Audio Generation
-- [AudioX](https://github.com/ZeyueT/AudioX): A Unified Framework for Anything-to-Audio Generation
-- [MMAudio](https://github.com/hkchengrex/MMAudio): Taming Multimodal Joint Training for High-Quality Video-to-Audio Synthesis
-- [genmusic_demo_list](https://github.com/affige/genmusic_demo_list): a list of demo websites for automatic music generation research
-- [HOT-Step-CPP](https://github.com/scragnog/HOT-Step-CPP): Turn dials. Summon bangers! NOW WITH MORE C++! Local AI music generation powered by GGML
-- [ACE-Step-Studio](https://github.com/timoncool/ACE-Step-Studio): Portable AI music generator — full songs with vocals, covers, music videos. One-click install, 100% offline, NVIDIA GPU
-- [ComfyUI_FL-HeartMuLa](https://github.com/filliptm/ComfyUI_FL-HeartMuLa): FL HeartMuLa - Multilingual AI music generation nodes for ComfyUI. Generate full songs with lyrics using HeartMuLa
-- [ComfyUI-MiniMax-Music-Production-Toolkit](https://github.com/jplenio/ComfyUI-MiniMax-Music-Production-Toolkit): Complete Production Environment for professional MiniMax Music 3 audio generation, including Prompt Generation, Metadata generation including Cover Art, Sound Enhancement to improve Minimax weaknesses, mastering, and saving in various file formats
-- [ComfyUI-FL-YuE2](https://github.com/filliptm/ComfyUI-FL-YuE2): YuE2 music generation and an editable piano roll for ComfyUI
-- [ComfyUI-SongScribe](https://github.com/TheLocalLab/ComfyUI-SongScribe): AI music prompt nodes for ComfyUI — 73 style presets plus song analysis for MiniMax Music 3 and YuE2. Runs on CPU
+- [MidiTok](https://github.com/Natooz/MidiTok): MIDI / symbolic music tokenizers for Deep Learning models
 - [minimax-music-ui](https://github.com/adambenhassen/minimax-music-ui): Suno-style web UI for a self-hosted MiniMax-Music3 inference server
-- [ComfyUI_YuE](https://github.com/smthemex/ComfyUI_YuE): YuE is a groundbreaking series of open-source foundation models designed for music generation, specifically for transforming lyrics into full songs (lyrics2song). you can use it in comfyUI
-- [ai-dj](https://github.com/innermost47/ai-dj): AI music generation for live performance - Standalone (Ableton Link) + VST3/AU. 8 tracks, 9 AI models. It occasionally hallucinates. Not a song generator - you still have to do the work. Stay human
-- [LocalAI](https://github.com/mudler/LocalAI): LocalAI is the open-source AI engine. Run any model - LLMs, vision, voice, image, video - on any hardware. No GPU required
-- [remiqora](https://github.com/inikolax/remiqora): Local AI music studio unifying ACE-Step 1.5 and YuE2-3B in one Vue interface — text-to-music generation, stem separation, MIDI transcription, and LoRA fine-tuning, with a built-in multitrack DAW
-- [YuE2-Studio](https://github.com/timoncool/YuE2-Studio): Local AI song generator with an editable score — YuE2 on your GPU: full songs with vocals, sheet music, covers, exact replay. Native Windows app, no Python, installer with auto-update
-- [ACE-Step-Studio-pinokio](https://github.com/timoncool/ACE-Step-Studio-pinokio): One-click Pinokio launcher for ACE-Step Studio — local AI music generation (Suno at home). Cross-platform: Win/Linux/macOS
-- [awesome-YuE](https://github.com/RevolutionLA/awesome-YuE): Curated list of the YuE / YuE2 open-source music generation ecosystem — UIs, quantization, ComfyUI nodes, Mac/MLX ports, cloud serving & tutorials. 70+ projects
+- [MMAudio](https://github.com/hkchengrex/MMAudio): Taming Multimodal Joint Training for High-Quality Video-to-Audio Synthesis
+- [MuseGAN](https://github.com/salu133445/musegan): An AI for Music Generation
+- [MusicLM](https://google-research.github.io/seanet/musiclm/examples/): a model generating high-fidelity music from text descriptions
+- [MusicVAE](https://github.com/magenta/magenta/blob/main/magenta/models/music_vae/README.md): A hierarchical recurrent variational autoencoder for music
+- [muspy](https://salu133445.github.io/muspy/): an open source Python library for symbolic music generation
+- [muzic](https://github.com/microsoft/muzic): Music Understanding and Generation with Artificial Intelligence
+- [OmniAudio](https://github.com/liuhuadai/OmniAudio): a model for generating spatial audio from 360-degree videos
+- [RAVE](https://github.com/acids-ircam/RAVE): Official implementation of the RAVE model: a Realtime Audio Variational autoEncoder
+- [riffusion](https://github.com/riffusion/riffusion): Stable diffusion for real-time music generation
+- [riffusion-hobby](https://github.com/riffusion/riffusion-hobby): Stable diffusion for real-time music generation
+- [StableAudio](https://github.com/Stability-AI/stable-audio-tools): Generative models for conditional audio generation
 - [SunoMCP](https://github.com/AceDataCloud/SunoMCP): MCP server for Suno AI music generation, lyrics, and cover workflows via Ace Data Cloud
+- [TorchSynth](https://github.com/torchsynth/torchsynth): A GPU-optional modular synthesizer in pytorch, 16200x faster than realtime, for audio ML researchers
+- [UniAudio](https://github.com/yangdongchao/UniAudio): The Open Source Code of UniAudio
+- [Vision2Audio](https://github.com/Xiaohao-Liu/Awesome-Vison2Audio): A curated list of Vision (video/image) to Audio Generation
+- [WaveGAN](https://github.com/chrisdonahue/wavegan): WaveGAN: Learn to synthesize raw audio with generative adversarial networks
 
 # Speech
 
@@ -221,93 +262,60 @@ AI audio, video, and multimodal models / runtimes that can run **locally** on re
 
 - [HuggingFace](https://huggingface.co/models?pipeline_tag=automatic-speech-recognition): speech recognition models on Hugging Face
 - [HuggingFace](https://huggingface.co/models?pipeline_tag=text-to-speech): text-to-speech models on Hugging Face
-- [metavoice-src](https://github.com/metavoiceio/metavoice-src): Foundational model for human-like, expressive TTS
-- [csm](https://github.com/SesameAILabs/csm): A Conversational Speech Generation Model
 - [ChatTTS](https://github.com/2noise/ChatTTS): A generative speech model for daily dialogue
+- [csm](https://github.com/SesameAILabs/csm): A Conversational Speech Generation Model
 - [Fish-Audio](https://github.com/fishaudio/fish-speech): Fish Audio S2 Pro is the most advanced multimodal model developed by Fish Audio
+- [metavoice-src](https://github.com/metavoiceio/metavoice-src): Foundational model for human-like, expressive TTS
 
 ## Benchmark
 
-- [ArtificialAnalysis](https://artificialanalysis.ai/speech-to-text): Speech to Text AI Model & Provider Leaderboard on Aritifical Analysis
-- [ArtificialAnalysis](https://artificialanalysis.ai/text-to-speech): Text to Speech AI Model & Provider Leaderboard on Aritifical Analysis
+- [ArtificialAnalysis](https://artificialanalysis.ai/speech-to-text): Speech to Text AI Model & Provider Leaderboard on Artificial Analysis
+- [ArtificialAnalysis](https://artificialanalysis.ai/text-to-speech): Text to Speech AI Model & Provider Leaderboard on Artificial Analysis
+- [benchmarks](https://github.com/coval-ai/benchmarks): Reproducible voice-AI benchmarking — TTS / STT latency and accuracy
 
 ## Recognition
 
-- [Whisper](https://github.com/openai/whisper): a multitasking model that can perform multilingual speech recognition, speech translation, and language identification
+- [annyang](https://github.com/TalAter/annyang): Speech recognition for your site
+- [AudenAI](https://github.com/AudenAI/Auden): A comprehensive toolbox for audio & multimodal understanding tasks including ASR, CLAP, audio captioning, speaker identification, speech-llm and more
 - [Deep Speech](https://github.com/mozilla/DeepSpeech): Mozilla's open-source speech-to-text engine
-- [Kaldi ASR](https://kaldi-asr.org/): open-source speech recognition toolkit written in C++
-- [PaddleSpeech](https://github.com/PaddlePaddle/PaddleSpeech?tab=readme-ov-file): Easy-to-use Speech Toolkit including Self-Supervised Learning model, SOTA/Streaming ASR with punctuation, Streaming TTS with text frontend, Speaker Verification System, End-to-End Speech Translation and Keyword Spotting
-- [NeMo](https://github.com/NVIDIA/NeMo): a framework for generative AI
-- [julius](https://github.com/julius-speech/julius): Open-Source Large Vocabulary Continuous Speech Recognition Engine
-- [speechbrain](https://speechbrain.github.io/): an open-source and all-in-one conversational AI toolkit based on PyTorch
-- [pocketsphinx](https://github.com/cmusphinx/pocketsphinx): A small speech recognizer
-- [FunASR](https://github.com/alibaba-damo-academy/FunASR): A Fundamental End-to-End Speech Recognition Toolkit and Open Source SOTA Pretrained Models
-- [NeuralSpeech](https://github.com/microsoft/NeuralSpeech): a research project at Microsoft Research Asia, which focuses on neural network based speech processing, including automatic speech recognition (ASR), text-to-speech synthesis (TTS), spatial audio synthesis, video dubbing, etc
 - [espnet](https://github.com/espnet/espnet): End-to-End Speech Processing Toolkit
+- [FunASR](https://github.com/alibaba-damo-academy/FunASR): A Fundamental End-to-End Speech Recognition Toolkit and Open Source SOTA Pretrained Models
+- [julius](https://github.com/julius-speech/julius): Open-Source Large Vocabulary Continuous Speech Recognition Engine
+- [Kaldi ASR](https://kaldi-asr.org/): open-source speech recognition toolkit written in C++
+- [NeMo](https://github.com/NVIDIA/NeMo): a framework for generative AI
+- [NeuralSpeech](https://github.com/microsoft/NeuralSpeech): a research project at Microsoft Research Asia, which focuses on neural network based speech processing, including automatic speech recognition (ASR), text-to-speech synthesis (TTS), spatial audio synthesis, video dubbing, etc
+- [PaddleSpeech](https://github.com/PaddlePaddle/PaddleSpeech?tab=readme-ov-file): Easy-to-use Speech Toolkit including Self-Supervised Learning model, SOTA/Streaming ASR with punctuation, Streaming TTS with text frontend, Speaker Verification System, End-to-End Speech Translation and Keyword Spotting
+- [pocketsphinx](https://github.com/cmusphinx/pocketsphinx): A small speech recognizer
 - [RealTimeSTT](https://github.com/KoljaB/RealtimeSTT): A robust, efficient, low-latency speech-to-text library with advanced voice activity detection, wake word activation and instant transcription
-- [AudenAI](https://github.com/AudenAI/Auden): A comprehensive toolbox for audio & multimodal understanding tasks including ASR, CLAP, audio captioning, speaker identification, speech-llm and more.
-- [OGAM](https://github.com/off-grid-ai/OGAM): The Swiss Army Knife of Offline AI. Chat, see, speak, and generate images on your phone or Mac — GGUF LLMs, vision, Whisper speech-to-text, Stable Diffusion, tool calling, and local-network servers. Runs on your CPU, GPU, or NPU. No account, no API key, zero data leaves your device
-- [matrix-live-diarizer](https://github.com/lgy1027/matrix-live-diarizer): Local-first meeting transcription — audio & transcripts never leave your machine. Live captions + upload diarization + voice matching
-- [voiceblender](https://github.com/VoiceBlender/voiceblender): A programmable Voice AI platform: SIP and WebRTC call control, multi-party mixing, recording, TTS/STT, and pluggable AI agents (ElevenLabs, VAPI, Pipecat, Deepgram) — all driven through a REST API, webhooks, and a WebSocket event stream
-- [dograh](https://github.com/dograh-hq/dograh): Open source voice AI platform. Self-hosted alternative to Vapi and Retell. On Prem, BYOK across  Speech to Speech or LLM/STT/TTS, with a visual workflow builder, MCP native and telephony support
-- [openwhispr](https://github.com/OpenWhispr/openwhispr): Voice-to-text dictation app with local (Nvidia Parakeet/Whisper) and cloud models (BYOK). Privacy-first and available cross-platform
-- [mlx-audio](https://github.com/Blaizzy/mlx-audio): A text-to-speech (TTS), speech-to-text (STT) and speech-to-speech (STS) library built on Apple's MLX framework, providing efficient speech analysis on Apple Silicon
-- [audio.cpp](https://github.com/0xShug0/audio.cpp): An all-in-one, pure C++ inference engine for audio models, powered by ggml. Supports TTS, STT, VAD, voice conversion, music generation, and more, with highly optimized performance. No Python dependency
-- [izwi](https://github.com/izwi-ai/izwi): Voice AI runtime. Local first transcription, speaker diarization, TTS, and voice cloning with an OpenAI compatible API
-- [murmur](https://github.com/janisbelozerovs-dev/murmur): Private, on-device voice dictation for macOS
-- [audio-ai-hub](https://github.com/BinWang28/audio-ai-hub): The hub for audio AI research: papers, open models, benchmarks & datasets across audio LLMs, speech recognition, TTS, music & audio generation
-- [macparakeet](https://github.com/moona3k/macparakeet): Fast, private, local-first voice app for Apple Silicon Macs — dictation, file/media transcription, meeting recording, Transforms, and a public automation CLI. Free and open-source
-- [speech_to_text](https://github.com/csdcorp/speech_to_text): A Flutter plugin that exposes device specific text to speech recognition capability
-- [petal](https://github.com/Aayush9029/petal): Petal is a native macOS menu bar app for fast, local-first audio transcription
 - [Speech](https://github.com/NVIDIA-NeMo/Speech): A scalable generative AI framework built for researchers and developers working on Large Language Models, Multimodal, and Speech AI (Automatic Speech Recognition and Text-to-Speech)
-- [vernacula](https://github.com/christopherthompson81/vernacula): ONNX speech pipeline library for ASR (diarization, VAD), and TTS
-- [benchmarks](https://github.com/coval-ai/benchmarks): Reproducible voice-AI benchmarking — TTS / STT latency and accuracy
-- [dictus-ios](https://github.com/getdictus/dictus-ios): Open-source iOS voice dictation keyboard — fully offline, private, no subscription required for core features
-- [CrispASR](https://github.com/CrispStrobe/CrispASR): C++ ggml runtime hub for multilingual ASR and TTS models: Cohere Transcribe, Parakeet TDT, Voxtral, Canary 1B v2, etc, plus universal forced alignment, and more
-- [lokalbot](https://github.com/stevyhacker/lokalbot): A local LLM workhorse that keeps a memory of your workday. On-device meeting notes, dictation, autocomplete, and recall for macOS. GPLv3
-- [mila](https://github.com/island-io/mila): Mila — native macOS local transcription app (whisper.cpp) with optional speaker diarization. Apache-2.0
-- [voice-ai](https://github.com/rapidaai/voice-ai): Rapida is an open-source, end-to-end voice AI orchestration platform for building real-time conversational voice agents with audio streaming, STT, TTS, VAD, multi-channel integration, agent state management, and observability
-- [typewhisper-win](https://github.com/TypeWhisper/typewhisper-win): TypeWhisper for Windows - Local speech-to-text with translation
-- [FluidAudio](https://github.com/FluidInference/FluidAudio): Frontier CoreML audio models in your apps — text-to-speech, speech-to-text, voice activity detection, and speaker diarization. In Swift, powered by SOTA open source
-- [HoldSpeak](https://github.com/karolswdev/HoldSpeak): Cross-platform local voice typing and meeting transcription for macOS and Linux
-- [localvoxtral](https://github.com/T0mSIlver/localvoxtral): Talk to your coding agents by voice. Realtime, fully local macOS dictation that streams words as you speak and grounds LLM polishing in the exact Claude Code session under your cursor — Ghostty, iTerm2, Terminal.app, even a herdr pane. 100% on-device on Apple Silicon
-- [Sotto](https://github.com/stofll/Sotto): Free, open-source, local-first voice dictation for Windows and macOS. Offline speech-to-text with Whisper, Parakeet and GigaAM. Dictate into any app with a hotkey
-- [annyang](https://github.com/TalAter/annyang): 💬 Speech recognition for your site
-- [vocalinux](https://github.com/VocaHQ/vocalinux): Free, open-source, 100% offline voice dictation for Linux. Speak and type anywhere via whisper.cpp, Whisper & VOSK engines, GPU-accelerated, works on X11 + Wayland!
+- [speech_to_text](https://github.com/csdcorp/speech_to_text): A Flutter plugin that exposes device specific text to speech recognition capability
+- [speechbrain](https://speechbrain.github.io/): an open-source and all-in-one conversational AI toolkit based on PyTorch
+- [Whisper](https://github.com/openai/whisper): a multitasking model that can perform multilingual speech recognition, speech translation, and language identification
 
 ## Production
 
 - [Descript audio codec](https://github.com/descriptinc/descript-audio-codec): State-of-the-art audio codec with 90x compression factor. Supports 44.1kHz, 24kHz, and 16kHz mono/stereo audio
 - [Descript audio tools](https://github.com/descriptinc/audiotools): Object-oriented handling of audio data, with GPU-powered augmentations, and more
 - [Meta encodec](https://github.com/facebookresearch/encodec): State-of-the-art deep learning based audio codec supporting both mono 24 kHz audio and stereo 48 kHz audio
-- [pipecat](https://github.com/pipecat-ai/pipecat): Open Source framework for voice and multimodal conversational AI
 
 ## Synthesis
 
+- [chatterbox](https://github.com/resemble-ai/chatterbox): Resemble AI's first production-grade open source TTS model
 - [Coqui TTS](https://github.com/coqui-ai/TTS): a deep learning toolkit for Text-to-Speech, battle-tested in research and production
 - [DiffSinger](https://github.com/MoonInTheRiver/DiffSinger): singing voice synthesis via shallow diffusion mechanism
-- [Real-Time-Voice-Cloning](https://github.com/CorentinJ/Real-Time-Voice-Cloning): Clone a voice in 5 seconds to generate arbitrary speech in real-time
-- [wavenet](https://github.com/ibab/tensorflow-wavenet): A TensorFlow implementation of DeepMind's WaveNet paper
-- [FastSpeech2](https://github.com/ming024/FastSpeech2): An implementation of Microsoft's "FastSpeech 2: Fast and High-Quality End-to-End Text to Speech"
-- [MelGAN](http://swpark.me/melgan/): Unofficial PyTorch implementation of MelGAN vocoder
-- [hifi-gan](https://github.com/jik876/hifi-gan): Generative Adversarial Networks for Efficient and High Fidelity Speech Synthesis
-- [tortoise-tts](https://github.com/neonbjb/tortoise-tts): A multi-voice TTS system trained with an emphasis on quality
-- [lyrebird](https://github.com/lyrebird-voice-changer/lyrebird): Simple and powerful voice changer for Linux, written with Python & GTK
 - [elevenlabs](https://github.com/elevenlabs/elevenlabs-python): The official Python API for ElevenLabs Text to Speech
-- [piper](https://github.com/rhasspy/piper): A fast, local neural text to speech system
-- [tts-generation-webui](https://github.com/rsxdalv/tts-generation-webui): TTS Generation Web UI (Bark, MusicGen + AudioGen, Tortoise, RVC, Vocos, Demucs, SeamlessM4T, MAGNet)
+- [FastSpeech2](https://github.com/ming024/FastSpeech2): An implementation of Microsoft's "FastSpeech 2: Fast and High-Quality End-to-End Text to Speech"
 - [GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS): 1 min voice data can also be used to train a good TTS model! (few shot voice cloning)
-- [Retrieval-based-Voice-Conversion-WebUI](https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI): Voice data <= 10 mins can also be used to train a good VC model!
+- [hifi-gan](https://github.com/jik876/hifi-gan): Generative Adversarial Networks for Efficient and High Fidelity Speech Synthesis
+- [kokoro](https://github.com/hexgrad/kokoro): an open-weight TTS model with 82 million parameters
+- [lyrebird](https://github.com/lyrebird-voice-changer/lyrebird): Simple and powerful voice changer for Linux, written with Python & GTK
+- [MelGAN](http://swpark.me/melgan/): Unofficial PyTorch implementation of MelGAN vocoder
 - [midi2voice](https://github.com/mathigatti/midi2voice): Singing synthesis from MIDI file
 - [OpenVoice](https://github.com/myshell-ai/OpenVoice): Instant voice cloning by MyShell
-- [chatterbox](https://github.com/resemble-ai/chatterbox): Resemble AI's first production-grade open source TTS model
-- [KittenTTS](https://github.com/KittenML/KittenTTS): State-of-the-art TTS model under 25MB
-- [TTS-arxiv-daily](https://github.com/liutaocode/TTS-arxiv-daily?tab=readme-ov-file): Automatically Update Text-to-speech (TTS) Papers Daily using Github Actions (Update Every 12th hours)
-- [kokoro](https://github.com/hexgrad/kokoro): an open-weight TTS model with 82 million parameters
-- [VoiceStudio](https://github.com/debpalash/VoiceStudio): VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages
-- [sglang-omni](https://github.com/sgl-project/sglang-omni): SGLang-Omni is a high-performance serving framework for audio models (TTS, ASR) and unified multimodal models
-- [Vocello](https://github.com/PowerBeef/Vocello): Vocello: a local, private voice studio for Apple Silicon. Write a script, pick or describe a voice, and generate speech on-device, faster than realtime on an 8 GB M2 Mac mini. Native Swift + MLX, no Python. Mac app out now, iPhone beta on TestFlight. (Formerly QwenVoice.)
-- [franken_tts](https://github.com/Dicklesworthstone/franken_tts): Pure-Rust, CPU-hyper-optimized runtime for Qwen3-TTS zero-shot voice cloning — turns the model's hidden 15-step residual-code microdecoder from its largest CPU liability into its largest optimization advantage
-- [OpenVoiceUI](https://github.com/MCERQUA/OpenVoiceUI): Voice-powered AI assistant platform — connect any LLM, any TTS, with a live web canvas, music generation, and agent orchestration using openclaw. Install: npx openvoiceui setup
-- [speech-android](https://github.com/soniqo/speech-android): On-device speech SDK for Android — ASR, TTS, VAD, and noise cancellation powered by ONNX Runtime with Qualcomm NNAPI acceleration
 - [Pandrator](https://github.com/lukaszliniewicz/Pandrator): Turn PDFs and EPUBs into audiobooks; subtitles or videos into dubbed videos (including translation), and more. For free. Pandrator uses local models, including voice-cloning (instant, RVC-enhanced, XTTS fine-tuning) and LLM processing. It aspires to be a user-friendly app with a GUI, an installer and all-in-one packages
+- [Real-Time-Voice-Cloning](https://github.com/CorentinJ/Real-Time-Voice-Cloning): Clone a voice in 5 seconds to generate arbitrary speech in real-time
+- [Retrieval-based-Voice-Conversion-WebUI](https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI): Voice data <= 10 mins can also be used to train a good VC model!
+- [tortoise-tts](https://github.com/neonbjb/tortoise-tts): A multi-voice TTS system trained with an emphasis on quality
+- [TTS-arxiv-daily](https://github.com/liutaocode/TTS-arxiv-daily?tab=readme-ov-file): Automatically Update Text-to-speech (TTS) Papers Daily using Github Actions (Update Every 12th hours)
+- [tts-generation-webui](https://github.com/rsxdalv/tts-generation-webui): TTS Generation Web UI (Bark, MusicGen + AudioGen, Tortoise, RVC, Vocos, Demucs, SeamlessM4T, MAGNet)
+- [wavenet](https://github.com/ibab/tensorflow-wavenet): A TensorFlow implementation of DeepMind's WaveNet paper
