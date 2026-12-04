@@ -44,6 +44,9 @@ Featured demos across the music-technology conference surface (see [yyf/music-te
 ## Model
 
 
+- [agent-plugin](https://github.com/ChatCut-Inc/agent-plugin) (Apache-2.0 · Commercial OK): AI video editor for agents. ChatCut plugin and MCP server for Codex, ChatGPT, Claude Code, Cursor, Grok, Gemini CLI, WorkBuddy, Doubao Work and Qwen Work: edit your own footage by chatting, add captions and subtitles, remove silences and filler words, create motion graphics, and export an editable timeline
+- [any-audio](https://github.com/cloudoyx/any-audio) (MIT · Commercial OK): Agent-led audio production toolkit: sampled instruments, timeline-based arranging, sound effects, TTS, multitrack mixing, and video muxing
+- [TTS-Audio-Suite](https://github.com/diodiogod/TTS-Audio-Suite) (unknown · Restricted): A ComfyUI custom node integration for local multi-engine multi-language Text-to-Speech and Voice Conversion. Supports: RVC, Echo-TTS, Qwen3-TTS, Cozy Voice 3, Step Audio EditX, IndexTTS-2, Chatterbox (classic and multilingual), F5-TTS, Higgs Audio 2, 3, and VibeVoice with unlimited text length, SRT timing, Character support, and many audio tools
 # Pipelines
 
 Emerging and popular AI audio pipelines that chain or orchestrate models for real-world use — voice agents, music creation, sound production, film, gaming, realtime, meeting tools, and end-to-end studios.
@@ -57,6 +60,7 @@ Emerging and popular AI audio pipelines that chain or orchestrate models for rea
 - [voice-ai](https://github.com/rapidaai/voice-ai): Rapida is an open-source, end-to-end voice AI orchestration platform for building real-time conversational voice agents with audio streaming, STT, TTS, VAD, multi-channel integration, agent state management, and observability
 - [voiceblender](https://github.com/VoiceBlender/voiceblender): A programmable Voice AI platform: SIP and WebRTC call control, multi-party mixing, recording, TTS/STT, and pluggable AI agents (ElevenLabs, VAPI, Pipecat, Deepgram) — all driven through a REST API, webhooks, and a WebSocket event stream
 
+- [RagbaarNet](https://github.com/poripouria/RagbaarNet): Real-Time Event-Driven Music Generation Platform
 # LoRA
 
 Popular and emerging LoRA / PEFT adapters and fine-tunes for AI audio, speech, and music applications.
@@ -64,6 +68,7 @@ Popular and emerging LoRA / PEFT adapters and fine-tunes for AI audio, speech, a
 ## Applications
 
 
+- [Ruach_Studio](https://github.com/igrbible/Ruach_Studio): Ruach Studio: a free, open-source, local AI music generator, an open alternative to SUNO, powered by YuE2-RS-FTW-4.6B. YuE2 Musician, Drama 3 Narrator, QWEN Writer, Refiner (30+ nodes, Piano Roll, DAW), QWEN IMAGE Cover Artist, MiniMax H3 Videographer, LoRA Trainer, Librarian
 # Local
 
 AI audio, video, and multimodal models and runtimes that run **locally** on resource-constrained hardware (macOS, Apple Silicon / MLX, CPU or quantized, consumer GPU, edge devices) — not cloud server farms. Prefer on-device / offline tools; verify accelerator, OS, and RAM/disk requirements in each README.
@@ -108,6 +113,9 @@ AI audio, video, and multimodal models and runtimes that run **locally** on reso
 - [yovoice](https://github.com/leemysw/yovoice): Open-source local AI audio & music studio for macOS and Windows — TTS, voice cloning, songs with lyrics, and multi-track scores, 100% offline
 - [YuE2-Studio](https://github.com/timoncool/YuE2-Studio): Local AI song generator with an editable score — YuE2 on your GPU: full songs with vocals, sheet music, covers, exact replay. Native Windows app, no Python, installer with auto-update
 
+- [unsloth](https://github.com/unslothai/unsloth) (MLX · macOS): Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more
+- [hex](https://github.com/anomalyco/hex) (unknown · Linux / Windows): Local voice dictation for mac, windows and linux
+- [blurt](https://github.com/AssemblyAI/blurt) (unknown · macOS): Open-source macOS dictation that turns speech into polished text in the app you're already using. Powered by AssemblyAI
 # Audio
 
 ## Benchmark
