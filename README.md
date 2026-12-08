@@ -44,6 +44,9 @@ Featured demos across the music-technology conference surface (see [yyf/music-te
 ## Model
 
 
+- [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) (MIT · Commercial OK): 利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow
+- [any-audio](https://github.com/cloudoyx/any-audio) (MIT · Commercial OK): Agent-led audio production toolkit: sampled instruments, timeline-based arranging, sound effects, TTS, multitrack mixing, and video muxing
+- [TTS-Audio-Suite](https://github.com/diodiogod/TTS-Audio-Suite) (unknown · Restricted): A ComfyUI custom node integration for local multi-engine multi-language Text-to-Speech and Voice Conversion. Supports: RVC, Echo-TTS, Qwen3-TTS, Cozy Voice 3, Step Audio EditX, IndexTTS-2, Chatterbox (classic and multilingual), F5-TTS, Higgs Audio 2, 3, and VibeVoice with unlimited text length, SRT timing, Character support, and many audio tools
 # Pipelines
 
 Emerging and popular AI audio pipelines that chain or orchestrate models for real-world use — voice agents, music creation, sound production, film, gaming, realtime, meeting tools, and end-to-end studios.
@@ -57,6 +60,8 @@ Emerging and popular AI audio pipelines that chain or orchestrate models for rea
 - [voice-ai](https://github.com/rapidaai/voice-ai): Rapida is an open-source, end-to-end voice AI orchestration platform for building real-time conversational voice agents with audio streaming, STT, TTS, VAD, multi-channel integration, agent state management, and observability
 - [voiceblender](https://github.com/VoiceBlender/voiceblender): A programmable Voice AI platform: SIP and WebRTC call control, multi-party mixing, recording, TTS/STT, and pluggable AI agents (ElevenLabs, VAPI, Pipecat, Deepgram) — all driven through a REST API, webhooks, and a WebSocket event stream
 
+- [muesli](https://github.com/Muesli-HQ/muesli): Muesli: agent-native local meeting transcription + dictation for macOS (Granola + WisprFlow + Littlebird alternative)
+- [OpenVideoHarness](https://github.com/ZLHad/OpenVideoHarness): A controllable workflow for making videos with code, open source: say one sentence, a coding agent (Claude Code, Codex) writes the code and renders the film, and you direct every step in a visual Studio. 用代码做视频的一套可控工作流：说一句话，agent 写代码出片；每一步看得见、改得动、能重做，你在 Studio 里当导演。
 # LoRA
 
 Popular and emerging LoRA / PEFT adapters and fine-tunes for AI audio, speech, and music applications.
@@ -108,6 +113,9 @@ AI audio, video, and multimodal models and runtimes that run **locally** on reso
 - [yovoice](https://github.com/leemysw/yovoice): Open-source local AI audio & music studio for macOS and Windows — TTS, voice cloning, songs with lyrics, and multi-track scores, 100% offline
 - [YuE2-Studio](https://github.com/timoncool/YuE2-Studio): Local AI song generator with an editable score — YuE2 on your GPU: full songs with vocals, sheet music, covers, exact replay. Native Windows app, no Python, installer with auto-update
 
+- [openless](https://github.com/Open-Less/openless) (unknown · macOS / Windows): Hold a key, speak, release — AI-polished text appears at your cursor in any app. Open-source voice input for macOS & Windows. (按住快捷键说话，松开即得润色后的文字)
+- [piper-plus](https://github.com/ayutaz/piper-plus) (MLX + CUDA · unknown): Multilingual neural TTS (6 languages: JA/EN/ZH/ES/FR/PT, code supports SV) — C++, C#, Rust, Go, Python, npm (WASM). VITS + Prosody, streaming, CUDA/CoreML/DirectML. pip install piper-plus | npm install piper-plus | cargo install piper-plus-cli
+- [CrisperWeaver](https://github.com/CrispStrobe/CrisperWeaver) (unknown · unknown): On-device speech-to-text Flutter app powered by CrispASR (ggml / Whisper) — offline, multi-platform, AGPL-3.0
 # Audio
 
 ## Benchmark
@@ -292,6 +300,7 @@ AI audio, video, and multimodal models and runtimes that run **locally** on reso
 - [speechbrain](https://speechbrain.github.io/): an open-source and all-in-one conversational AI toolkit based on PyTorch
 - [Whisper](https://github.com/openai/whisper): a multitasking model that can perform multilingual speech recognition, speech translation, and language identification
 
+- [whispy](https://github.com/daaku/whispy): Speech-to-text typing for Linux/Wayland using Whisper
 ## Production
 
 - [Descript audio codec](https://github.com/descriptinc/descript-audio-codec): State-of-the-art audio codec with 90x compression factor. Supports 44.1kHz, 24kHz, and 16kHz mono/stereo audio
