@@ -12,11 +12,14 @@ from scout import (  # noqa: E402
     COMMERCIAL_OK_SECTION,
     CONFERENCE_TOPICS_SOURCE,
     KEEP_THRESHOLD,
+    LATENCY_NON_REALTIME_SECTION,
+    LATENCY_REALTIME_SECTION,
     LOCAL_SECTION,
     LORA_SECTION,
     MAX_PER_SECTION,
     MIN_CATEGORY_SCORE,
     MIN_COMMERCIAL_OK_PR_SLOTS,
+    MIN_LATENCY_PR_SLOTS,
     MIN_LOCAL_PR_SLOTS,
     MIN_LORA_PR_SLOTS,
     MIN_MODEL_PR_SLOTS,
@@ -27,14 +30,17 @@ from scout import (  # noqa: E402
     build_pr_body,
     categorize,
     format_license_annotation,
+    infer_accel_label,
     infer_local_hw,
     license_tier,
     negative_hit,
     select_for_pr,
     should_route_commercial_ok,
+    should_route_latency,
     should_route_local,
     should_route_lora,
     should_route_pipeline,
+    star_velocity,
 )
 
 CASES: list[tuple[str, str, list[str], tuple[str, str]]] = [
@@ -232,21 +238,26 @@ def _fake_candidate(
     license_spdx: str | None = None,
     license_tier_name: str = "skip",
     stars: int = 50,
+    forks: int = 0,
+    created_days_ago: int = 100,
 ) -> Candidate:
-    from datetime import datetime, timezone
+    from datetime import datetime, timedelta, timezone
 
+    now = datetime.now(timezone.utc)
     return Candidate(
         full_name=name,
         html_url=f"https://github.com/{name}",
         description="x" * 20,
         stars=stars,
-        pushed_at=datetime.now(timezone.utc),
+        pushed_at=now,
         category=category,
         category_score=cat_score,
         confidence=conf,
         rationale="test",
         license_spdx=license_spdx,
         license_tier=license_tier_name,
+        forks=forks,
+        created_at=now - timedelta(days=created_days_ago),
     )
 
 
@@ -726,7 +737,109 @@ def main() -> int:
         f"first={selected6[0].full_name if selected6 else None}"
     )
 
-    total = len(CASES) + len(WEAK) + len(NEGATIVE_CASES) + 11
+    # Latency: realtime vs non-realtime models (stars → ★/day → forks).
+    ok_lat_route = (
+        should_route_latency(
+            "org/rt-asr",
+            "Low-latency realtime streaming speech recognition model",
+            ["realtime", "asr"],
+            ("Speech", "Recognition"),
+        )
+        == LATENCY_REALTIME_SECTION
+        and should_route_latency(
+            "org/batch-music",
+            "Foundation model for offline generation of full-song music",
+            ["foundation-model", "music-generation"],
+            ("Music", "Model"),
+        )
+        == LATENCY_NON_REALTIME_SECTION
+        and should_route_latency(
+            "org/plain-tool",
+            "Generic audio utilities without latency framing",
+            ["audio"],
+            ("Audio", "Framework"),
+        )
+        is None
+    )
+    ok_vel = abs(star_velocity(100, None) - 0.0) < 1e-9
+    from datetime import datetime, timedelta, timezone
+
+    created = datetime.now(timezone.utc) - timedelta(days=50)
+    ok_vel = ok_vel and abs(star_velocity(100, created) - 2.0) < 1e-9
+    ok_accel = (
+        infer_accel_label("org/x", "CUDA NVIDIA GPU required for ASR", [])
+        == "CUDA only"
+        and infer_accel_label("org/y", "MLX Apple Silicon speech model", ["mlx"])
+        == "MLX-compatible"
+    )
+    status = "OK" if ok_lat_route and ok_vel and ok_accel else "FAIL"
+    if not (ok_lat_route and ok_vel and ok_accel):
+        failed += 1
+    print(f"{status}: should_route_latency + star_velocity + accel")
+
+    stats7 = RunStats()
+    latency_pool = [
+        _fake_candidate(
+            "org/hot-rt",
+            LATENCY_REALTIME_SECTION,
+            20,
+            72,
+            stars=500,
+            forks=80,
+            created_days_ago=200,
+        ),
+        _fake_candidate(
+            "org/new-nrt",
+            LATENCY_NON_REALTIME_SECTION,
+            18,
+            68,
+            stars=40,
+            forks=5,
+            created_days_ago=20,
+        ),
+    ]
+    latency_pool[0].description = (
+        "Popular realtime low-latency streaming TTS model for speech"
+    )
+    latency_pool[1].description = (
+        "Emerging foundation model for offline music generation"
+    )
+    hot_pool7 = [
+        _fake_candidate(f"org/tool-{i}", ("Speech", "Recognition"), 50 - i, 90 - i)
+        for i in range(8)
+    ]
+    selected7 = select_for_pr(latency_pool + hot_pool7, stats7)
+    latency_count = sum(
+        1
+        for c in selected7
+        if c.category in {LATENCY_REALTIME_SECTION, LATENCY_NON_REALTIME_SECTION}
+    )
+    ok_lat_slots = latency_count >= min(MIN_LATENCY_PR_SLOTS, len(latency_pool))
+    # Prefer seeding both modes; first latency entry should be highest stars.
+    ok_lat_modes = {LATENCY_REALTIME_SECTION, LATENCY_NON_REALTIME_SECTION}.issubset(
+        {c.category for c in selected7}
+    )
+    body7 = build_pr_body("2026-05-08", RunStats(scanned=1), selected7)
+    ok_lat_body = (
+        "Latency — realtime vs non-realtime models" in body7
+        and "| Mode | Stars | ★/day | Forks | Accel |" in body7
+        and "org/hot-rt" in body7
+        and body7.index("## Latency") < body7.index("## Latest & popular models")
+        and body7.index("## Local") < body7.index("## Latency")
+    )
+    status = (
+        "OK"
+        if ok_lat_slots and ok_lat_modes and ok_lat_body
+        else "FAIL"
+    )
+    if not (ok_lat_slots and ok_lat_modes and ok_lat_body):
+        failed += 1
+    print(
+        f"{status}: latency count={latency_count} "
+        f"(min={MIN_LATENCY_PR_SLOTS}); modes={ok_lat_modes}"
+    )
+
+    total = len(CASES) + len(WEAK) + len(NEGATIVE_CASES) + 13
     print(f"\n{total - failed}/{total} passed")
     return 1 if failed else 0
 
