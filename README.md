@@ -13,6 +13,9 @@ Community list of **open-source** AI tools, models, and datasets for audio, musi
   - [Applications](#applications-1)
 - [Local](#local)
   - [Model](#model-1)
+- [Latency](#latency)
+  - [Realtime](#realtime)
+  - [Non-realtime](#non-realtime)
 - [Audio](#audio)
   - [Benchmark](#benchmark)
   - [Dataset](#dataset)
@@ -107,6 +110,14 @@ AI audio, video, and multimodal models and runtimes that run **locally** on reso
 - [VoiceStudio](https://github.com/debpalash/VoiceStudio): VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages
 - [yovoice](https://github.com/leemysw/yovoice): Open-source local AI audio & music studio for macOS and Windows — TTS, voice cloning, songs with lyrics, and multi-track scores, 100% offline
 - [YuE2-Studio](https://github.com/timoncool/YuE2-Studio): Local AI song generator with an editable score — YuE2 on your GPU: full songs with vocals, sheet music, covers, exact replay. Native Windows app, no Python, installer with auto-update
+
+# Latency
+
+Open-source **audio / music / speech** models split by latency class. Ranked in daily scout by **stars → stars/days-since-release → forks**. Entries note **CUDA only** vs **MLX-compatible** when discoverable from the repo description (verify README).
+
+## Realtime
+
+## Non-realtime
 
 # Audio
 

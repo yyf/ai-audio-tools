@@ -20,7 +20,7 @@ from pathlib import Path
 
 # --- v1 locked config (keep in sync with automation/SPEC.md) ---
 
-MAX_QUERIES = 13
+MAX_QUERIES = 15
 MAX_RESULTS_PER_QUERY = 10
 MAX_CANDIDATES = 30
 MIN_STARS = 10
@@ -28,7 +28,7 @@ RECENCY_DAYS = 90
 HIGH_QUALITY_THRESHOLD = 55
 KEEP_THRESHOLD = 70  # PR body: Keep (≥70) vs Review (55–69)
 PR_THRESHOLD = 1
-MAX_PR_ENTRIES = 12
+MAX_PR_ENTRIES = 14
 MAX_PER_SECTION = 3  # max entries per Domain > Subsection in one PR
 # Reserve PR slots for Audio|Music|Speech > Model (latest open-source models task).
 MIN_MODEL_PR_SLOTS = 2
@@ -43,6 +43,9 @@ MIN_LORA_SCORE = 6
 # Reserve PR slots for Local > Model (on-device / macOS / resource-constrained).
 MIN_LOCAL_PR_SLOTS = 2
 MIN_LOCAL_SCORE = 8
+# Reserve PR slots for Latency > Realtime|Non-realtime models.
+MIN_LATENCY_PR_SLOTS = 2
+MIN_LATENCY_SCORE = 8
 MIN_DESCRIPTION_LEN = 15  # skip empty / placeholder descriptions
 BOT_BRANCH_PREFIX = "bot/daily-candidates-"
 README_PATH = Path("README.md")
@@ -235,6 +238,55 @@ LOCAL_MODALITY_SIGNALS: list[tuple[str, int]] = [
     ("vision-language-audio", 5),
 ]
 
+# Latency: real-time vs non-real-time open-source audio/music/speech models.
+LATENCY_DOMAIN = "Latency"
+LATENCY_REALTIME_SECTION = (LATENCY_DOMAIN, "Realtime")
+LATENCY_NON_REALTIME_SECTION = (LATENCY_DOMAIN, "Non-realtime")
+LATENCY_SECTIONS = {LATENCY_REALTIME_SECTION, LATENCY_NON_REALTIME_SECTION}
+LATENCY_REALTIME_SIGNALS: list[tuple[str, int]] = [
+    ("real-time", 7),
+    ("realtime", 7),
+    ("low-latency", 7),
+    ("low latency", 7),
+    ("streaming", 6),
+    ("live inference", 6),
+    ("live audio", 5),
+    ("online inference", 5),
+    ("interactive", 4),
+    ("faster than realtime", 5),
+    ("faster than real-time", 5),
+]
+LATENCY_NON_REALTIME_SIGNALS: list[tuple[str, int]] = [
+    ("non-realtime", 7),
+    ("non-real-time", 7),
+    ("non realtime", 7),
+    ("non real-time", 7),
+    ("batch inference", 6),
+    ("offline generation", 6),
+    ("offline synthesis", 5),
+    ("foundation model", 5),
+    ("pretrained model", 4),
+    ("full-song", 4),
+    ("full song", 4),
+    ("high-fidelity generation", 4),
+    ("research model", 3),
+]
+LATENCY_MODALITY_SIGNALS: list[tuple[str, int]] = [
+    ("audio", 3),
+    ("speech", 3),
+    ("music", 3),
+    ("voice", 3),
+    ("whisper", 4),
+    ("tts", 4),
+    ("asr", 4),
+    ("text-to-speech", 4),
+    ("speech-to-text", 4),
+    ("music generation", 4),
+    ("text-to-music", 4),
+    ("sound effect", 3),
+    ("foley", 3),
+]
+
 FRIENDLY_LICENSES = {
     "mit",
     "apache-2.0",
@@ -423,6 +475,7 @@ NOTABLE_ORGS = {
 #   Pipelines > Applications     (AI audio pipelines: speech/music/film/gaming/…)
 #   LoRA > Applications          (popular/emerging audio LoRA / PEFT adapters)
 #   Local > Model                (on-device / macOS / MLX / resource-constrained)
+#   Latency > Realtime | Non-realtime  (stars → ★/day → forks ranking)
 #   Audio  > Benchmark | Dataset | Annotation | Model | Security | Framework
 #   Music  > Model | Benchmark | Analysis | Production | Generation
 #   Speech > Model | Benchmark | Recognition | Production | Synthesis
@@ -466,7 +519,7 @@ NEGATIVE_KEYWORDS: list[str] = [
 
 # Bonus when GitHub topics include these (cleaner signal than free-text).
 # Confidence bonus when GitHub topics match curated tags (includes industry
-# conference surface + pipeline/LoRA/Local extras).
+# conference surface + pipeline/LoRA/Local/Latency extras).
 TOPIC_BONUS: set[str] = set(AUDIO_INDUSTRY_CONFERENCE_TOPICS) | {
     "pretrained-model",
     "voice-agent",
@@ -481,6 +534,10 @@ TOPIC_BONUS: set[str] = set(AUDIO_INDUSTRY_CONFERENCE_TOPICS) | {
     "on-device",
     "gguf",
     "coreml",
+    "realtime",
+    "real-time",
+    "streaming",
+    "low-latency",
 }
 
 # Ideal applications for the latest-models task (soft preference, not a hard filter).
@@ -811,6 +868,8 @@ class Candidate:
     dedupe_note: str = "not in README"
     license_spdx: str | None = None
     license_tier: str = "restricted"  # friendly | ok_with_care | restricted
+    forks: int = 0
+    created_at: datetime | None = None
 
 
 @dataclass
@@ -935,6 +994,7 @@ _FEATURED_DOMAINS = {
     PIPELINES_DOMAIN,
     LORA_DOMAIN,
     LOCAL_DOMAIN,
+    LATENCY_DOMAIN,
 }
 
 
@@ -1070,6 +1130,90 @@ def should_route_local(
         return False
     score, _ = local_run_score(full_name, description, topics)
     return score >= MIN_LOCAL_SCORE
+
+
+def latency_mode_score(
+    full_name: str,
+    description: str,
+    topics: list[str] | set[str],
+) -> tuple[str | None, int, list[str]]:
+    """Classify realtime vs non-realtime; require audio/music/speech modality.
+
+    Returns (mode, score, labels) where mode is 'realtime', 'non-realtime',
+    or None when signals are too weak.
+    """
+    topic_str = " ".join(topics)
+    blob = f"{full_name} {description} {topic_str}".lower()
+    rt_pts, _ = _weighted_score(blob, LATENCY_REALTIME_SIGNALS)
+    nrt_pts, _ = _weighted_score(blob, LATENCY_NON_REALTIME_SIGNALS)
+    mod_pts, _ = _weighted_score(blob, LATENCY_MODALITY_SIGNALS)
+    if mod_pts <= 0:
+        return None, 0, []
+    labels: list[str] = []
+    # Prefer realtime when both fire.
+    if rt_pts > 0 and rt_pts >= nrt_pts:
+        labels = [
+            phrase
+            for phrase, _w in LATENCY_REALTIME_SIGNALS
+            if _phrase_matches(blob, phrase)
+        ]
+        labels.append("A/V modality")
+        return "realtime", rt_pts + min(6, mod_pts), labels
+    if nrt_pts > 0:
+        labels = [
+            phrase
+            for phrase, _w in LATENCY_NON_REALTIME_SIGNALS
+            if _phrase_matches(blob, phrase)
+        ]
+        labels.append("A/V modality")
+        return "non-realtime", nrt_pts + min(6, mod_pts), labels
+    return None, 0, []
+
+
+def should_route_latency(
+    full_name: str,
+    description: str,
+    topics: list[str] | set[str],
+    category: tuple[str, str],
+) -> tuple[str, str] | None:
+    """Route into Latency > Realtime or Latency > Non-realtime when scored."""
+    if category[0] in _FEATURED_DOMAINS:
+        return None
+    mode, score, _ = latency_mode_score(full_name, description, topics)
+    if mode is None or score < MIN_LATENCY_SCORE:
+        return None
+    if mode == "realtime":
+        return LATENCY_REALTIME_SECTION
+    return LATENCY_NON_REALTIME_SECTION
+
+
+def star_velocity(stars: int, created_at: datetime | None, now: datetime | None = None) -> float:
+    """Stars per day since GitHub repo creation (release proxy)."""
+    if not created_at:
+        return 0.0
+    now = now or datetime.now(timezone.utc)
+    created = created_at if created_at.tzinfo else created_at.replace(tzinfo=timezone.utc)
+    days = max(1, (now - created).days)
+    return stars / days
+
+
+def infer_accel_label(
+    full_name: str,
+    description: str,
+    topics: list[str] | set[str] | None = None,
+) -> str:
+    """CUDA only vs MLX-compatible (heuristic from description/topics)."""
+    hw = infer_local_hw(full_name, description, topics)
+    accel = hw["accel"]
+    if accel == "MLX":
+        return "MLX-compatible"
+    if accel == "MLX + CUDA":
+        return "MLX + CUDA"
+    if accel == "CUDA":
+        return "CUDA only"
+    if accel in {"CPU", "CPU/quantized"}:
+        return accel
+    return "unknown"
 
 
 def infer_local_hw(
@@ -1436,6 +1580,42 @@ def score_repo(
             score += 3
             reasons.append("emerging + popular")
 
+    # Latency: realtime vs non-realtime models (stars / ★/day / forks).
+    if category in LATENCY_SECTIONS:
+        mode, lat_pts, lat_labels = latency_mode_score(
+            repo.get("full_name") or "",
+            description,
+            topics,
+        )
+        if lat_pts >= MIN_LATENCY_SCORE:
+            score += min(10, 4 + lat_pts // 2)
+            reasons.append(
+                f"latency {mode or 'model'} "
+                f"({', '.join(lat_labels[:3]) or 'signals'})"
+            )
+        forks = int(repo.get("forks_count") or 0)
+        created_raw = repo.get("created_at")
+        created_at = None
+        if created_raw:
+            created_at = datetime.fromisoformat(created_raw.replace("Z", "+00:00"))
+        vel = star_velocity(stars, created_at)
+        if stars >= 50:
+            score += 3
+            reasons.append(f"stars ({stars})")
+        if vel >= 1.0:
+            score += 3
+            reasons.append(f"★/day ({vel:.2f})")
+        elif vel >= 0.2:
+            score += 1
+            reasons.append(f"★/day ({vel:.2f})")
+        if forks >= 20:
+            score += 2
+            reasons.append(f"forks ({forks})")
+        accel = infer_accel_label(repo.get("full_name") or "", description, topics)
+        if accel != "unknown":
+            score += 2
+            reasons.append(f"accel ({accel})")
+
     score = min(score, 100)
     rationale = "; ".join(reasons) if reasons else "matched search filters"
     return score, rationale
@@ -1467,6 +1647,19 @@ def _is_local_candidate(c: Candidate) -> bool:
 def _local_rank_score(c: Candidate) -> int:
     score, _ = local_run_score(c.full_name, c.description, [])
     return score
+
+
+def _is_latency_candidate(c: Candidate) -> bool:
+    return c.category in LATENCY_SECTIONS
+
+
+def _latency_rank_key(c: Candidate) -> tuple[float, float, float]:
+    """Rank Latency band: stars > stars/days-since-release > forks."""
+    return (
+        float(c.stars),
+        star_velocity(c.stars, c.created_at),
+        float(c.forks),
+    )
 
 
 def _production_app_score(c: Candidate) -> int:
@@ -1506,10 +1699,10 @@ def _lora_rank_score(c: Candidate) -> int:
 def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidate]:
     """Rank by ToC fit, then confidence; cap per README section.
 
-    Reserves Commercial OK, Pipelines, LoRA, Local, then
+    Reserves Commercial OK, Pipelines, LoRA, Local, Latency, then
     Audio|Music|Speech > Model. Prefer popular + recent for
-    pipelines/LoRA/Local/models; soft-prefer MIT/Apache for Commercial OK
-    (all license tiers labeled).
+    pipelines/LoRA/Local/models; Latency ranks stars → ★/day → forks;
+    soft-prefer MIT/Apache for Commercial OK (all license tiers labeled).
     """
     ranked = sorted(
         candidates,
@@ -1548,6 +1741,15 @@ def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidat
             -c.stars,
             -c.pushed_at.timestamp(),
             -_local_rank_score(c),
+            -c.confidence,
+        ),
+    )
+    latency = sorted(
+        [c for c in ranked if _is_latency_candidate(c)],
+        key=lambda c: (
+            -_latency_rank_key(c)[0],
+            -_latency_rank_key(c)[1],
+            -_latency_rank_key(c)[2],
             -c.confidence,
         ),
     )
@@ -1615,7 +1817,27 @@ def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidat
         if try_add(c):
             local_added += 1
 
-    # 5) Seed Audio|Music|Speech > Model band.
+    # 5) Seed Latency (realtime vs non-realtime); prefer both modes.
+    latency_added = 0
+    realtime_pool = [c for c in latency if c.category == LATENCY_REALTIME_SECTION]
+    non_realtime_pool = [
+        c for c in latency if c.category == LATENCY_NON_REALTIME_SECTION
+    ]
+    # Alternate: one realtime, one non-realtime, then fill by rank.
+    for pool in (realtime_pool, non_realtime_pool):
+        if latency_added >= MIN_LATENCY_PR_SLOTS:
+            break
+        for c in pool:
+            if try_add(c):
+                latency_added += 1
+                break
+    for c in latency:
+        if latency_added >= MIN_LATENCY_PR_SLOTS:
+            break
+        if try_add(c):
+            latency_added += 1
+
+    # 6) Seed Audio|Music|Speech > Model band.
     model_added = 0
     for c in models:
         if model_added >= MIN_MODEL_PR_SLOTS:
@@ -1623,13 +1845,13 @@ def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidat
         if try_add(c):
             model_added += 1
 
-    # 6) Fill remaining slots with the overall ranked list.
+    # 7) Fill remaining slots with the overall ranked list.
     for c in ranked:
         if len(selected) >= MAX_PR_ENTRIES:
             break
         try_add(c)
 
-    # Order: Commercial OK → Pipelines → LoRA → Local → ToC models → others.
+    # Order: Commercial OK → Pipelines → LoRA → Local → Latency → models → others.
     def _band(c: Candidate) -> int:
         if _is_commercial_ok_candidate(c):
             return 0
@@ -1639,16 +1861,21 @@ def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidat
             return 2
         if _is_local_candidate(c):
             return 3
-        if _is_model_candidate(c):
+        if _is_latency_candidate(c):
             return 4
-        return 5
+        if _is_model_candidate(c):
+            return 5
+        return 6
 
     selected.sort(
         key=lambda c: (
             _band(c),
             _preferred_license_rank(c) if _is_commercial_ok_candidate(c) else 0,
-            -c.stars if _band(c) <= 4 else 0,
-            -c.pushed_at.timestamp() if _band(c) <= 4 else 0,
+            (-_latency_rank_key(c)[0], -_latency_rank_key(c)[1], -_latency_rank_key(c)[2])
+            if _is_latency_candidate(c)
+            else (0.0, 0.0, 0.0),
+            -c.stars if _band(c) in {0, 1, 2, 3, 5} else 0,
+            -c.pushed_at.timestamp() if _band(c) in {0, 1, 2, 3, 5} else 0,
             -c.category_score,
             -c.confidence,
             -c.stars,
@@ -1726,7 +1953,7 @@ def collect_candidates(existing: set[str], rejected: set[str], stats: RunStats) 
 
             spdx = repo_license_spdx(repo)
             tier = license_tier(spdx)
-            # Featured bands: Pipelines → LoRA → Local → Commercial OK.
+            # Featured bands: Pipelines → LoRA → Local → Latency → Commercial OK.
             if should_route_pipeline(full_name, description, topics, category):
                 category = PIPELINES_SECTION
                 category_score = max(category_score, MIN_CATEGORY_SCORE)
@@ -1736,9 +1963,16 @@ def collect_candidates(existing: set[str], rejected: set[str], stats: RunStats) 
             elif should_route_local(full_name, description, topics, category):
                 category = LOCAL_SECTION
                 category_score = max(category_score, MIN_CATEGORY_SCORE)
-            elif should_route_commercial_ok(category, topics, tier):
-                category = COMMERCIAL_OK_SECTION
-                category_score = max(category_score, MIN_CATEGORY_SCORE)
+            else:
+                latency_section = should_route_latency(
+                    full_name, description, topics, category
+                )
+                if latency_section:
+                    category = latency_section
+                    category_score = max(category_score, MIN_CATEGORY_SCORE)
+                elif should_route_commercial_ok(category, topics, tier):
+                    category = COMMERCIAL_OK_SECTION
+                    category_score = max(category_score, MIN_CATEGORY_SCORE)
 
             confidence, rationale = score_repo(repo, category, category_score)
 
@@ -1747,6 +1981,13 @@ def collect_candidates(existing: set[str], rejected: set[str], stats: RunStats) 
                     f"{full_name} — confidence {confidence} (< {HIGH_QUALITY_THRESHOLD})"
                 )
                 continue
+
+            created_raw = repo.get("created_at")
+            created_at = None
+            if created_raw:
+                created_at = datetime.fromisoformat(
+                    created_raw.replace("Z", "+00:00")
+                )
 
             candidates.append(
                 Candidate(
@@ -1765,6 +2006,8 @@ def collect_candidates(existing: set[str], rejected: set[str], stats: RunStats) 
                     rationale=rationale,
                     license_spdx=spdx,
                     license_tier=tier,
+                    forks=int(repo.get("forks_count") or 0),
+                    created_at=created_at,
                 )
             )
 
@@ -1788,6 +2031,15 @@ def format_readme_line(candidate: Candidate) -> str:
         if hw["ram"] != "unknown":
             bits.append(hw["ram"])
         ann = " · ".join(bits)
+        return f"- [{name}]({candidate.html_url}) ({ann}): {desc}"
+    if _is_latency_candidate(candidate):
+        mode = candidate.category[1]
+        accel = infer_accel_label(candidate.full_name, candidate.description)
+        vel = star_velocity(candidate.stars, candidate.created_at)
+        ann = (
+            f"{mode} · {accel} · ★{candidate.stars} · "
+            f"{vel:.2f}★/d · ƒ{candidate.forks}"
+        )
         return f"- [{name}]({candidate.html_url}) ({ann}): {desc}"
     return f"- [{name}]({candidate.html_url}): {desc}"
 
@@ -1900,6 +2152,14 @@ def build_pr_body(run_date: str, stats: RunStats, candidates: list[Candidate]) -
             -_local_rank_score(c),
         ),
     )
+    latency = sorted(
+        [c for c in candidates if _is_latency_candidate(c)],
+        key=lambda c: (
+            -_latency_rank_key(c)[0],
+            -_latency_rank_key(c)[1],
+            -_latency_rank_key(c)[2],
+        ),
+    )
     models = _sort_models_latest_popular(
         [c for c in candidates if _is_model_candidate(c)]
     )
@@ -1911,6 +2171,7 @@ def build_pr_body(run_date: str, stats: RunStats, candidates: list[Candidate]) -
         and not _is_pipeline_candidate(c)
         and not _is_lora_candidate(c)
         and not _is_local_candidate(c)
+        and not _is_latency_candidate(c)
         and not _is_model_candidate(c)
     ]
     keep = [c for c in others if c.confidence >= KEEP_THRESHOLD]
@@ -1929,6 +2190,8 @@ def build_pr_body(run_date: str, stats: RunStats, candidates: list[Candidate]) -
         f"(reserved up to {MIN_LORA_PR_SLOTS})",
         f"- Local (on-device / macOS / MLX): {len(locals_)} "
         f"(reserved up to {MIN_LOCAL_PR_SLOTS})",
+        f"- Latency (realtime vs non-realtime): {len(latency)} "
+        f"(reserved up to {MIN_LATENCY_PR_SLOTS})",
         f"- Latest & popular models (Audio|Music|Speech > Model): {len(models)} "
         f"(reserved up to {MIN_MODEL_PR_SLOTS})",
         f"- Keep (≥{KEEP_THRESHOLD}): {len(keep)} · Review ({HIGH_QUALITY_THRESHOLD}–{KEEP_THRESHOLD - 1}): {len(review)}",
@@ -2070,6 +2333,35 @@ def build_pr_body(run_date: str, stats: RunStats, candidates: list[Candidate]) -
                 f"| [{c.full_name}]({c.html_url}) | {c.stars} | "
                 f"{hw['accel']} | {hw['os']} | {_md_cell(hw['min_hw'], 40)} | "
                 f"{hw['ram']} | {hw['disk']} | {_md_cell(c.description)} |"
+            )
+        lines.append("")
+
+    lines.extend(
+        [
+            "## Latency — realtime vs non-realtime models",
+            "",
+            "Open-source **audio / music / speech** models labeled **Realtime** or "
+            "**Non-realtime**. Ranked by **stars → stars/days-since-release (★/day) → "
+            "forks**. Accel is heuristic (**CUDA only** vs **MLX-compatible**) from "
+            "description/topics — verify each README.",
+            "",
+        ]
+    )
+    if not latency:
+        lines.extend(["_None in this run._", ""])
+    else:
+        lines.extend(
+            [
+                "| Repo | Mode | Stars | ★/day | Forks | Accel | Description |",
+                "|------|------|------:|------:|------:|-------|-------------|",
+            ]
+        )
+        for c in latency:
+            vel = star_velocity(c.stars, c.created_at)
+            accel = infer_accel_label(c.full_name, c.description)
+            lines.append(
+                f"| [{c.full_name}]({c.html_url}) | {c.category[1]} | {c.stars} | "
+                f"{vel:.2f} | {c.forks} | {accel} | {_md_cell(c.description)} |"
             )
         lines.append("")
 

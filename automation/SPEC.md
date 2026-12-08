@@ -185,17 +185,18 @@ No Hugging Face, arXiv, web crawls, or LLM calls.
 2. Load optional `automation/rejected.md` skip list
 3. Run bounded searches from `automation/queries.json` (Commercial OK
    topics incl. sound effects; Pipelines for speech/music/film/gaming/
-   realtime; LoRA audio adapters; Local on-device/macOS/MLX; then
-   foundation / general audio)
+   realtime; LoRA audio adapters; Local on-device/macOS/MLX; Latency
+   realtime vs non-realtime; then foundation / general audio)
 4. Rule-based **confidence** score (0–100) and **category** assignment
    (domain-first ToC matching), plus **license tier** from GitHub SPDX
 5. Keep candidates with confidence **≥ 55**, category score
    **≥ MIN_CATEGORY_SCORE (7)**, description length
    **≥ MIN_DESCRIPTION_LEN**, and no **NEGATIVE_KEYWORDS** hit
-6. Route **Pipelines** → **LoRA** → **Local** → **Commercial OK** (all
-   licenses labeled); reserve **MIN_COMMERCIAL_OK_PR_SLOTS**,
-   **MIN_PIPELINE_PR_SLOTS**, **MIN_LORA_PR_SLOTS**,
-   **MIN_LOCAL_PR_SLOTS**, then **MIN_MODEL_PR_SLOTS**
+6. Route **Pipelines** → **LoRA** → **Local** → **Latency** →
+   **Commercial OK** (all licenses labeled); reserve
+   **MIN_COMMERCIAL_OK_PR_SLOTS**, **MIN_PIPELINE_PR_SLOTS**,
+   **MIN_LORA_PR_SLOTS**, **MIN_LOCAL_PR_SLOTS**,
+   **MIN_LATENCY_PR_SLOTS**, then **MIN_MODEL_PR_SLOTS**
 7. **If count = 0 →** exit 0 (no PR)
 8. **If count ≥ 1 →** close open `bot/daily-candidates-*` PRs, create bot
    branch, insert README lines, push, open PR
@@ -207,6 +208,7 @@ Commercial OK > Model
 Pipelines     > Applications
 LoRA          > Applications
 Local         > Model
+Latency       > Realtime | Non-realtime
 Audio  > Benchmark | Dataset | Annotation | Model | Security | Framework
 Music  > Model | Benchmark | Analysis | Production | Generation
 Speech > Model | Benchmark | Recognition | Production | Synthesis
@@ -250,7 +252,12 @@ Category assignment is **domain-first** then subsection (see
     `MIN_LOCAL_SCORE` (local/MLX/macOS/quantized + audio/video/multimodal
     context). PR table lists stars, accel (MLX/CUDA/CPU), OS, min HW,
     RAM, disk — heuristics from description/topics (verify README).
-12. **Latest & popular (models):** dedicated PR section for
+12. **Latency (realtime vs non-realtime):** route when
+    `latency_mode_score` ≥ `MIN_LATENCY_SCORE` with audio/music/speech
+    modality. Rank by **stars → stars/days-since-release → forks**. PR
+    table: repo, mode, stars, ★/day, forks, accel (CUDA only /
+    MLX-compatible), description.
+13. **Latest & popular (models):** dedicated PR section for
    Audio|Music|Speech > Model ordered by stars then last push. Soft
    preference via `PRODUCTION_APPLICATION_SIGNALS` after
    popularity/recency.
@@ -369,10 +376,11 @@ The workflow and script must **never**:
 | Pipelines   | Speech/music/film/gaming/realtime pipelines; reserve <= 2   |
 | LoRA        | Audio LoRA/PEFT; reserve <= 2; rank stars then last push    |
 | Local       | On-device/macOS/MLX A/V models; reserve <= 2; HW heuristics  |
+| Latency     | Realtime vs non-realtime; stars→★/day→forks; CUDA/MLX table |
 | Model focus | Reserve <= 2 Audio|Music|Speech Model; stars then last push |
 | Keep band   | confidence >= 70 highlighted separately in PR body            |
-| Max per PR  | 12 (Commercial OK → Pipelines → LoRA → Local → models → rest)|
-| Queries     | <= 13 (MAX_QUERIES)                                           |
+| Max per PR  | 14 (… → Local → Latency → models → rest)                    |
+| Queries     | <= 15 (MAX_QUERIES)                                           |
 | Schedule    | Weekdays ~9:00 AM America/Los_Angeles (cron 17:00 UTC)       |
 | Stale bot   | Close open bot/daily-candidates-* PRs before new one        |
 | PRs         |                                                             |
@@ -395,20 +403,21 @@ The workflow and script must **never**:
 
 ## Tuning
 
-- **Queries:** edit `automation/queries.json` (max 13 used; prefer quoted
-  phrases; Commercial OK / Pipelines / LoRA / Local discovery first)
+- **Queries:** edit `automation/queries.json` (max 15 used; prefer quoted
+  phrases; Commercial OK / Pipelines / LoRA / Local / Latency first)
 - **Keywords / scoring / licenses:** edit `DOMAIN_SIGNALS`,
   `SUBSECTION_SIGNALS`, `NEGATIVE_KEYWORDS`, `TOPIC_BONUS`,
   `FRIENDLY_LICENSES`, `PIPELINE_CHAIN_SIGNALS`, `LORA_SIGNALS`,
-  `LOCAL_RUN_SIGNALS`, `LOCAL_MODALITY_SIGNALS`, and scoring in
-  `automation/scout.py`
+  `LOCAL_RUN_SIGNALS`, `LOCAL_MODALITY_SIGNALS`,
+  `LATENCY_REALTIME_SIGNALS`, `LATENCY_NON_REALTIME_SIGNALS`, and
+  scoring in `automation/scout.py`
 - **Reject list:** add URLs to `automation/rejected.md`
 - **Threshold / caps:** constants at top of `automation/scout.py`
   (`MIN_CATEGORY_SCORE`, `MIN_MODEL_SECTION_SCORE`, `MIN_MODEL_PR_SLOTS`,
   `MIN_COMMERCIAL_OK_PR_SLOTS`, `MIN_PIPELINE_PR_SLOTS`,
   `MIN_PIPELINE_SCORE`, `MIN_LORA_PR_SLOTS`, `MIN_LORA_SCORE`,
-  `MIN_LOCAL_PR_SLOTS`, `MIN_LOCAL_SCORE`, `HIGH_QUALITY_THRESHOLD`,
-  `MAX_PER_SECTION`, …)
+  `MIN_LOCAL_PR_SLOTS`, `MIN_LOCAL_SCORE`, `MIN_LATENCY_PR_SLOTS`,
+  `MIN_LATENCY_SCORE`, `HIGH_QUALITY_THRESHOLD`, `MAX_PER_SECTION`, …)
 
 ---
 
@@ -458,5 +467,7 @@ The workflow and script must **never**:
 |            | (NIME→AES sections as source of truth)                        |
 | 2026-05-02 | Local band: on-device / macOS / MLX A/V / multimodal models; |
 |            | HW heuristic PR table (accel/OS/RAM/disk); gguf/ollama allowed|
+| 2026-05-08 | Latency band: realtime vs non-realtime A/M/S models; rank    |
+|            | stars → ★/day → forks; CUDA only / MLX-compatible PR table  |
 +------------+--------------------------------------------------------------+
 ```
