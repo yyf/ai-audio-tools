@@ -10,6 +10,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from scout import (  # noqa: E402
     AUDIO_INDUSTRY_CONFERENCE_TOPICS,
     COMMERCIAL_OK_SECTION,
+    CONDITIONING_ADAPTERS_SECTION,
+    CONDITIONING_SIGNALS_SECTION,
     CONFERENCE_TOPICS_SOURCE,
     KEEP_THRESHOLD,
     LATENCY_NON_REALTIME_SECTION,
@@ -19,16 +21,20 @@ from scout import (  # noqa: E402
     MAX_PER_SECTION,
     MIN_CATEGORY_SCORE,
     MIN_COMMERCIAL_OK_PR_SLOTS,
+    MIN_CONDITIONING_PR_SLOTS,
     MIN_LATENCY_PR_SLOTS,
     MIN_LOCAL_PR_SLOTS,
     MIN_LORA_PR_SLOTS,
     MIN_MODEL_PR_SLOTS,
+    MIN_MODEL_TYPE_PR_SLOTS,
     MIN_PIPELINE_PR_SLOTS,
+    MODEL_TYPE_SECTIONS,
     PIPELINES_SECTION,
     Candidate,
     RunStats,
     build_pr_body,
     categorize,
+    classify_model_arch,
     format_license_annotation,
     infer_accel_label,
     infer_local_hw,
@@ -36,9 +42,11 @@ from scout import (  # noqa: E402
     negative_hit,
     select_for_pr,
     should_route_commercial_ok,
+    should_route_conditioning,
     should_route_latency,
     should_route_local,
     should_route_lora,
+    should_route_model_type,
     should_route_pipeline,
     star_velocity,
 )
@@ -839,7 +847,171 @@ def main() -> int:
         f"(min={MIN_LATENCY_PR_SLOTS}); modes={ok_lat_modes}"
     )
 
-    total = len(CASES) + len(WEAK) + len(NEGATIVE_CASES) + 13
+    # Conditioning: adapters + signals.
+    ok_cond_route = (
+        should_route_conditioning(
+            "org/audio-controlnet",
+            "Audio ControlNet conditioning adapter for controllable music generation",
+            ["controlnet", "music"],
+            ("Music", "Generation"),
+        )
+        == CONDITIONING_ADAPTERS_SECTION
+        and should_route_conditioning(
+            "org/chroma-cond",
+            "Chroma conditioning and caption conditioning signals for speech models",
+            ["conditioning", "speech"],
+            ("Speech", "Synthesis"),
+        )
+        == CONDITIONING_SIGNALS_SECTION
+        and should_route_conditioning(
+            "org/plain-asr",
+            "Robust speech recognition via large-scale weak supervision",
+            ["asr"],
+            ("Speech", "Recognition"),
+        )
+        is None
+    )
+    status = "OK" if ok_cond_route else "FAIL"
+    if not ok_cond_route:
+        failed += 1
+    print(f"{status}: should_route_conditioning")
+
+    stats8 = RunStats()
+    cond_pool = [
+        _fake_candidate(
+            "org/hot-controlnet",
+            CONDITIONING_ADAPTERS_SECTION,
+            20,
+            72,
+            stars=400,
+        ),
+        _fake_candidate(
+            "org/new-chroma",
+            CONDITIONING_SIGNALS_SECTION,
+            18,
+            66,
+            stars=45,
+        ),
+    ]
+    cond_pool[0].description = (
+        "Popular IP-Adapter style audio ControlNet for music control"
+    )
+    cond_pool[1].description = (
+        "Emerging chroma and structure conditioning for audio models"
+    )
+    hot_pool8 = [
+        _fake_candidate(f"org/tool-{i}", ("Speech", "Recognition"), 50 - i, 90 - i)
+        for i in range(8)
+    ]
+    selected8 = select_for_pr(cond_pool + hot_pool8, stats8)
+    cond_count = sum(
+        1
+        for c in selected8
+        if c.category in {CONDITIONING_ADAPTERS_SECTION, CONDITIONING_SIGNALS_SECTION}
+    )
+    ok_cond_slots = cond_count >= min(MIN_CONDITIONING_PR_SLOTS, len(cond_pool))
+    ok_cond_kinds = {
+        CONDITIONING_ADAPTERS_SECTION,
+        CONDITIONING_SIGNALS_SECTION,
+    }.issubset({c.category for c in selected8})
+    body8 = build_pr_body("2026-05-08", RunStats(scanned=1), selected8)
+    ok_cond_body = (
+        "Conditioning — adapters & control signals" in body8
+        and "| Kind | Stars |" in body8
+        and "org/hot-controlnet" in body8
+        and body8.index("## Conditioning") < body8.index("## Latest & popular models")
+        and body8.index("## Latency") < body8.index("## Conditioning")
+    )
+    status = (
+        "OK" if ok_cond_slots and ok_cond_kinds and ok_cond_body else "FAIL"
+    )
+    if not (ok_cond_slots and ok_cond_kinds and ok_cond_body):
+        failed += 1
+    print(
+        f"{status}: conditioning count={cond_count} "
+        f"(min={MIN_CONDITIONING_PR_SLOTS}); kinds={ok_cond_kinds}"
+    )
+
+    # Model Types: diffusion / AR / flow / …
+    arch, arch_score, _ = classify_model_arch(
+        "org/audio-diff",
+        "Latent diffusion model for text-to-music generation",
+        ["diffusion", "music"],
+    )
+    from scout import MIN_MODEL_TYPE_SCORE
+
+    ok_arch = arch == "Diffusion" and arch_score >= MIN_MODEL_TYPE_SCORE
+    ok_mt_route = (
+        should_route_model_type(
+            "org/audio-diff",
+            "Latent diffusion model for text-to-music generation",
+            ["diffusion", "music"],
+            ("Music", "Generation"),
+        )
+        == MODEL_TYPE_SECTIONS["Diffusion"]
+        and should_route_model_type(
+            "org/flow-tts",
+            "Flow matching speech synthesis model",
+            ["flow-matching", "tts"],
+            ("Speech", "Synthesis"),
+        )
+        == MODEL_TYPE_SECTIONS["Flow"]
+        and should_route_model_type(
+            "org/plain-tool",
+            "Generic audio utilities without architecture framing",
+            ["audio"],
+            ("Audio", "Framework"),
+        )
+        is None
+    )
+    status = "OK" if ok_arch and ok_mt_route else "FAIL"
+    if not (ok_arch and ok_mt_route):
+        failed += 1
+    print(f"{status}: classify_model_arch + should_route_model_type")
+
+    stats9 = RunStats()
+    mt_pool = [
+        _fake_candidate(
+            "org/hot-diff",
+            MODEL_TYPE_SECTIONS["Diffusion"],
+            20,
+            74,
+            stars=600,
+        ),
+        _fake_candidate(
+            "org/new-ar",
+            MODEL_TYPE_SECTIONS["Autoregressive"],
+            18,
+            68,
+            stars=55,
+        ),
+    ]
+    mt_pool[0].description = "Popular diffusion model for audio generation"
+    mt_pool[1].description = "Emerging autoregressive music language model"
+    hot_pool9 = [
+        _fake_candidate(f"org/tool-{i}", ("Speech", "Recognition"), 50 - i, 90 - i)
+        for i in range(8)
+    ]
+    selected9 = select_for_pr(mt_pool + hot_pool9, stats9)
+    mt_count = sum(1 for c in selected9 if c.category[0] == "Model Types")
+    ok_mt_slots = mt_count >= min(MIN_MODEL_TYPE_PR_SLOTS, len(mt_pool))
+    body9 = build_pr_body("2026-05-08", RunStats(scanned=1), selected9)
+    ok_mt_body = (
+        "Model Types — architecture families" in body9
+        and "| Type | Stars |" in body9
+        and "org/hot-diff" in body9
+        and body9.index("## Model Types") < body9.index("## Latest & popular models")
+        and body9.index("## Conditioning") < body9.index("## Model Types")
+    )
+    status = "OK" if ok_mt_slots and ok_mt_body else "FAIL"
+    if not (ok_mt_slots and ok_mt_body):
+        failed += 1
+    print(
+        f"{status}: model types count={mt_count} "
+        f"(min={MIN_MODEL_TYPE_PR_SLOTS})"
+    )
+
+    total = len(CASES) + len(WEAK) + len(NEGATIVE_CASES) + 17
     print(f"\n{total - failed}/{total} passed")
     return 1 if failed else 0
 

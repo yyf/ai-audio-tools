@@ -20,7 +20,7 @@ from pathlib import Path
 
 # --- v1 locked config (keep in sync with automation/SPEC.md) ---
 
-MAX_QUERIES = 15
+MAX_QUERIES = 18
 MAX_RESULTS_PER_QUERY = 10
 MAX_CANDIDATES = 30
 MIN_STARS = 10
@@ -28,7 +28,7 @@ RECENCY_DAYS = 90
 HIGH_QUALITY_THRESHOLD = 55
 KEEP_THRESHOLD = 70  # PR body: Keep (≥70) vs Review (55–69)
 PR_THRESHOLD = 1
-MAX_PR_ENTRIES = 14
+MAX_PR_ENTRIES = 16
 MAX_PER_SECTION = 3  # max entries per Domain > Subsection in one PR
 # Reserve PR slots for Audio|Music|Speech > Model (latest open-source models task).
 MIN_MODEL_PR_SLOTS = 2
@@ -46,6 +46,12 @@ MIN_LOCAL_SCORE = 8
 # Reserve PR slots for Latency > Realtime|Non-realtime models.
 MIN_LATENCY_PR_SLOTS = 2
 MIN_LATENCY_SCORE = 8
+# Reserve PR slots for Conditioning > Adapters|Signals.
+MIN_CONDITIONING_PR_SLOTS = 2
+MIN_CONDITIONING_SCORE = 8
+# Reserve PR slots for Model Types (diffusion, AR, flow, …).
+MIN_MODEL_TYPE_PR_SLOTS = 2
+MIN_MODEL_TYPE_SCORE = 6
 MIN_DESCRIPTION_LEN = 15  # skip empty / placeholder descriptions
 BOT_BRANCH_PREFIX = "bot/daily-candidates-"
 README_PATH = Path("README.md")
@@ -287,6 +293,116 @@ LATENCY_MODALITY_SIGNALS: list[tuple[str, int]] = [
     ("foley", 3),
 ]
 
+# Conditioning & control: adapters (ControlNet / IP-Adapter style) + signals.
+CONDITIONING_DOMAIN = "Conditioning"
+CONDITIONING_ADAPTERS_SECTION = (CONDITIONING_DOMAIN, "Adapters")
+CONDITIONING_SIGNALS_SECTION = (CONDITIONING_DOMAIN, "Signals")
+CONDITIONING_SECTIONS = {
+    CONDITIONING_ADAPTERS_SECTION,
+    CONDITIONING_SIGNALS_SECTION,
+}
+CONDITIONING_ADAPTER_SIGNALS: list[tuple[str, int]] = [
+    ("controlnet", 8),
+    ("control net", 7),
+    ("t2i-adapter", 8),
+    ("t2i adapter", 8),
+    ("ip-adapter", 8),
+    ("ip adapter", 8),
+    ("audio controlnet", 8),
+    ("audio-controlnet", 8),
+    ("conditioning adapter", 7),
+    ("control adapter", 7),
+    ("controllable generation", 6),
+    ("controlled generation", 5),
+    ("structure adapter", 6),
+    ("melody adapter", 6),
+]
+CONDITIONING_SIGNAL_SIGNALS: list[tuple[str, int]] = [
+    ("chroma conditioning", 7),
+    ("chroma", 4),
+    ("structure conditioning", 7),
+    ("structure control", 6),
+    ("caption conditioning", 7),
+    ("text conditioning", 6),
+    ("caption", 3),
+    ("melody conditioning", 7),
+    ("midi conditioning", 6),
+    ("clap conditioning", 6),
+    ("reference audio", 6),
+    ("conditioning signal", 6),
+    ("conditioning", 4),
+    ("controllable", 4),
+]
+CONDITIONING_MODALITY_SIGNALS: list[tuple[str, int]] = [
+    ("audio", 3),
+    ("speech", 3),
+    ("music", 3),
+    ("voice", 3),
+    ("sound", 3),
+    ("tts", 3),
+    ("foley", 3),
+]
+
+# Model Types: organize open-source models by architecture family.
+MODEL_TYPES_DOMAIN = "Model Types"
+MODEL_TYPE_LABELS = (
+    "Diffusion",
+    "Autoregressive",
+    "Flow",
+    "GAN",
+    "Codec",
+    "Other",
+)
+MODEL_TYPE_SECTIONS: dict[str, tuple[str, str]] = {
+    label: (MODEL_TYPES_DOMAIN, label) for label in MODEL_TYPE_LABELS
+}
+MODEL_TYPE_SECTION_SET = set(MODEL_TYPE_SECTIONS.values())
+MODEL_TYPE_SIGNALS: dict[str, list[tuple[str, int]]] = {
+    "Diffusion": [
+        ("diffusion", 7),
+        ("denoising diffusion", 8),
+        ("latent diffusion", 8),
+        ("ddpm", 6),
+        ("ddim", 5),
+        ("score-based", 5),
+        ("stable audio", 5),
+    ],
+    "Autoregressive": [
+        ("autoregressive", 8),
+        ("auto-regressive", 8),
+        ("next-token", 6),
+        ("language model", 4),
+        ("musicgen", 5),
+        ("audiogen", 5),
+        ("transformer lm", 5),
+    ],
+    "Flow": [
+        ("flow matching", 8),
+        ("flow-matching", 8),
+        ("rectified flow", 7),
+        ("continuous normalizing", 6),
+        ("ot-cfm", 6),
+        ("cfm", 4),
+    ],
+    "GAN": [
+        ("gan", 5),
+        ("generative adversarial", 8),
+        ("hifi-gan", 7),
+        ("hifigan", 7),
+        ("melgan", 6),
+        ("adversarial", 4),
+    ],
+    "Codec": [
+        ("neural codec", 8),
+        ("audio codec", 7),
+        ("speech codec", 7),
+        ("encodec", 7),
+        ("soundstream", 6),
+        ("rvq", 5),
+        ("tokenizer", 4),
+    ],
+}
+
 FRIENDLY_LICENSES = {
     "mit",
     "apache-2.0",
@@ -476,6 +592,8 @@ NOTABLE_ORGS = {
 #   LoRA > Applications          (popular/emerging audio LoRA / PEFT adapters)
 #   Local > Model                (on-device / macOS / MLX / resource-constrained)
 #   Latency > Realtime | Non-realtime  (stars → ★/day → forks ranking)
+#   Conditioning > Adapters | Signals  (ControlNet/IP-Adapter + chroma/…)
+#   Model Types > Diffusion | Autoregressive | Flow | GAN | Codec | Other
 #   Audio  > Benchmark | Dataset | Annotation | Model | Security | Framework
 #   Music  > Model | Benchmark | Analysis | Production | Generation
 #   Speech > Model | Benchmark | Recognition | Production | Synthesis
@@ -538,6 +656,13 @@ TOPIC_BONUS: set[str] = set(AUDIO_INDUSTRY_CONFERENCE_TOPICS) | {
     "real-time",
     "streaming",
     "low-latency",
+    "controlnet",
+    "ip-adapter",
+    "t2i-adapter",
+    "conditioning",
+    "diffusion",
+    "flow-matching",
+    "autoregressive",
 }
 
 # Ideal applications for the latest-models task (soft preference, not a hard filter).
@@ -870,6 +995,7 @@ class Candidate:
     license_tier: str = "restricted"  # friendly | ok_with_care | restricted
     forks: int = 0
     created_at: datetime | None = None
+    model_arch: str = "unknown"  # Diffusion | Autoregressive | Flow | …
 
 
 @dataclass
@@ -995,6 +1121,8 @@ _FEATURED_DOMAINS = {
     LORA_DOMAIN,
     LOCAL_DOMAIN,
     LATENCY_DOMAIN,
+    CONDITIONING_DOMAIN,
+    MODEL_TYPES_DOMAIN,
 }
 
 
@@ -1185,6 +1313,110 @@ def should_route_latency(
     if mode == "realtime":
         return LATENCY_REALTIME_SECTION
     return LATENCY_NON_REALTIME_SECTION
+
+
+def conditioning_score(
+    full_name: str,
+    description: str,
+    topics: list[str] | set[str],
+) -> tuple[str | None, int, list[str]]:
+    """Score conditioning adapters vs conditioning signals (+ A/V modality).
+
+    Returns (kind, score, labels) where kind is 'Adapters', 'Signals', or None.
+    """
+    topic_str = " ".join(topics)
+    blob = f"{full_name} {description} {topic_str}".lower()
+    adapter_pts, _ = _weighted_score(blob, CONDITIONING_ADAPTER_SIGNALS)
+    signal_pts, _ = _weighted_score(blob, CONDITIONING_SIGNAL_SIGNALS)
+    mod_pts, _ = _weighted_score(blob, CONDITIONING_MODALITY_SIGNALS)
+    if mod_pts <= 0:
+        return None, 0, []
+    # Prefer explicit adapters when both fire.
+    if adapter_pts > 0 and adapter_pts >= signal_pts:
+        labels = [
+            phrase
+            for phrase, _w in CONDITIONING_ADAPTER_SIGNALS
+            if _phrase_matches(blob, phrase)
+        ]
+        labels.append("A/V modality")
+        return "Adapters", adapter_pts + min(6, mod_pts), labels
+    if signal_pts > 0:
+        labels = [
+            phrase
+            for phrase, _w in CONDITIONING_SIGNAL_SIGNALS
+            if _phrase_matches(blob, phrase)
+        ]
+        labels.append("A/V modality")
+        return "Signals", signal_pts + min(6, mod_pts), labels
+    return None, 0, []
+
+
+def should_route_conditioning(
+    full_name: str,
+    description: str,
+    topics: list[str] | set[str],
+    category: tuple[str, str],
+) -> tuple[str, str] | None:
+    """Route into Conditioning > Adapters or Conditioning > Signals."""
+    if category[0] in _FEATURED_DOMAINS:
+        return None
+    kind, score, _ = conditioning_score(full_name, description, topics)
+    if kind is None or score < MIN_CONDITIONING_SCORE:
+        return None
+    if kind == "Adapters":
+        return CONDITIONING_ADAPTERS_SECTION
+    return CONDITIONING_SIGNALS_SECTION
+
+
+def classify_model_arch(
+    full_name: str,
+    description: str,
+    topics: list[str] | set[str],
+) -> tuple[str, int, list[str]]:
+    """Best-effort architecture label for open-source audio/music/speech models."""
+    topic_str = " ".join(topics)
+    blob = f"{full_name} {description} {topic_str}".lower()
+    best_label = "Other"
+    best_score = 0
+    best_labels: list[str] = []
+    for label, signals in MODEL_TYPE_SIGNALS.items():
+        score, _ = _weighted_score(blob, signals)
+        if score > best_score:
+            best_score = score
+            best_label = label
+            best_labels = [
+                phrase for phrase, _w in signals if _phrase_matches(blob, phrase)
+            ]
+    # Require audio/music/speech context so generic vision GANs stay out.
+    mod_pts, _ = _weighted_score(blob, LATENCY_MODALITY_SIGNALS)
+    if mod_pts <= 0:
+        return "unknown", 0, []
+    if best_score <= 0:
+        return "unknown", 0, []
+    return best_label, best_score + min(4, mod_pts), best_labels + ["A/V modality"]
+
+
+def should_route_model_type(
+    full_name: str,
+    description: str,
+    topics: list[str] | set[str],
+    category: tuple[str, str],
+) -> tuple[str, str] | None:
+    """Route architecture-clear models into Model Types > {arch}."""
+    if category[0] in _FEATURED_DOMAINS:
+        return None
+    # Prefer models / generation-like sections; avoid pure toolkits unless strong.
+    label, score, _ = classify_model_arch(full_name, description, topics)
+    if label == "unknown" or score < MIN_MODEL_TYPE_SCORE:
+        return None
+    if category[1] not in {
+        "Model",
+        "Generation",
+        "Synthesis",
+        "Production",
+    } and score < MIN_MODEL_TYPE_SCORE + 4:
+        return None
+    return MODEL_TYPE_SECTIONS.get(label, MODEL_TYPE_SECTIONS["Other"])
 
 
 def star_velocity(stars: int, created_at: datetime | None, now: datetime | None = None) -> float:
@@ -1616,6 +1848,40 @@ def score_repo(
             score += 2
             reasons.append(f"accel ({accel})")
 
+    # Conditioning: adapters (ControlNet/IP-Adapter) and control signals.
+    if category in CONDITIONING_SECTIONS:
+        kind, cond_pts, cond_labels = conditioning_score(
+            repo.get("full_name") or "",
+            description,
+            topics,
+        )
+        if cond_pts >= MIN_CONDITIONING_SCORE:
+            score += min(10, 4 + cond_pts // 2)
+            reasons.append(
+                f"conditioning {kind or 'control'} "
+                f"({', '.join(cond_labels[:3]) or 'signals'})"
+            )
+        if stars >= 30 and pushed_at >= recency_cutoff:
+            score += 3
+            reasons.append("emerging + popular")
+
+    # Model Types: diffusion / AR / flow / GAN / codec organization.
+    if category in MODEL_TYPE_SECTION_SET:
+        arch, arch_pts, arch_labels = classify_model_arch(
+            repo.get("full_name") or "",
+            description,
+            topics,
+        )
+        if arch_pts >= MIN_MODEL_TYPE_SCORE:
+            score += min(10, 4 + arch_pts // 2)
+            reasons.append(
+                f"model type {arch} "
+                f"({', '.join(arch_labels[:3]) or 'signals'})"
+            )
+        if stars >= 30 and pushed_at >= recency_cutoff:
+            score += 3
+            reasons.append("emerging + popular")
+
     score = min(score, 100)
     rationale = "; ".join(reasons) if reasons else "matched search filters"
     return score, rationale
@@ -1662,6 +1928,14 @@ def _latency_rank_key(c: Candidate) -> tuple[float, float, float]:
     )
 
 
+def _is_conditioning_candidate(c: Candidate) -> bool:
+    return c.category in CONDITIONING_SECTIONS
+
+
+def _is_model_type_candidate(c: Candidate) -> bool:
+    return c.category in MODEL_TYPE_SECTION_SET
+
+
 def _production_app_score(c: Candidate) -> int:
     blob = " ".join([c.full_name, c.description]).lower()
     score, _ = _weighted_score(blob, PRODUCTION_APPLICATION_SIGNALS)
@@ -1699,10 +1973,8 @@ def _lora_rank_score(c: Candidate) -> int:
 def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidate]:
     """Rank by ToC fit, then confidence; cap per README section.
 
-    Reserves Commercial OK, Pipelines, LoRA, Local, Latency, then
-    Audio|Music|Speech > Model. Prefer popular + recent for
-    pipelines/LoRA/Local/models; Latency ranks stars → ★/day → forks;
-    soft-prefer MIT/Apache for Commercial OK (all license tiers labeled).
+    Reserves Commercial OK, Pipelines, LoRA, Local, Latency, Conditioning,
+    Model Types, then Audio|Music|Speech > Model.
     """
     ranked = sorted(
         candidates,
@@ -1752,6 +2024,14 @@ def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidat
             -_latency_rank_key(c)[2],
             -c.confidence,
         ),
+    )
+    conditioning = sorted(
+        [c for c in ranked if _is_conditioning_candidate(c)],
+        key=lambda c: (-c.stars, -c.pushed_at.timestamp(), -c.confidence),
+    )
+    model_types = sorted(
+        [c for c in ranked if _is_model_type_candidate(c)],
+        key=lambda c: (-c.stars, -c.pushed_at.timestamp(), -c.confidence),
     )
     models = sorted(
         [c for c in ranked if _is_model_candidate(c)],
@@ -1823,7 +2103,6 @@ def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidat
     non_realtime_pool = [
         c for c in latency if c.category == LATENCY_NON_REALTIME_SECTION
     ]
-    # Alternate: one realtime, one non-realtime, then fill by rank.
     for pool in (realtime_pool, non_realtime_pool):
         if latency_added >= MIN_LATENCY_PR_SLOTS:
             break
@@ -1837,7 +2116,36 @@ def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidat
         if try_add(c):
             latency_added += 1
 
-    # 6) Seed Audio|Music|Speech > Model band.
+    # 6) Seed Conditioning (adapters + signals); prefer both kinds.
+    conditioning_added = 0
+    adapter_pool = [
+        c for c in conditioning if c.category == CONDITIONING_ADAPTERS_SECTION
+    ]
+    signal_pool = [
+        c for c in conditioning if c.category == CONDITIONING_SIGNALS_SECTION
+    ]
+    for pool in (adapter_pool, signal_pool):
+        if conditioning_added >= MIN_CONDITIONING_PR_SLOTS:
+            break
+        for c in pool:
+            if try_add(c):
+                conditioning_added += 1
+                break
+    for c in conditioning:
+        if conditioning_added >= MIN_CONDITIONING_PR_SLOTS:
+            break
+        if try_add(c):
+            conditioning_added += 1
+
+    # 7) Seed Model Types (diffusion / AR / flow / …).
+    model_type_added = 0
+    for c in model_types:
+        if model_type_added >= MIN_MODEL_TYPE_PR_SLOTS:
+            break
+        if try_add(c):
+            model_type_added += 1
+
+    # 8) Seed Audio|Music|Speech > Model band.
     model_added = 0
     for c in models:
         if model_added >= MIN_MODEL_PR_SLOTS:
@@ -1845,13 +2153,14 @@ def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidat
         if try_add(c):
             model_added += 1
 
-    # 7) Fill remaining slots with the overall ranked list.
+    # 9) Fill remaining slots with the overall ranked list.
     for c in ranked:
         if len(selected) >= MAX_PR_ENTRIES:
             break
         try_add(c)
 
-    # Order: Commercial OK → Pipelines → LoRA → Local → Latency → models → others.
+    # Order: Commercial OK → Pipelines → LoRA → Local → Latency →
+    # Conditioning → Model Types → models → others.
     def _band(c: Candidate) -> int:
         if _is_commercial_ok_candidate(c):
             return 0
@@ -1863,9 +2172,13 @@ def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidat
             return 3
         if _is_latency_candidate(c):
             return 4
-        if _is_model_candidate(c):
+        if _is_conditioning_candidate(c):
             return 5
-        return 6
+        if _is_model_type_candidate(c):
+            return 6
+        if _is_model_candidate(c):
+            return 7
+        return 8
 
     selected.sort(
         key=lambda c: (
@@ -1874,8 +2187,8 @@ def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidat
             (-_latency_rank_key(c)[0], -_latency_rank_key(c)[1], -_latency_rank_key(c)[2])
             if _is_latency_candidate(c)
             else (0.0, 0.0, 0.0),
-            -c.stars if _band(c) in {0, 1, 2, 3, 5} else 0,
-            -c.pushed_at.timestamp() if _band(c) in {0, 1, 2, 3, 5} else 0,
+            -c.stars if _band(c) in {0, 1, 2, 3, 5, 6, 7} else 0,
+            -c.pushed_at.timestamp() if _band(c) in {0, 1, 2, 3, 5, 6, 7} else 0,
             -c.category_score,
             -c.confidence,
             -c.stars,
@@ -1953,7 +2266,9 @@ def collect_candidates(existing: set[str], rejected: set[str], stats: RunStats) 
 
             spdx = repo_license_spdx(repo)
             tier = license_tier(spdx)
-            # Featured bands: Pipelines → LoRA → Local → Latency → Commercial OK.
+            arch, _, _ = classify_model_arch(full_name, description, topics)
+            # Featured bands: Pipelines → LoRA → Local → Latency →
+            # Conditioning → Model Types → Commercial OK.
             if should_route_pipeline(full_name, description, topics, category):
                 category = PIPELINES_SECTION
                 category_score = max(category_score, MIN_CATEGORY_SCORE)
@@ -1967,8 +2282,20 @@ def collect_candidates(existing: set[str], rejected: set[str], stats: RunStats) 
                 latency_section = should_route_latency(
                     full_name, description, topics, category
                 )
+                conditioning_section = should_route_conditioning(
+                    full_name, description, topics, category
+                )
+                model_type_section = should_route_model_type(
+                    full_name, description, topics, category
+                )
                 if latency_section:
                     category = latency_section
+                    category_score = max(category_score, MIN_CATEGORY_SCORE)
+                elif conditioning_section:
+                    category = conditioning_section
+                    category_score = max(category_score, MIN_CATEGORY_SCORE)
+                elif model_type_section:
+                    category = model_type_section
                     category_score = max(category_score, MIN_CATEGORY_SCORE)
                 elif should_route_commercial_ok(category, topics, tier):
                     category = COMMERCIAL_OK_SECTION
@@ -2008,6 +2335,7 @@ def collect_candidates(existing: set[str], rejected: set[str], stats: RunStats) 
                     license_tier=tier,
                     forks=int(repo.get("forks_count") or 0),
                     created_at=created_at,
+                    model_arch=arch if arch != "unknown" else "unknown",
                 )
             )
 
@@ -2041,6 +2369,12 @@ def format_readme_line(candidate: Candidate) -> str:
             f"{vel:.2f}★/d · ƒ{candidate.forks}"
         )
         return f"- [{name}]({candidate.html_url}) ({ann}): {desc}"
+    if _is_conditioning_candidate(candidate):
+        kind = candidate.category[1]
+        return f"- [{name}]({candidate.html_url}) ({kind}): {desc}"
+    if _is_model_type_candidate(candidate):
+        arch = candidate.category[1]
+        return f"- [{name}]({candidate.html_url}) ({arch}): {desc}"
     return f"- [{name}]({candidate.html_url}): {desc}"
 
 
@@ -2160,6 +2494,14 @@ def build_pr_body(run_date: str, stats: RunStats, candidates: list[Candidate]) -
             -_latency_rank_key(c)[2],
         ),
     )
+    conditioning = sorted(
+        [c for c in candidates if _is_conditioning_candidate(c)],
+        key=lambda c: (-c.stars, -c.pushed_at.timestamp()),
+    )
+    model_types = sorted(
+        [c for c in candidates if _is_model_type_candidate(c)],
+        key=lambda c: (-c.stars, -c.pushed_at.timestamp()),
+    )
     models = _sort_models_latest_popular(
         [c for c in candidates if _is_model_candidate(c)]
     )
@@ -2172,6 +2514,8 @@ def build_pr_body(run_date: str, stats: RunStats, candidates: list[Candidate]) -
         and not _is_lora_candidate(c)
         and not _is_local_candidate(c)
         and not _is_latency_candidate(c)
+        and not _is_conditioning_candidate(c)
+        and not _is_model_type_candidate(c)
         and not _is_model_candidate(c)
     ]
     keep = [c for c in others if c.confidence >= KEEP_THRESHOLD]
@@ -2192,6 +2536,10 @@ def build_pr_body(run_date: str, stats: RunStats, candidates: list[Candidate]) -
         f"(reserved up to {MIN_LOCAL_PR_SLOTS})",
         f"- Latency (realtime vs non-realtime): {len(latency)} "
         f"(reserved up to {MIN_LATENCY_PR_SLOTS})",
+        f"- Conditioning (adapters / signals): {len(conditioning)} "
+        f"(reserved up to {MIN_CONDITIONING_PR_SLOTS})",
+        f"- Model Types (diffusion / AR / flow / …): {len(model_types)} "
+        f"(reserved up to {MIN_MODEL_TYPE_PR_SLOTS})",
         f"- Latest & popular models (Audio|Music|Speech > Model): {len(models)} "
         f"(reserved up to {MIN_MODEL_PR_SLOTS})",
         f"- Keep (≥{KEEP_THRESHOLD}): {len(keep)} · Review ({HIGH_QUALITY_THRESHOLD}–{KEEP_THRESHOLD - 1}): {len(review)}",
@@ -2362,6 +2710,59 @@ def build_pr_body(run_date: str, stats: RunStats, candidates: list[Candidate]) -
             lines.append(
                 f"| [{c.full_name}]({c.html_url}) | {c.category[1]} | {c.stars} | "
                 f"{vel:.2f} | {c.forks} | {accel} | {_md_cell(c.description)} |"
+            )
+        lines.append("")
+
+    lines.extend(
+        [
+            "## Conditioning — adapters & control signals",
+            "",
+            "Conditioning / control for audio-music-speech models: **Adapters** "
+            "(ControlNet, T2I-Adapter, IP-Adapter, or audio counterparts) and "
+            "**Signals** (chroma, structure, captions, melody/MIDI, reference audio). "
+            "Ordered by **stars** then **last push**.",
+            "",
+        ]
+    )
+    if not conditioning:
+        lines.extend(["_None in this run._", ""])
+    else:
+        lines.extend(
+            [
+                "| Repo | Kind | Stars | Updated | Description |",
+                "|------|------|------:|---------|-------------|",
+            ]
+        )
+        for c in conditioning:
+            lines.append(
+                f"| [{c.full_name}]({c.html_url}) | {c.category[1]} | {c.stars} | "
+                f"{c.pushed_at.date().isoformat()} | {_md_cell(c.description)} |"
+            )
+        lines.append("")
+
+    lines.extend(
+        [
+            "## Model Types — architecture families",
+            "",
+            "Open-source audio/music/speech models organized by architecture: "
+            "**Diffusion**, **Autoregressive**, **Flow**, **GAN**, **Codec**, "
+            "**Other**. Ordered by **stars** then **last push**.",
+            "",
+        ]
+    )
+    if not model_types:
+        lines.extend(["_None in this run._", ""])
+    else:
+        lines.extend(
+            [
+                "| Repo | Type | Stars | Updated | Description |",
+                "|------|------|------:|---------|-------------|",
+            ]
+        )
+        for c in model_types:
+            lines.append(
+                f"| [{c.full_name}]({c.html_url}) | {c.category[1]} | {c.stars} | "
+                f"{c.pushed_at.date().isoformat()} | {_md_cell(c.description)} |"
             )
         lines.append("")
 

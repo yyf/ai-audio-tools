@@ -16,6 +16,16 @@ Community list of **open-source** AI tools, models, and datasets for audio, musi
 - [Latency](#latency)
   - [Realtime](#realtime)
   - [Non-realtime](#non-realtime)
+- [Conditioning](#conditioning)
+  - [Adapters](#adapters)
+  - [Signals](#signals)
+- [Model Types](#model-types)
+  - [Diffusion](#diffusion)
+  - [Autoregressive](#autoregressive)
+  - [Flow](#flow)
+  - [GAN](#gan)
+  - [Codec](#codec)
+  - [Other](#other)
 - [Audio](#audio)
   - [Benchmark](#benchmark)
   - [Dataset](#dataset)
@@ -118,6 +128,34 @@ Open-source **audio / music / speech** models split by latency class. Ranked in 
 ## Realtime
 
 ## Non-realtime
+
+# Conditioning
+
+Conditioning and control for open-source audio / music / speech models — how adapters and signals shape what a model responds to.
+
+## Adapters
+
+ControlNet, T2I-Adapter, IP-Adapter, and audio counterparts / controllable-generation adapters.
+
+## Signals
+
+New or structured conditioning signals (chroma, structure, captions, melody/MIDI, reference audio, CLAP, and related).
+
+# Model Types
+
+Open-source audio / music / speech models organized by architecture family.
+
+## Diffusion
+
+## Autoregressive
+
+## Flow
+
+## GAN
+
+## Codec
+
+## Other
 
 # Audio
 
