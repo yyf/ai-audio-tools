@@ -57,6 +57,9 @@ Featured demos across the music-technology conference surface (see [yyf/music-te
 ## Model
 
 
+- [any-audio](https://github.com/cloudoyx/any-audio) (MIT · Commercial OK): Agent-led audio production toolkit: sampled instruments, timeline-based arranging, sound effects, TTS, multitrack mixing, and video muxing
+- [TTS-Audio-Suite](https://github.com/diodiogod/TTS-Audio-Suite) (unknown · Restricted): A ComfyUI custom node integration for local multi-engine multi-language Text-to-Speech and Voice Conversion. Supports: RVC, Echo-TTS, Qwen3-TTS, Cozy Voice 3, Step Audio EditX, IndexTTS-2, Chatterbox (classic and multilingual), F5-TTS, Higgs Audio 2, 3, and VibeVoice with unlimited text length, SRT timing, Character support, and many audio tools
+- [VoiceStudio-Local](https://github.com/Boltdiaqueduct/VoiceStudio-Local) (unknown · Restricted): Community fork of VoiceStudio — the fully-local, open-source ElevenLabs alternative: voice cloning, dubbing, transcription and audiobooks in 646 languages, packaged as a portable Windows app with bundled models
 # Pipelines
 
 Emerging and popular AI audio pipelines that chain or orchestrate models for real-world use — voice agents, music creation, sound production, film, gaming, realtime, meeting tools, and end-to-end studios.
@@ -70,6 +73,7 @@ Emerging and popular AI audio pipelines that chain or orchestrate models for rea
 - [voice-ai](https://github.com/rapidaai/voice-ai): Rapida is an open-source, end-to-end voice AI orchestration platform for building real-time conversational voice agents with audio streaming, STT, TTS, VAD, multi-channel integration, agent state management, and observability
 - [voiceblender](https://github.com/VoiceBlender/voiceblender): A programmable Voice AI platform: SIP and WebRTC call control, multi-party mixing, recording, TTS/STT, and pluggable AI agents (ElevenLabs, VAPI, Pipecat, Deepgram) — all driven through a REST API, webhooks, and a WebSocket event stream
 
+- [Shiyin](https://github.com/juinwei7/Shiyin): Free, open-source meeting notes app for Mac: records Zoom, Meet and Teams without a bot, transcribes on-device (whisper.cpp + Breeze ASR 25), identifies speakers, and writes timestamped notes with your own Claude or ChatGPT. 拾音
 # LoRA
 
 Popular and emerging LoRA / PEFT adapters and fine-tunes for AI audio, speech, and music applications.
@@ -77,6 +81,8 @@ Popular and emerging LoRA / PEFT adapters and fine-tunes for AI audio, speech, a
 ## Applications
 
 
+- [guaardvark](https://github.com/guaardvark/guaardvark): Self-hosted AI studio on your own GPU: chat with your files (RAG), screen and browser agents, coding swarms, LoRA training, an MCP server for Claude Code and Cursor, and local video, image, music and voice generation. No telemetry
+- [yeufonic](https://github.com/yeufonic/yeufonic): A frontend for YuE2: cover a recording or write a song from a prompt, edit the score, extract the stems, create your own voice or import RVC, create your own LoRA, import them, export them, share them with fellow yeufonic users. Installs via Docker on Linux or Windows. or directly via an installer for Windows, Linux, and MacOS
 # Local
 
 AI audio, video, and multimodal models and runtimes that run **locally** on resource-constrained hardware (macOS, Apple Silicon / MLX, CPU or quantized, consumer GPU, edge devices) — not cloud server farms. Prefer on-device / offline tools; verify accelerator, OS, and RAM/disk requirements in each README.
@@ -121,6 +127,9 @@ AI audio, video, and multimodal models and runtimes that run **locally** on reso
 - [yovoice](https://github.com/leemysw/yovoice): Open-source local AI audio & music studio for macOS and Windows — TTS, voice cloning, songs with lyrics, and multi-track scores, 100% offline
 - [YuE2-Studio](https://github.com/timoncool/YuE2-Studio): Local AI song generator with an editable score — YuE2 on your GPU: full songs with vocals, sheet music, covers, exact replay. Native Windows app, no Python, installer with auto-update
 
+- [unsloth](https://github.com/unslothai/unsloth) (MLX · macOS): Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more
+- [hex](https://github.com/anomalyco/hex) (unknown · Linux / Windows): Local voice dictation for mac, windows and linux
+- [soundbox](https://github.com/HamSanders/soundbox) (unknown · macOS / Linux / Windows): Free, open-source alternative to ElevenLabs and Suno: AI sound effects, music with lyrics, text-to-speech and voice cloning from open-weight models. Desktop app for Windows, macOS and Linux, an HTTP API, and a 27-tool MCP server with skills for Claude Code
 # Latency
 
 Open-source **audio / music / speech** models split by latency class. Ranked in daily scout by **stars → stars/days-since-release → forks**. Entries note **CUDA only** vs **MLX-compatible** when discoverable from the repo description (verify README).
@@ -149,6 +158,8 @@ Open-source audio / music / speech models organized by architecture family.
 
 ## Autoregressive
 
+- [TTS-WebUI](https://github.com/rsxdalv/TTS-WebUI) (Autoregressive): A single Gradio + React WebUI with extensions for ACE-Step, OmniVoice, Kimi Audio, Piper TTS, GPT-SoVITS, CosyVoice, XTTSv2, DIA, Kokoro, OpenVoice, ParlerTTS, Stable Audio, MMS, StyleTTS2, MAGNet, AudioGen, MusicGen, Tortoise, RVC, Vocos, Demucs, SeamlessM4T, and Bark!
+- [ai-music-studio](https://github.com/pierrecinema/ai-music-studio) (Autoregressive): Free, open-source AI music studio and DAW for Windows. Make songs, seamless loops and stems with AI on your own PC (ACE-Step, MusicGen, Demucs), then arrange them in a full studio with mixer, piano roll and automation. Runs on CPU, NVIDIA, AMD and Intel. No account, no subscription
 ## Flow
 
 ## GAN
