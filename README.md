@@ -5,14 +5,12 @@ Community list of **open-source** AI tools, models, and datasets for audio, musi
 ## Table of Contents
 
 - [Contribute](#contribute)
-- [Commercial OK](#commercial-ok)
-  - [Model](#model)
 - [Pipelines](#pipelines)
   - [Applications](#applications)
 - [LoRA](#lora)
   - [Applications](#applications-1)
 - [Local](#local)
-  - [Model](#model-1)
+  - [Model](#model)
 - [Latency](#latency)
   - [Realtime](#realtime)
   - [Non-realtime](#non-realtime)
@@ -30,17 +28,17 @@ Community list of **open-source** AI tools, models, and datasets for audio, musi
   - [Benchmark](#benchmark)
   - [Dataset](#dataset)
   - [Annotation](#annotation)
-  - [Model](#model-2)
+  - [Model](#model-1)
   - [Security](#security)
   - [Framework](#framework)
 - [Music](#music)
-  - [Model](#model-3)
+  - [Model](#model-2)
   - [Benchmark](#benchmark-1)
   - [Analysis](#analysis)
   - [Production](#production)
   - [Generation](#generation)
 - [Speech](#speech)
-  - [Model](#model-4)
+  - [Model](#model-3)
   - [Benchmark](#benchmark-2)
   - [Recognition](#recognition)
   - [Production](#production-1)
@@ -49,13 +47,6 @@ Community list of **open-source** AI tools, models, and datasets for audio, musi
 # Contribute
 
 Edit this README and open a pull request. Prefer open-source projects with a clear license and a short, concrete description.
-
-# Commercial OK
-
-Featured demos across the music-technology conference surface (see [yyf/music-technology-conferences](https://github.com/yyf/music-technology-conferences) — NIME, ICMC/SMC/TENOR, DAFx, ISMIR/DCASE, ICASSP/WASPAA/Interspeech, LAC, WAC, ADC, AES, and related ML/AI music venues). Topics include speech, music, sound effects, acoustics, spatial/immersive audio, DSP/plugins, and more. Entries are labeled by license tier — **Commercial OK** (MIT, Apache-2.0, BSD-2/3, ISC, Unlicense, 0BSD, CC0), **OK with care** (CC-BY-4.0, MPL-2.0, LGPL), **Restricted** (GPL/AGPL, CC-BY-NC, CC-BY-SA, RAIL / research-only, unknown). Prefer MIT / Apache-2.0 on code and weights (repo license ≠ weights).
-
-## Model
-
 
 # Pipelines
 
@@ -72,10 +63,9 @@ Emerging and popular AI audio pipelines that chain or orchestrate models for rea
 
 # LoRA
 
-Popular and emerging LoRA / PEFT adapters and fine-tunes for AI audio, speech, and music applications.
+Popular and emerging LoRA / PEFT adapters and fine-tunes for AI audio, speech, and music applications. Daily scout fills this section when matches appear.
 
 ## Applications
-
 
 # Local
 
@@ -123,7 +113,7 @@ AI audio, video, and multimodal models and runtimes that run **locally** on reso
 
 # Latency
 
-Open-source **audio / music / speech** models split by latency class. Ranked in daily scout by **stars → stars/days-since-release → forks**. Entries note **CUDA only** vs **MLX-compatible** when discoverable from the repo description (verify README).
+Open-source **audio / music / speech** models split by latency class. Ranked in daily scout by **stars → stars/days-since-release → forks**. Entries note **CUDA only** vs **MLX-compatible** when discoverable from the repo description (verify README). Daily scout fills Realtime / Non-realtime when matches appear.
 
 ## Realtime
 
@@ -131,7 +121,7 @@ Open-source **audio / music / speech** models split by latency class. Ranked in 
 
 # Conditioning
 
-Conditioning and control for open-source audio / music / speech models — how adapters and signals shape what a model responds to.
+Conditioning and control for open-source audio / music / speech models — how adapters and signals shape what a model responds to. Daily scout fills Adapters / Signals when matches appear.
 
 ## Adapters
 
@@ -143,7 +133,7 @@ New or structured conditioning signals (chroma, structure, captions, melody/MIDI
 
 # Model Types
 
-Open-source audio / music / speech models organized by architecture family.
+Open-source audio / music / speech models organized by architecture family. Daily scout fills these subsections when matches appear.
 
 ## Diffusion
 
