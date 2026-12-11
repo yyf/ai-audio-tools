@@ -32,8 +32,6 @@ MAX_PR_ENTRIES = 16
 MAX_PER_SECTION = 3  # max entries per Domain > Subsection in one PR
 # Reserve PR slots for Audio|Music|Speech > Model (latest open-source models task).
 MIN_MODEL_PR_SLOTS = 2
-# Reserve PR slots for Commercial OK > Model (featured demos; all licenses labeled).
-MIN_COMMERCIAL_OK_PR_SLOTS = 2
 # Reserve PR slots for Pipelines > Applications (AI audio pipelines).
 MIN_PIPELINE_PR_SLOTS = 2
 MIN_PIPELINE_SCORE = 8  # chain / multi-capability floor for Pipelines routing
@@ -57,11 +55,6 @@ BOT_BRANCH_PREFIX = "bot/daily-candidates-"
 README_PATH = Path("README.md")
 QUERIES_PATH = Path("automation/queries.json")
 REJECTED_PATH = Path("automation/rejected.md")
-
-# Featured demos / Commercial OK — repo SPDX from GitHub (weights may differ).
-# All license tiers are eligible; tier is labeled (prefer MIT/Apache in ranking).
-COMMERCIAL_OK_DOMAIN = "Commercial OK"
-COMMERCIAL_OK_SECTION = (COMMERCIAL_OK_DOMAIN, "Model")
 
 # Multi-model / end-to-end AI audio pipelines (speech, music, film, gaming, realtime).
 PIPELINES_DOMAIN = "Pipelines"
@@ -413,7 +406,7 @@ FRIENDLY_LICENSES = {
     "0bsd",
     "cc0-1.0",
 }
-# Preferred for Commercial OK ranking / scoring (subset of FRIENDLY_LICENSES).
+# Soft-prefer MIT/Apache in scoring (subset of FRIENDLY_LICENSES).
 PREFERRED_COMMERCIAL_LICENSES = {"mit", "apache-2.0"}
 OK_WITH_CARE_LICENSES = {
     "cc-by-4.0",
@@ -422,7 +415,7 @@ OK_WITH_CARE_LICENSES = {
     "lgpl-2.1",
     "lgpl-3.0",
 }
-# Conference topic surface for Commercial OK discovery / routing.
+# Conference topic surface for discovery bonuses / soft scoring.
 # Source of truth for *which conferences* matter:
 #   https://github.com/yyf/music-technology-conferences
 # Sections below mirror that README; GitHub topic slugs are derived from each
@@ -563,8 +556,6 @@ AUDIO_INDUSTRY_CONFERENCE_TOPICS: set[str] = {
     "watermarking",
     "deepfake-detection",
 }
-# Commercial OK routing uses the conference-derived topic surface above.
-COMMERCIAL_OK_TOPICS = set(AUDIO_INDUSTRY_CONFERENCE_TOPICS)
 
 NOTABLE_ORGS = {
     "nvidia",
@@ -587,7 +578,6 @@ NOTABLE_ORGS = {
 }
 
 # Domain-first categorization aligned with README ToC:
-#   Commercial OK > Model        (featured demos; all licenses labeled)
 #   Pipelines > Applications     (AI audio pipelines: speech/music/film/gaming/…)
 #   LoRA > Applications          (popular/emerging audio LoRA / PEFT adapters)
 #   Local > Model                (on-device / macOS / MLX / resource-constrained)
@@ -1072,7 +1062,7 @@ def repo_license_spdx(repo: dict) -> str | None:
 
 
 def license_tier(spdx: str | None) -> str:
-    """Classify license for labeling (Commercial OK includes all tiers).
+    """Classify SPDX license into friendly / ok_with_care / restricted.
 
     friendly: MIT, Apache-2.0, BSD-2/3, ISC, Unlicense, 0BSD, CC0
     ok_with_care: CC-BY-4.0, MPL-2.0, LGPL
@@ -1116,7 +1106,6 @@ def format_license_annotation(spdx: str | None, tier: str) -> str:
 
 
 _FEATURED_DOMAINS = {
-    COMMERCIAL_OK_DOMAIN,
     PIPELINES_DOMAIN,
     LORA_DOMAIN,
     LOCAL_DOMAIN,
@@ -1124,25 +1113,6 @@ _FEATURED_DOMAINS = {
     CONDITIONING_DOMAIN,
     MODEL_TYPES_DOMAIN,
 }
-
-
-def should_route_commercial_ok(
-    category: tuple[str, str],
-    topics: list[str] | set[str],
-    tier: str,
-) -> bool:
-    """Route model / commercial-topic hits into Commercial OK > Model.
-
-    All license tiers are eligible; prefer MIT/Apache via ranking/scoring.
-    `tier` is kept for call-site compatibility and labeling.
-    """
-    del tier  # labeling only — do not filter Commercial OK by license
-    if category[0] in _FEATURED_DOMAINS:
-        return False
-    if category[1] == "Model":
-        return True
-    topic_set = {t.lower() for t in topics}
-    return bool(topic_set & COMMERCIAL_OK_TOPICS)
 
 
 def pipeline_chain_score(
@@ -1179,7 +1149,7 @@ def should_route_pipeline(
     """Route AI audio pipeline apps into Pipelines > Applications."""
     if category[0] in _FEATURED_DOMAINS:
         return False
-    # Single foundation/pretrained models stay in Model / Commercial OK bands.
+    # Single foundation/pretrained models stay in Model bands unless chaining is strong.
     if category[1] == "Model" and category[0] in {"Audio", "Music", "Speech"}:
         chain, _ = pipeline_chain_score(full_name, description, topics)
         # Only steal Model entries when chaining evidence is strong.
@@ -1743,7 +1713,7 @@ def score_repo(
             score += min(8, 3 + prod_score // 2)
             reasons.append(f"production upside ({', '.join(prod_labels[:3])})")
 
-    # Commercial OK: prefer MIT / Apache-2.0 (repo license; weights may differ).
+    # Soft prefer MIT / Apache-2.0 when SPDX is present (weights may differ).
     spdx = repo_license_spdx(repo)
     tier = license_tier(spdx)
     if tier == "friendly" and spdx:
@@ -1754,8 +1724,6 @@ def score_repo(
         else:
             score += 3
             reasons.append(f"friendly license ({spdx})")
-        if category == COMMERCIAL_OK_SECTION:
-            score += 2
 
     # Pipelines: emerging + popular AI audio pipelines (speech/music/film/gaming/…).
     if category == PIPELINES_SECTION:
@@ -1893,10 +1861,6 @@ def is_duplicate(full_name: str, html_url: str, existing: set[str]) -> bool:
     return key in existing or short in existing
 
 
-def _is_commercial_ok_candidate(c: Candidate) -> bool:
-    return c.category == COMMERCIAL_OK_SECTION
-
-
 def _is_pipeline_candidate(c: Candidate) -> bool:
     return c.category == PIPELINES_SECTION
 
@@ -1973,21 +1937,12 @@ def _lora_rank_score(c: Candidate) -> int:
 def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidate]:
     """Rank by ToC fit, then confidence; cap per README section.
 
-    Reserves Commercial OK, Pipelines, LoRA, Local, Latency, Conditioning,
-    Model Types, then Audio|Music|Speech > Model.
+    Reserves Pipelines, LoRA, Local, Latency, Conditioning, Model Types,
+    then Audio|Music|Speech > Model.
     """
     ranked = sorted(
         candidates,
         key=lambda c: (-c.category_score, -c.confidence, -c.stars),
-    )
-    commercial = sorted(
-        [c for c in ranked if _is_commercial_ok_candidate(c)],
-        key=lambda c: (
-            _preferred_license_rank(c),
-            -c.stars,
-            -c.pushed_at.timestamp(),
-            -c.confidence,
-        ),
     )
     pipelines = sorted(
         [c for c in ranked if _is_pipeline_candidate(c)],
@@ -2065,15 +2020,7 @@ def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidat
         selected_names.add(c.full_name)
         return True
 
-    # 1) Seed Commercial OK (featured demos; all licenses labeled).
-    commercial_added = 0
-    for c in commercial:
-        if commercial_added >= MIN_COMMERCIAL_OK_PR_SLOTS:
-            break
-        if try_add(c):
-            commercial_added += 1
-
-    # 2) Seed Pipelines (emerging + popular AI audio pipelines).
+    # 1) Seed Pipelines (emerging + popular AI audio pipelines).
     pipeline_added = 0
     for c in pipelines:
         if pipeline_added >= MIN_PIPELINE_PR_SLOTS:
@@ -2081,7 +2028,7 @@ def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidat
         if try_add(c):
             pipeline_added += 1
 
-    # 3) Seed LoRA (popular + emerging audio LoRA / PEFT).
+    # 2) Seed LoRA (popular + emerging audio LoRA / PEFT).
     lora_added = 0
     for c in loras:
         if lora_added >= MIN_LORA_PR_SLOTS:
@@ -2089,7 +2036,7 @@ def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidat
         if try_add(c):
             lora_added += 1
 
-    # 4) Seed Local (on-device / macOS / MLX / resource-constrained).
+    # 3) Seed Local (on-device / macOS / MLX / resource-constrained).
     local_added = 0
     for c in locals_:
         if local_added >= MIN_LOCAL_PR_SLOTS:
@@ -2097,7 +2044,7 @@ def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidat
         if try_add(c):
             local_added += 1
 
-    # 5) Seed Latency (realtime vs non-realtime); prefer both modes.
+    # 4) Seed Latency (realtime vs non-realtime); prefer both modes.
     latency_added = 0
     realtime_pool = [c for c in latency if c.category == LATENCY_REALTIME_SECTION]
     non_realtime_pool = [
@@ -2116,7 +2063,7 @@ def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidat
         if try_add(c):
             latency_added += 1
 
-    # 6) Seed Conditioning (adapters + signals); prefer both kinds.
+    # 5) Seed Conditioning (adapters + signals); prefer both kinds.
     conditioning_added = 0
     adapter_pool = [
         c for c in conditioning if c.category == CONDITIONING_ADAPTERS_SECTION
@@ -2137,7 +2084,7 @@ def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidat
         if try_add(c):
             conditioning_added += 1
 
-    # 7) Seed Model Types (diffusion / AR / flow / …).
+    # 6) Seed Model Types (diffusion / AR / flow / …).
     model_type_added = 0
     for c in model_types:
         if model_type_added >= MIN_MODEL_TYPE_PR_SLOTS:
@@ -2145,7 +2092,7 @@ def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidat
         if try_add(c):
             model_type_added += 1
 
-    # 8) Seed Audio|Music|Speech > Model band.
+    # 7) Seed Audio|Music|Speech > Model band.
     model_added = 0
     for c in models:
         if model_added >= MIN_MODEL_PR_SLOTS:
@@ -2153,42 +2100,39 @@ def select_for_pr(candidates: list[Candidate], stats: RunStats) -> list[Candidat
         if try_add(c):
             model_added += 1
 
-    # 9) Fill remaining slots with the overall ranked list.
+    # 8) Fill remaining slots with the overall ranked list.
     for c in ranked:
         if len(selected) >= MAX_PR_ENTRIES:
             break
         try_add(c)
 
-    # Order: Commercial OK → Pipelines → LoRA → Local → Latency →
-    # Conditioning → Model Types → models → others.
+    # Order: Pipelines → LoRA → Local → Latency → Conditioning →
+    # Model Types → models → others.
     def _band(c: Candidate) -> int:
-        if _is_commercial_ok_candidate(c):
-            return 0
         if _is_pipeline_candidate(c):
-            return 1
+            return 0
         if _is_lora_candidate(c):
-            return 2
+            return 1
         if _is_local_candidate(c):
-            return 3
+            return 2
         if _is_latency_candidate(c):
-            return 4
+            return 3
         if _is_conditioning_candidate(c):
-            return 5
+            return 4
         if _is_model_type_candidate(c):
-            return 6
+            return 5
         if _is_model_candidate(c):
-            return 7
-        return 8
+            return 6
+        return 7
 
     selected.sort(
         key=lambda c: (
             _band(c),
-            _preferred_license_rank(c) if _is_commercial_ok_candidate(c) else 0,
             (-_latency_rank_key(c)[0], -_latency_rank_key(c)[1], -_latency_rank_key(c)[2])
             if _is_latency_candidate(c)
             else (0.0, 0.0, 0.0),
-            -c.stars if _band(c) in {0, 1, 2, 3, 5, 6, 7} else 0,
-            -c.pushed_at.timestamp() if _band(c) in {0, 1, 2, 3, 5, 6, 7} else 0,
+            -c.stars if _band(c) in {0, 1, 2, 4, 5, 6} else 0,
+            -c.pushed_at.timestamp() if _band(c) in {0, 1, 2, 4, 5, 6} else 0,
             -c.category_score,
             -c.confidence,
             -c.stars,
@@ -2268,7 +2212,7 @@ def collect_candidates(existing: set[str], rejected: set[str], stats: RunStats) 
             tier = license_tier(spdx)
             arch, _, _ = classify_model_arch(full_name, description, topics)
             # Featured bands: Pipelines → LoRA → Local → Latency →
-            # Conditioning → Model Types → Commercial OK.
+            # Conditioning → Model Types.
             if should_route_pipeline(full_name, description, topics, category):
                 category = PIPELINES_SECTION
                 category_score = max(category_score, MIN_CATEGORY_SCORE)
@@ -2296,9 +2240,6 @@ def collect_candidates(existing: set[str], rejected: set[str], stats: RunStats) 
                     category_score = max(category_score, MIN_CATEGORY_SCORE)
                 elif model_type_section:
                     category = model_type_section
-                    category_score = max(category_score, MIN_CATEGORY_SCORE)
-                elif should_route_commercial_ok(category, topics, tier):
-                    category = COMMERCIAL_OK_SECTION
                     category_score = max(category_score, MIN_CATEGORY_SCORE)
 
             confidence, rationale = score_repo(repo, category, category_score)
@@ -2348,11 +2289,6 @@ def collect_candidates(existing: set[str], rejected: set[str], stats: RunStats) 
 def format_readme_line(candidate: Candidate) -> str:
     name = candidate.full_name.split("/")[-1]
     desc = candidate.description.rstrip(".")
-    if _is_commercial_ok_candidate(candidate):
-        ann = format_license_annotation(
-            candidate.license_spdx, candidate.license_tier
-        )
-        return f"- [{name}]({candidate.html_url}) ({ann}): {desc}"
     if _is_local_candidate(candidate):
         hw = infer_local_hw(candidate.full_name, candidate.description)
         bits = [hw["accel"], hw["os"]]
@@ -2454,14 +2390,6 @@ def _sort_models_latest_popular(models: list[Candidate]) -> list[Candidate]:
 
 
 def build_pr_body(run_date: str, stats: RunStats, candidates: list[Candidate]) -> str:
-    commercial = sorted(
-        [c for c in candidates if _is_commercial_ok_candidate(c)],
-        key=lambda c: (
-            _preferred_license_rank(c),
-            -c.stars,
-            -c.pushed_at.timestamp(),
-        ),
-    )
     pipelines = sorted(
         [c for c in candidates if _is_pipeline_candidate(c)],
         key=lambda c: (
@@ -2509,8 +2437,7 @@ def build_pr_body(run_date: str, stats: RunStats, candidates: list[Candidate]) -
     others = [
         c
         for c in candidates
-        if not _is_commercial_ok_candidate(c)
-        and not _is_pipeline_candidate(c)
+        if not _is_pipeline_candidate(c)
         and not _is_lora_candidate(c)
         and not _is_local_candidate(c)
         and not _is_latency_candidate(c)
@@ -2526,8 +2453,6 @@ def build_pr_body(run_date: str, stats: RunStats, candidates: list[Candidate]) -
         f"- Run date: {run_date}",
         f"- Candidates scanned: {stats.scanned}",
         f"- High-quality (≥{HIGH_QUALITY_THRESHOLD}): {len(candidates)}",
-        f"- Commercial OK (featured demos, licenses labeled): {len(commercial)} "
-        f"(reserved up to {MIN_COMMERCIAL_OK_PR_SLOTS})",
         f"- Pipelines (AI audio pipelines): {len(pipelines)} "
         f"(reserved up to {MIN_PIPELINE_PR_SLOTS})",
         f"- LoRA (audio adapters): {len(loras)} "
@@ -2566,36 +2491,6 @@ def build_pr_body(run_date: str, stats: RunStats, candidates: list[Candidate]) -
             lines.append(
                 f"| [{c.full_name}]({c.html_url}) | {c.confidence} | {c.category_score} | "
                 f"{cat} | {_md_cell(c.description)} | {_md_cell(c.rationale, 120)} |"
-            )
-        lines.append("")
-
-    lines.extend(
-        [
-            "## Commercial OK — featured demos",
-            "",
-            "Models for featured demos. **All licenses included** and labeled: "
-            "Commercial OK (MIT/Apache/BSD/…), OK with care (CC-BY/MPL/LGPL), "
-            "Restricted (GPL/AGPL/NC/SA/unknown). Prefer **MIT / Apache-2.0** in "
-            "ranking. Repo license ≠ weights — verify weight terms. Ordered by "
-            "license preference, then stars.",
-            "",
-        ]
-    )
-    if not commercial:
-        lines.extend(["_None in this run._", ""])
-    else:
-        lines.extend(
-            [
-                "| Repo | License | Tier | Stars | Updated | Conf | Description |",
-                "|------|---------|------|------:|---------|------|-------------|",
-            ]
-        )
-        for c in commercial:
-            lines.append(
-                f"| [{c.full_name}]({c.html_url}) | {c.license_spdx or '—'} | "
-                f"{license_tier_label(c.license_tier)} | {c.stars} | "
-                f"{c.pushed_at.date().isoformat()} | {c.confidence} | "
-                f"{_md_cell(c.description)} |"
             )
         lines.append("")
 

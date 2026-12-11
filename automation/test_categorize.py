@@ -9,7 +9,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from scout import (  # noqa: E402
     AUDIO_INDUSTRY_CONFERENCE_TOPICS,
-    COMMERCIAL_OK_SECTION,
     CONDITIONING_ADAPTERS_SECTION,
     CONDITIONING_SIGNALS_SECTION,
     CONFERENCE_TOPICS_SOURCE,
@@ -20,7 +19,6 @@ from scout import (  # noqa: E402
     LORA_SECTION,
     MAX_PER_SECTION,
     MIN_CATEGORY_SCORE,
-    MIN_COMMERCIAL_OK_PR_SLOTS,
     MIN_CONDITIONING_PR_SLOTS,
     MIN_LATENCY_PR_SLOTS,
     MIN_LOCAL_PR_SLOTS,
@@ -41,7 +39,6 @@ from scout import (  # noqa: E402
     license_tier,
     negative_hit,
     select_for_pr,
-    should_route_commercial_ok,
     should_route_conditioning,
     should_route_latency,
     should_route_local,
@@ -334,7 +331,7 @@ def main() -> int:
     model_count = sum(
         1
         for c in selected2
-        if c.category[1] == "Model" and c.category[0] != "Commercial OK"
+        if c.category[1] == "Model" and c.category[0] in {"Audio", "Music", "Speech"}
     )
     ok_models = model_count >= min(MIN_MODEL_PR_SLOTS, len(model_pool))
     ok_first = selected2 and selected2[0].category[1] == "Model"
@@ -362,7 +359,7 @@ def main() -> int:
         f"(min={MIN_MODEL_PR_SLOTS}); first={selected2[0].full_name if selected2 else None}"
     )
 
-    # License tiers + Commercial OK routing / reservation.
+    # License tiers + conference topic source (Commercial OK band removed).
     license_cases = [
         ("MIT", "friendly"),
         ("Apache-2.0", "friendly"),
@@ -386,121 +383,20 @@ def main() -> int:
     ok_label = format_license_annotation("GPL-3.0", "restricted") == (
         "GPL-3.0 · Restricted"
     ) and format_license_annotation("MIT", "friendly") == ("MIT · Commercial OK")
-    if ok_tiers and ok_label:
-        print(f"OK: license_tier ({len(license_cases)} cases) + labels")
-    else:
-        failed += 1
-        if not ok_label:
-            print("FAIL: format_license_annotation")
-
-    ok_route = (
-        should_route_commercial_ok(("Audio", "Model"), [], "friendly")
-        and should_route_commercial_ok(("Audio", "Model"), [], "restricted")
-        and should_route_commercial_ok(
-            ("Speech", "Synthesis"), ["text-to-speech"], "ok_with_care"
-        )
-        and should_route_commercial_ok(
-            ("Music", "Generation"), ["sound-effects", "foley"], "restricted"
-        )
-        and should_route_commercial_ok(
-            ("Audio", "Framework"), ["acoustics", "room-acoustics"], "friendly"
-        )
-        and should_route_commercial_ok(
-            ("Audio", "Framework"), ["spatial-audio", "ambisonics", "aes"], "restricted"
-        )
-        and should_route_commercial_ok(
-            ("Music", "Analysis"), ["ismir", "mir", "dcase"], "friendly"
-        )
-        and should_route_commercial_ok(
-            ("Audio", "Framework"), ["nime", "dafx", "adc"], "friendly"
-        )
-        and should_route_commercial_ok(
-            ("Speech", "Recognition"), ["speech-translation"], "friendly"
-        )
-        and not should_route_commercial_ok(
-            ("Speech", "Recognition"), ["unrelated-topic"], "friendly"
-        )
-    )
     ok_source = (
         "music-technology-conferences" in CONFERENCE_TOPICS_SOURCE
         and "nime" in AUDIO_INDUSTRY_CONFERENCE_TOPICS
         and "aes" in AUDIO_INDUSTRY_CONFERENCE_TOPICS
         and "ismir" in AUDIO_INDUSTRY_CONFERENCE_TOPICS
     )
-    status = "OK" if ok_route and ok_source else "FAIL"
-    if not (ok_route and ok_source):
+    if ok_tiers and ok_label and ok_source:
+        print(f"OK: license_tier ({len(license_cases)} cases) + conference topics")
+    else:
         failed += 1
-    print(f"{status}: should_route_commercial_ok (conference-repo topics)")
-
-    stats3 = RunStats()
-    commercial_pool = [
-        _fake_candidate(
-            "org/mit-tts",
-            COMMERCIAL_OK_SECTION,
-            20,
-            70,
-            license_spdx="MIT",
-            license_tier_name="friendly",
-            stars=80,
-        ),
-        _fake_candidate(
-            "org/gpl-sfx",
-            COMMERCIAL_OK_SECTION,
-            18,
-            68,
-            license_spdx="GPL-3.0",
-            license_tier_name="restricted",
-            stars=300,
-        ),
-        _fake_candidate(
-            "org/apache-music",
-            COMMERCIAL_OK_SECTION,
-            18,
-            68,
-            license_spdx="Apache-2.0",
-            license_tier_name="friendly",
-            stars=200,
-        ),
-    ]
-    hot_pool3 = [
-        _fake_candidate(f"org/hot-tool-{i}", ("Speech", "Recognition"), 50 - i, 90 - i)
-        for i in range(8)
-    ]
-    selected3 = select_for_pr(commercial_pool + hot_pool3, stats3)
-    commercial_count = sum(1 for c in selected3 if c.category == COMMERCIAL_OK_SECTION)
-    ok_commercial = commercial_count >= min(
-        MIN_COMMERCIAL_OK_PR_SLOTS, len(commercial_pool)
-    )
-    ok_commercial_first = selected3 and selected3[0].category == COMMERCIAL_OK_SECTION
-    # Prefer MIT/Apache over higher-star Restricted when seeding Commercial OK.
-    ok_prefers_friendly = selected3 and selected3[0].full_name == "org/apache-music"
-    body3 = build_pr_body("2026-11-09", RunStats(scanned=1), selected3)
-    ok_commercial_body = (
-        "Commercial OK — featured demos" in body3
-        and "| License | Tier |" in body3
-        and "Restricted" in body3
-        and body3.index("## Commercial OK") < body3.index("## Latest & popular models")
-    )
-    status = (
-        "OK"
-        if ok_commercial
-        and ok_commercial_first
-        and ok_prefers_friendly
-        and ok_commercial_body
-        else "FAIL"
-    )
-    if not (
-        ok_commercial
-        and ok_commercial_first
-        and ok_prefers_friendly
-        and ok_commercial_body
-    ):
-        failed += 1
-    print(
-        f"{status}: commercial OK count={commercial_count} "
-        f"(min={MIN_COMMERCIAL_OK_PR_SLOTS}); "
-        f"first={selected3[0].full_name if selected3 else None}"
-    )
+        if not ok_label:
+            print("FAIL: format_license_annotation")
+        if not ok_source:
+            print("FAIL: conference topics source")
 
     # Pipelines: AI audio pipelines (speech/music/film/gaming/realtime).
     ok_pipe_route = (
@@ -577,7 +473,6 @@ def main() -> int:
         "Pipelines — AI audio pipelines" in body4
         and "org/hot-agent" in body4
         and body4.index("## Pipelines") < body4.index("## Latest & popular models")
-        and body4.index("## Commercial OK") < body4.index("## Pipelines")
     )
     status = (
         "OK"
@@ -1011,7 +906,7 @@ def main() -> int:
         f"(min={MIN_MODEL_TYPE_PR_SLOTS})"
     )
 
-    total = len(CASES) + len(WEAK) + len(NEGATIVE_CASES) + 17
+    total = len(CASES) + len(WEAK) + len(NEGATIVE_CASES) + 15
     print(f"\n{total - failed}/{total} passed")
     return 1 if failed else 0
 
