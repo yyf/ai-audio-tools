@@ -57,6 +57,9 @@ Featured demos across the music-technology conference surface (see [yyf/music-te
 ## Model
 
 
+- [any-audio](https://github.com/cloudoyx/any-audio) (MIT · Commercial OK): Agent-led audio production toolkit: sampled instruments, timeline-based arranging, sound effects, TTS, multitrack mixing, and video muxing
+- [FunMusic](https://github.com/QwenAudio/FunMusic) (Apache-2.0 · Commercial OK): A fundamental toolkit designed for music, song, and audio generation
+- [TTS-Audio-Suite](https://github.com/diodiogod/TTS-Audio-Suite) (unknown · Restricted): A ComfyUI custom node integration for local multi-engine multi-language Text-to-Speech and Voice Conversion. Supports: RVC, Echo-TTS, Qwen3-TTS, Cozy Voice 3, Step Audio EditX, IndexTTS-2, Chatterbox (classic and multilingual), F5-TTS, Higgs Audio 2, 3, and VibeVoice with unlimited text length, SRT timing, Character support, and many audio tools
 # Pipelines
 
 Emerging and popular AI audio pipelines that chain or orchestrate models for real-world use — voice agents, music creation, sound production, film, gaming, realtime, meeting tools, and end-to-end studios.
@@ -121,6 +124,9 @@ AI audio, video, and multimodal models and runtimes that run **locally** on reso
 - [yovoice](https://github.com/leemysw/yovoice): Open-source local AI audio & music studio for macOS and Windows — TTS, voice cloning, songs with lyrics, and multi-track scores, 100% offline
 - [YuE2-Studio](https://github.com/timoncool/YuE2-Studio): Local AI song generator with an editable score — YuE2 on your GPU: full songs with vocals, sheet music, covers, exact replay. Native Windows app, no Python, installer with auto-update
 
+- [unsloth](https://github.com/unslothai/unsloth) (MLX · macOS): Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more
+- [hex](https://github.com/anomalyco/hex) (unknown · Linux / Windows): Local voice dictation for mac, windows and linux
+- [stenografista](https://github.com/pantafive/stenografista) (unknown · macOS): Local call recorder for macOS: transcripts and summaries on your Mac
 # Latency
 
 Open-source **audio / music / speech** models split by latency class. Ranked in daily scout by **stars → stars/days-since-release → forks**. Entries note **CUDA only** vs **MLX-compatible** when discoverable from the repo description (verify README).
