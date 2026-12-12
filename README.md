@@ -137,15 +137,89 @@ Open-source audio / music / speech models organized by architecture family. Dail
 
 ## Diffusion
 
+- [AudioLDM](https://audioldm.github.io/): latent diffusion text-to-audio / text-to-music generation
+- [AudioX](https://github.com/ZeyueT/AudioX): unified anything-to-audio generation with a diffusion transformer (DiT)
+- [DiffSinger](https://github.com/MoonInTheRiver/DiffSinger): singing voice synthesis via shallow diffusion
+- [FoleyCrafter](https://foleycrafter.github.io/): video-to-audio foley generation on a frozen text-to-audio latent diffusion model
+- [Magenta](https://github.com/magenta/symbolic-music-diffusion): symbolic music generation with diffusion models
+- [Make-An-Audio](https://github.com/Text-to-Audio/Make-An-Audio): conditional diffusion model for high-fidelity text-to-audio
+- [riffusion](https://github.com/riffusion/riffusion): Stable Diffusion fine-tuned for spectrogram music generation
+- [riffusion-hobby](https://github.com/riffusion/riffusion-hobby): Stable Diffusion for real-time music generation
+- [StableAudio](https://github.com/Stability-AI/stable-audio-tools): latent diffusion / DiT generative models for conditional audio (Stable Audio Open)
+
 ## Autoregressive
+
+- [Audio-Flamingo-2](https://github.com/NVIDIA/audio-flamingo): audio-language model with a Qwen decoder-only backbone and gated audio cross-attention
+- [Audio-Flamingo-3](https://huggingface.co/nvidia/audio-flamingo-3): large audio-language model for speech, sound, and music reasoning
+- [AudioCraft](https://github.com/facebookresearch/audiocraft): MusicGen / AudioGen autoregressive transformers over EnCodec tokens
+- [Bark](https://github.com/suno-ai/bark): GPT-style autoregressive text-prompted generative audio / TTS
+- [ChatTTS](https://github.com/2noise/ChatTTS): LLaMA-style GPT that autoregressively emits VQ speech codes
+- [chatterbox](https://github.com/resemble-ai/chatterbox): Llama T3 autoregressive speech-token LM with a flow-matching decoder
+- [Covo-Audio](https://github.com/Tencent/Covo-Audio): 7B end-to-end audio language model (Whisper encoder + Qwen LLM)
+- [csm](https://github.com/SesameAILabs/csm): dual Llama-style autoregressive transformers over Mimi RVQ tokens
+- [Fish-Audio](https://github.com/fishaudio/fish-speech): Dual-AR TTS (slow LLM + fast residual codebook transformer)
+- [GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS): GPT autoregressive text-to-semantic stage plus SoVITS acoustic stage
+- [heartlib](https://github.com/HeartMuLa/heartlib): HeartMuLa hierarchical music language model over HeartCodec RVQ tokens
+- [InspireMusic](https://github.com/FunAudioLLM/InspireMusic): Qwen-style autoregressive music LM plus super-resolution flow matching
+- [Jukebox](https://github.com/openai/jukebox): hierarchical VQ-VAE plus sparse autoregressive transformers
+- [MagentaRT](https://github.com/magenta/magenta-realtime): codec language model for live music (SpectroStream tokens + transformer)
+- [metavoice-src](https://github.com/metavoiceio/metavoice-src): causal GPT over EnCodec tokens with diffusion waveform decoding
+- [midi-lm](https://github.com/jeremyjordan/midi-lm): generative language modeling of MIDI files
+- [MidiLLM](https://github.com/slSeanWU/MIDI-LLM): LLM for multitrack MIDI from free-form text
+- [MusicLM](https://google-research.github.io/seanet/musiclm/examples/): hierarchical autoregressive music generation from text
+- [tortoise-tts](https://github.com/neonbjb/tortoise-tts): multi-voice TTS; autoregressive prior plus a diffusion decoder
+- [UniAudio](https://github.com/yangdongchao/UniAudio): multi-scale causal transformer over neural audio codec tokens
+- [wavenet](https://github.com/ibab/tensorflow-wavenet): WaveNet dilated causal convolution speech / audio model
+- [YuE](https://github.com/multimodal-art-projection/YuE): two-stage LLaMA-style autoregressive lyrics-to-song foundation model
 
 ## Flow
 
+- [ACE-Step-1.5](https://github.com/ace-step/ACE-Step-1.5): hybrid LM planner + DiT synthesizer trained with flow matching
+- [audiobox](https://audiobox.metademolab.com/): Meta unified audio generation with conditional flow matching
+- [MMAudio](https://github.com/hkchengrex/MMAudio): video-to-audio synthesis via conditional flow matching
+- [OmniAudio](https://github.com/liuhuadai/OmniAudio): 360° video to spatial audio with a flow-matching diffusion transformer
+- [Woosh](https://github.com/SonyResearch/Woosh): Sony AI sound-effect foundation model; latent DiT trained with flow matching
+
 ## GAN
+
+- [hifi-gan](https://github.com/jik876/hifi-gan): GAN vocoder for high-fidelity speech synthesis
+- [KittenTTS](https://github.com/KittenML/KittenTTS): compact StyleTTS-style TTS with an iSTFT / HiFi-GAN-like decoder
+- [kokoro](https://github.com/hexgrad/kokoro): StyleTTS 2 inference graph with an iSTFTNet GAN vocoder
+- [MelGAN](http://swpark.me/melgan/): non-autoregressive GAN vocoder
+- [MuseGAN](https://github.com/salu133445/musegan): multi-track symbolic music generation with GANs
+- [WaveGAN](https://github.com/chrisdonahue/wavegan): GAN for raw audio waveform synthesis
 
 ## Codec
 
+- [AudioDec](https://github.com/facebookresearch/AudioDec): streaming high-fidelity neural audio codec
+- [Descript audio codec](https://github.com/descriptinc/descript-audio-codec): RVQ neural codec for 16/24/44.1 kHz mono and stereo
+- [Meta encodec](https://github.com/facebookresearch/encodec): deep-learning audio codec for mono 24 kHz and stereo 48 kHz
+
 ## Other
+
+- [basic-pitch](https://github.com/spotify/basic-pitch): CNN audio-to-MIDI transcription with pitch-bend detection
+- [Deep Speech](https://github.com/mozilla/DeepSpeech): RNN/CTC speech-to-text engine
+- [EfficientAT](https://github.com/fschmid56/EfficientAT): efficient CNNs for AudioSet audio tagging
+- [FastSpeech2](https://github.com/ming024/FastSpeech2): non-autoregressive transformer TTS
+- [FAST-RIR](https://github.com/anton-jeran/FAST-RIR): neural diffuse room impulse response generator
+- [Ito](https://github.com/lokutor-ai/ito): streaming TinyML on-device TTS for ESP32-S3
+- [julius](https://github.com/julius-speech/julius): classical large-vocabulary continuous speech recognition
+- [LibriSeVoc](https://github.com/csun22/Synthetic-Voice-Detection-Vocoder-Artifacts): vocoder-artifact detector for AI-synthesized voice
+- [MIDI-DDSP](https://github.com/magenta/midi-ddsp?tab=readme-ov-file): hierarchical DDSP model for MIDI-to-audio synthesis
+- [midi2voice](https://github.com/mathigatti/midi2voice): singing synthesis from MIDI
+- [MusicGPT](https://github.com/gabotechs/MusicGPT): local LLM-based text-to-music generation
+- [MusicVAE](https://github.com/magenta/magenta/blob/main/magenta/models/music_vae/README.md): hierarchical recurrent variational autoencoder for music
+- [OpenVoice](https://github.com/myshell-ai/OpenVoice): VITS-style base TTS plus normalizing-flow tone-color conversion
+- [piper](https://github.com/rhasspy/piper): fast local VITS-style neural TTS
+- [pocketsphinx](https://github.com/cmusphinx/pocketsphinx): compact HMM speech recognizer
+- [RAVE](https://github.com/acids-ircam/RAVE): realtime variational autoencoder for audio
+- [Real-Time-Voice-Cloning](https://github.com/CorentinJ/Real-Time-Voice-Cloning): few-shot voice cloning (encoder + synthesizer + vocoder)
+- [Retrieval-based-Voice-Conversion-WebUI](https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI): retrieval-based singing / speech voice conversion
+- [Sci-Phi](https://sci-phi-audio.github.io/demo/): LLM spatial-audio descriptor
+- [Spleeter](https://github.com/deezer/spleeter): U-Net music source separation
+- [USS](https://github.com/bytedance/uss): universal source separation with weakly labelled data
+- [Wavmark](https://github.com/wavmark/wavmark): neural audio watermarking model
+- [Whisper](https://github.com/openai/whisper): encoder-decoder transformer for ASR, translation, and language ID
 
 # Audio
 
