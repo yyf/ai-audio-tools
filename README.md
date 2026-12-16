@@ -61,12 +61,16 @@ Emerging and popular AI audio pipelines that chain or orchestrate models for rea
 - [voice-ai](https://github.com/rapidaai/voice-ai): Rapida is an open-source, end-to-end voice AI orchestration platform for building real-time conversational voice agents with audio streaming, STT, TTS, VAD, multi-channel integration, agent state management, and observability
 - [voiceblender](https://github.com/VoiceBlender/voiceblender): A programmable Voice AI platform: SIP and WebRTC call control, multi-party mixing, recording, TTS/STT, and pluggable AI agents (ElevenLabs, VAPI, Pipecat, Deepgram) — all driven through a REST API, webhooks, and a WebSocket event stream
 
+- [boubou](https://github.com/runboubou/boubou): Open-source infrastructure for real-time voice AI. Build apps, games, and robots people can talk to
+- [Nojoin](https://github.com/Valtora/Nojoin): Self-hosted meeting notes with no bot in the call. Records Meet, Teams and Zoom from the browser, transcribes on your own hardware, and lets Claude or ChatGPT read and edit your library over MCP
+- [yuv-studio](https://github.com/hoodini/yuv-studio): The open-source video editor your AI agent can drive. Cut, caption (Hebrew + English), narrate and export in your browser, or let Claude, Codex or Cursor edit live over 51 MCP tools. Local, free, AGPL-3.0
 # LoRA
 
 Popular and emerging LoRA / PEFT adapters and fine-tunes for AI audio, speech, and music applications. Daily scout fills this section when matches appear.
 
 ## Applications
 
+- [guaardvark](https://github.com/guaardvark/guaardvark): Self-hosted AI studio on your own GPU: chat with your files (RAG), screen and browser agents, coding swarms, LoRA training, an MCP server for Claude Code and Cursor, and local video, image, music and voice generation. No telemetry
 # Local
 
 AI audio, video, and multimodal models and runtimes that run **locally** on resource-constrained hardware (macOS, Apple Silicon / MLX, CPU or quantized, consumer GPU, edge devices) — not cloud server farms. Prefer on-device / offline tools; verify accelerator, OS, and RAM/disk requirements in each README.
@@ -111,6 +115,9 @@ AI audio, video, and multimodal models and runtimes that run **locally** on reso
 - [yovoice](https://github.com/leemysw/yovoice): Open-source local AI audio & music studio for macOS and Windows — TTS, voice cloning, songs with lyrics, and multi-track scores, 100% offline
 - [YuE2-Studio](https://github.com/timoncool/YuE2-Studio): Local AI song generator with an editable score — YuE2 on your GPU: full songs with vocals, sheet music, covers, exact replay. Native Windows app, no Python, installer with auto-update
 
+- [mimvox](https://github.com/tarpetos/mimvox) (unknown · unknown): Clone your own voice on your own computer: speak any text in 70 languages and dub videos into another language in your voice. Fully local. Early version
+- [nomily-app](https://github.com/nomily-ai/nomily-app) (unknown · unknown): BYOK voice recording companion with ASR transcription, speaker diarization, AI summaries, and local ASR endpoint support
+- [soundbox](https://github.com/mirli-ai/soundbox) (unknown · macOS / Linux / Windows): Free, open-source alternative to ElevenLabs and Suno: AI sound effects, music with lyrics, text-to-speech and voice cloning from open-weight models. Desktop app for Windows, macOS and Linux, an HTTP API, and a 49-tool MCP server with skills for Claude Code
 # Latency
 
 Open-source **audio / music / speech** models split by latency class. Ranked in daily scout by **stars → stars/days-since-release → forks**. Entries note **CUDA only** vs **MLX-compatible** when discoverable from the repo description (verify README). Daily scout fills Realtime / Non-realtime when matches appear.
@@ -172,6 +179,7 @@ Open-source audio / music / speech models organized by architecture family. Dail
 - [wavenet](https://github.com/ibab/tensorflow-wavenet): WaveNet dilated causal convolution speech / audio model
 - [YuE](https://github.com/multimodal-art-projection/YuE): two-stage LLaMA-style autoregressive lyrics-to-song foundation model
 
+- [ai-music-studio](https://github.com/pierrecinema/ai-music-studio) (Autoregressive): Free, open-source AI music studio and DAW for Windows. Make songs, seamless loops and stems with AI on your own PC (ACE-Step, MusicGen, Demucs), then arrange them in a full studio with mixer, piano roll and automation. Runs on CPU, NVIDIA, AMD and Intel. No account, no subscription
 ## Flow
 
 - [ACE-Step-1.5](https://github.com/ace-step/ACE-Step-1.5): hybrid LM planner + DiT synthesizer trained with flow matching
@@ -308,6 +316,7 @@ Open-source audio / music / speech models organized by architecture family. Dail
 - [TinyTag](https://github.com/devsnd/tinytag): a Python library for reading audio file metadata
 - [TorchAudio](https://github.com/pytorch/audio): Data manipulation and transformation for audio signal processing, powered by PyTorch
 
+- [Tegridy-MIDI-Dataset](https://github.com/asigalov61/Tegridy-MIDI-Dataset): Tegridy MIDI Dataset for precise and effective Music AI models creation
 ## Production
 
 - [anklang](https://github.com/tim-janik/anklang): MIDI and Audio Synthesizer and Composer
@@ -386,6 +395,7 @@ Open-source audio / music / speech models organized by architecture family. Dail
 - [ArtificialAnalysis](https://artificialanalysis.ai/text-to-speech): Text to Speech AI Model & Provider Leaderboard on Artificial Analysis
 - [benchmarks](https://github.com/coval-ai/benchmarks): Reproducible voice-AI benchmarking — TTS / STT latency and accuracy
 
+- [whatmodel](https://github.com/jakemanger/whatmodel): Find the best AI models you can run
 ## Recognition
 
 - [annyang](https://github.com/TalAter/annyang): Speech recognition for your site
@@ -405,6 +415,7 @@ Open-source audio / music / speech models organized by architecture family. Dail
 - [speechbrain](https://speechbrain.github.io/): an open-source and all-in-one conversational AI toolkit based on PyTorch
 - [Whisper](https://github.com/openai/whisper): a multitasking model that can perform multilingual speech recognition, speech translation, and language identification
 
+- [ai-audio-tools](https://github.com/theelderemo/ai-audio-tools): Community list of AI tools for audio and music
 ## Production
 
 - [Descript audio codec](https://github.com/descriptinc/descript-audio-codec): State-of-the-art audio codec with 90x compression factor. Supports 44.1kHz, 24kHz, and 16kHz mono/stereo audio
@@ -432,3 +443,5 @@ Open-source audio / music / speech models organized by architecture family. Dail
 - [TTS-arxiv-daily](https://github.com/liutaocode/TTS-arxiv-daily?tab=readme-ov-file): Automatically Update Text-to-speech (TTS) Papers Daily using Github Actions (Update Every 12th hours)
 - [tts-generation-webui](https://github.com/rsxdalv/tts-generation-webui): TTS Generation Web UI (Bark, MusicGen + AudioGen, Tortoise, RVC, Vocos, Demucs, SeamlessM4T, MAGNet)
 - [wavenet](https://github.com/ibab/tensorflow-wavenet): A TensorFlow implementation of DeepMind's WaveNet paper
+- [TTS-Audio-Suite](https://github.com/diodiogod/TTS-Audio-Suite): A ComfyUI custom node integration for local multi-engine multi-language Text-to-Speech and Voice Conversion. Supports: RVC, Echo-TTS, Qwen3-TTS, Cozy Voice 3, Step Audio EditX, IndexTTS-2, Chatterbox (classic and multilingual), F5-TTS, Higgs Audio 2, 3, and VibeVoice with unlimited text length, SRT timing, Character support, and many audio tools
+- [any-audio](https://github.com/cloudoyx/any-audio): Agent-led audio production toolkit: sampled instruments, timeline-based arranging, sound effects, TTS, multitrack mixing, and video muxing
