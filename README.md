@@ -67,6 +67,26 @@ Popular and emerging LoRA / PEFT adapters and fine-tunes for AI audio, speech, a
 
 ## Applications
 
+- [ACE-Step-1.5](https://github.com/ace-step/ACE-Step-1.5): open-source music foundation model with built-in Gradio LoRA / LoKR training (~8 songs, ~12 GB VRAM) and runtime DiT/planner adapter loading (MIT)
+- [audio.cpp](https://github.com/0xShug0/audio.cpp): pure C++ ggml audio inference runtime supporting PEFT LoRA adapters with per-session scaling for Audio Flamingo, Qwen3-TTS/ASR, Fish Audio S2 Pro, CosyVoice3, and F5-TTS
+- [chatterbox-finetuning](https://github.com/gokhaneraslan/chatterbox-finetuning): modular LoRA and full fine-tuning toolkit for Resemble AI Chatterbox (Nano, Turbo, Standard) across 23 languages with tokenizer extension and audio-sample checkpoints (Apache-2.0)
+- [Fish-Audio](https://github.com/fishaudio/fish-speech): official LoRA fine-tuning (`text2semantic`) and weight merging for voice/style adaptation (check Fish Audio Research License)
+- [GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS): few-shot TTS and voice cloning with LoRA fine-tuning support (including v3/v4 CFM LoRA)
+- [HOT-Step-CPP](https://github.com/scragnog/HOT-Step-CPP): C++/GGML local music studio with native LoRA / LoKr adapter training and runtime stacking (ACE-Step 1.5, YuE2, HeartMuLa, Stable Audio 3 DoRA)
+- [index-tts-lora](https://github.com/asr-pub/index-tts-lora): LoRA fine-tuning for IndexTTS supporting single- and multi-speaker prosody and naturalness adaptation (Apache-2.0)
+- [LoRAW](https://github.com/NeuralNotW0rk/LoRAW): experimental LoRA and ReLoRA implementation for `stable-audio-tools` / Stable Audio Open (MIT)
+- [mlx-tune](https://github.com/ARahim3/mlx-tune): Apple Silicon MLX LoRA/PEFT fine-tuning (Unsloth-compatible API) supporting TTS (Orpheus, OuteTTS, Spark-TTS, Sesame CSM, Qwen3-TTS), STT (Whisper, Moonshine, Qwen3-ASR, Canary, Voxtral, Parakeet TDT), and Gemma 4 Audio (Apache-2.0)
+- [musicgen-dreamboothing](https://github.com/ylacombe/musicgen-dreamboothing): lightweight PEFT LoRA / DreamBooth fine-tuning for MusicGen and MusicGen-Melody on consumer GPUs (Apache-2.0 code; base MusicGen weights CC-BY-NC 4.0)
+- [Orpheus-TTS](https://github.com/canopyai/Orpheus-TTS): Llama-3B open-source TTS with built-in PEFT rsLoRA fine-tuning and adapter merging (Apache-2.0)
+- [qwen3-tts-lora-finetuning](https://github.com/instavar/qwen3-tts-lora-finetuning): companion LoRA fine-tuning scripts and upstream bug fixes for Qwen3-TTS custom voice adaptation (Apache-2.0)
+- [remiqora](https://github.com/inikolax/remiqora): local AI music studio (ACE-Step 1.5, YuE2-3B) with built-in LoRA fine-tuning
+- [SimpleTuner](https://github.com/bghira/SimpleTuner): fine-tuning kit for image, video, and audio diffusion models with PEFT LoRA and LyCORIS support for ACE-Step and HeartMuLa (AGPL-3.0)
+- [stable-audio-3](https://github.com/Stability-AI/stable-audio-3): Stability AI audio/music generation platform with built-in stackable LoRA/DoRA (`dora-rows`, `lora-xs`) fine-tuning (MIT code; Stability AI Community License weights)
+- [VibeVoiceFusion](https://github.com/zhao-kun/VibeVoiceFusion): multi-speaker VibeVoice web app with dataset management, LoRA fine-tuning, and adjustable adapter weights (MIT software; check VibeVoice model terms)
+- [Voice-Clone-Studio](https://github.com/FranckyB/Voice-Clone-Studio): Gradio voice cloning studio with built-in VibeVoice LoRA fine-tuning and adjustable adapter strength, plus Qwen3-TTS, Chatterbox, and Fish Speech (Apache-2.0)
+- [voicehub](https://github.com/kadirnar/voicehub): unified speech inference and training API with native LoRA support for Qwen3-TTS and Chatterbox (Apache-2.0)
+- [Whisper-Finetune](https://github.com/yeyupiaoling/Whisper-Finetune): PEFT LoRA and AdaLoRA fine-tuning for Whisper ASR (tiny through large-v3-turbo) with adapter merging and CTranslate2/GGML export (Apache-2.0)
+
 # Local
 
 AI audio, video, and multimodal models and runtimes that run **locally** on resource-constrained hardware (macOS, Apple Silicon / MLX, CPU or quantized, consumer GPU, edge devices) — not cloud server farms. Prefer on-device / offline tools; verify accelerator, OS, and RAM/disk requirements in each README.
