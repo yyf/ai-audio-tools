@@ -68,6 +68,7 @@ Popular and emerging LoRA / PEFT adapters and fine-tunes for AI audio, speech, a
 ## Applications
 
 - [ACE-Step-1.5](https://github.com/ace-step/ACE-Step-1.5): open-source music foundation model with built-in Gradio LoRA / LoKR training (~8 songs, ~12 GB VRAM) and runtime DiT/planner adapter loading (MIT)
+- [acestep-mlx-trainer](https://github.com/itsuzef/acestep-mlx-trainer): third-party LoRA and LoKr training for ACE-Step 1.5 Base 2B and XL Base using MLX on Apple Silicon; preprocessing still uses PyTorch (MIT code)
 - [audio.cpp](https://github.com/0xShug0/audio.cpp): pure C++ ggml audio inference runtime supporting PEFT LoRA adapters with per-session scaling for Audio Flamingo, Qwen3-TTS/ASR, Fish Audio S2 Pro, CosyVoice3, and F5-TTS
 - [chatterbox-finetuning](https://github.com/gokhaneraslan/chatterbox-finetuning): modular LoRA and full fine-tuning toolkit for Resemble AI Chatterbox (Nano, Turbo, Standard) across 23 languages with tokenizer extension and audio-sample checkpoints (Apache-2.0)
 - [Fish-Audio](https://github.com/fishaudio/fish-speech): official LoRA fine-tuning (`text2semantic`) and weight merging for voice/style adaptation (check Fish Audio Research License)
