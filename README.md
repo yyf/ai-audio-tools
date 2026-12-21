@@ -61,6 +61,9 @@ Emerging and popular AI audio pipelines that chain or orchestrate models for rea
 - [voice-ai](https://github.com/rapidaai/voice-ai): Rapida is an open-source, end-to-end voice AI orchestration platform for building real-time conversational voice agents with audio streaming, STT, TTS, VAD, multi-channel integration, agent state management, and observability
 - [voiceblender](https://github.com/VoiceBlender/voiceblender): A programmable Voice AI platform: SIP and WebRTC call control, multi-party mixing, recording, TTS/STT, and pluggable AI agents (ElevenLabs, VAPI, Pipecat, Deepgram) — all driven through a REST API, webhooks, and a WebSocket event stream
 
+- [WhisperLiveKit](https://github.com/QuentinFuxa/WhisperLiveKit): Real-time, local speech-to-text with streaming ASR, speaker diarization, translation, and OpenAI/Deepgram-compatible APIs
+- [huiyi](https://github.com/LingyiChen-AI/huiyi): HuiYi (会译) — Free open-source offline AI meeting assistant for macOS, Windows & Android. Driver-free capture, live bilingual captions, speaker diarization, AI notes & Q&A, speak-back interpreting & free E2EE sync
+- [EnviousWispr](https://github.com/saurabhav88/EnviousWispr): Free, open-source macOS dictation and bot-free meeting notes on Apple Silicon, with sub-second local transcription and no subscription
 # LoRA
 
 Popular and emerging LoRA / PEFT adapters and fine-tunes for AI audio, speech, and music applications. Daily scout fills this section when matches appear.
@@ -132,6 +135,9 @@ AI audio, video, and multimodal models and runtimes that run **locally** on reso
 - [yovoice](https://github.com/leemysw/yovoice): Open-source local AI audio & music studio for macOS and Windows — TTS, voice cloning, songs with lyrics, and multi-track scores, 100% offline
 - [YuE2-Studio](https://github.com/timoncool/YuE2-Studio): Local AI song generator with an editable score — YuE2 on your GPU: full songs with vocals, sheet music, covers, exact replay. Native Windows app, no Python, installer with auto-update
 
+- [nomily-app](https://github.com/nomily-ai/nomily-app) (unknown · unknown): BYOK voice recording companion with ASR transcription, speaker diarization, AI summaries, and local ASR endpoint support
+- [voiceio](https://github.com/Hugo0/voiceio) (unknown · macOS / Linux): Local, offline voice dictation for Linux & macOS that learns your voice. Runs Cohere Transcribe 2.0, Parakeet-TDT, or Whisper locally (MIT)
+- [openramble](https://github.com/mikwiseman/openramble) (unknown · unknown): Free, open-source offline dictation built for noisy rooms. Ramble freely and get clean text without rewording
 # Latency
 
 Open-source **audio / music / speech** models split by latency class. Ranked in daily scout by **stars → stars/days-since-release → forks**. Entries note **CUDA only** vs **MLX-compatible** when discoverable from the repo description (verify README). Daily scout fills Realtime / Non-realtime when matches appear.
@@ -345,6 +351,7 @@ Open-source audio / music / speech models organized by architecture family. Dail
 - [USS](https://github.com/bytedance/uss): This is the PyTorch implementation of the Universal Source Separation with Weakly labelled Data
 - [Woosh](https://github.com/SonyResearch/Woosh): Public release of the Sound Effect Foundation model by Sony AI
 
+- [uvrstem](https://github.com/marrionesa/uvrstem): UVR Stem: desktop audio source separation with a Rust processing engine
 ## Generation
 
 - [ai-dj](https://github.com/innermost47/ai-dj): AI music generation for live performance - Standalone (Ableton Link) + VST3/AU. 8 tracks, 9 AI models. It occasionally hallucinates. Not a song generator - you still have to do the work. Stay human
@@ -390,6 +397,7 @@ Open-source audio / music / speech models organized by architecture family. Dail
 - [Vision2Audio](https://github.com/Xiaohao-Liu/Awesome-Vison2Audio): A curated list of Vision (video/image) to Audio Generation
 - [WaveGAN](https://github.com/chrisdonahue/wavegan): WaveGAN: Learn to synthesize raw audio with generative adversarial networks
 
+- [rakkase](https://github.com/alexturkey/rakkase): Local music generation with ACE-Step 1.5 (turbo) on a 4 GB GPU: plan file, checks, generation, recipe archive
 # Speech
 
 ## Model
@@ -426,6 +434,8 @@ Open-source audio / music / speech models organized by architecture family. Dail
 - [speechbrain](https://speechbrain.github.io/): an open-source and all-in-one conversational AI toolkit based on PyTorch
 - [Whisper](https://github.com/openai/whisper): a multitasking model that can perform multilingual speech recognition, speech translation, and language identification
 
+- [resonant](https://github.com/nekyialabs/resonant): Self-hosted web UI for Claude Code: carry on your Claude Code sessions from any browser or your phone. An always-on home for you and Claude, with routines, voice notes, git, a terminal, live previews and more than one machine. Open source, Apache 2.0
+- [lunatic-local](https://github.com/lunaroute/lunatic-local): High-performance, zero-bloat local AI inference. Run LLMs, vision, decisions, and speech-to-text with native Metal, CUDA, and Vulkan kernels. Single binary, maximum hardware utilization. Developed by LunaRoute
 ## Production
 
 - [Descript audio codec](https://github.com/descriptinc/descript-audio-codec): State-of-the-art audio codec with 90x compression factor. Supports 44.1kHz, 24kHz, and 16kHz mono/stereo audio
@@ -453,3 +463,6 @@ Open-source audio / music / speech models organized by architecture family. Dail
 - [TTS-arxiv-daily](https://github.com/liutaocode/TTS-arxiv-daily?tab=readme-ov-file): Automatically Update Text-to-speech (TTS) Papers Daily using Github Actions (Update Every 12th hours)
 - [tts-generation-webui](https://github.com/rsxdalv/tts-generation-webui): TTS Generation Web UI (Bark, MusicGen + AudioGen, Tortoise, RVC, Vocos, Demucs, SeamlessM4T, MAGNet)
 - [wavenet](https://github.com/ibab/tensorflow-wavenet): A TensorFlow implementation of DeepMind's WaveNet paper
+- [TTS-Audio-Suite](https://github.com/diodiogod/TTS-Audio-Suite): A ComfyUI custom node integration for local multi-engine multi-language Text-to-Speech and Voice Conversion. Supports: RVC, Echo-TTS, Qwen3-TTS, Cozy Voice 3, Step Audio EditX, IndexTTS-2, Chatterbox (classic and multilingual), F5-TTS, Higgs Audio 2, 3, and VibeVoice with unlimited text length, SRT timing, Character support, and many audio tools
+- [any-audio](https://github.com/cloudoyx/any-audio): Agent-led audio production toolkit: sampled instruments, timeline-based arranging, sound effects, TTS, multitrack mixing, and video muxing
+- [projectBEA](https://github.com/emqnuele/projectBEA): ProjectBEA is an always-on AI persona engine: she talks, plays Minecraft with real people, and remembers you between sessions. One mind across Discord, Telegram, Twitch and Minecraft — not a bot per platform
