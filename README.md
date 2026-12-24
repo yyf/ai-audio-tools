@@ -65,6 +65,8 @@ Emerging and popular AI audio pipelines that chain or orchestrate models for rea
 - [voice-ai](https://github.com/rapidaai/voice-ai): Rapida is an open-source, end-to-end voice AI orchestration platform for building real-time conversational voice agents with audio streaming, STT, TTS, VAD, multi-channel integration, agent state management, and observability
 - [voiceblender](https://github.com/VoiceBlender/voiceblender): A programmable Voice AI platform: SIP and WebRTC call control, multi-party mixing, recording, TTS/STT, and pluggable AI agents (ElevenLabs, VAPI, Pipecat, Deepgram) — all driven through a REST API, webhooks, and a WebSocket event stream
 
+- [OpenVideoHarness](https://github.com/ZLHad/OpenVideoHarness): A controllable workflow for making videos with code, open source: say one sentence, a coding agent (Claude Code, Codex) writes the code and renders the film, and you direct every step in a visual Studio. 用代码做视频的一套可控工作流：说一句话，agent 写代码出片；每一步看得见、改得动、能重做，你在 Studio 里当导演。
+- [Turkish-TTS](https://github.com/Boran-Sert/Turkish-TTS): Turkish text-to-speech (TTS): Python library, streaming HTTP/WebSocket server and LoRA fine-tuning, built on VoxCPM2 and Trendyol weights
 # LoRA
 
 Popular and emerging LoRA / PEFT adapters and fine-tunes for AI audio, speech, and music applications. Daily scout fills this section when matches appear.
@@ -136,6 +138,9 @@ AI audio, video, and multimodal models and runtimes that run **locally** on reso
 - [yovoice](https://github.com/leemysw/yovoice): Open-source local AI audio & music studio for macOS and Windows — TTS, voice cloning, songs with lyrics, and multi-track scores, 100% offline
 - [YuE2-Studio](https://github.com/timoncool/YuE2-Studio): Local AI song generator with an editable score — YuE2 on your GPU: full songs with vocals, sheet music, covers, exact replay. Native Windows app, no Python, installer with auto-update
 
+- [unsloth](https://github.com/unslothai/unsloth) (MLX · macOS): Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more
+- [mimvox](https://github.com/tarpetos/mimvox) (unknown · unknown): Clone your own voice on your own computer: speak any text in 70 languages and dub videos into another language in your voice. Fully local
+- [soundbox](https://github.com/mirli-ai/soundbox) (unknown · macOS / Linux / Windows): Free, open-source alternative to ElevenLabs and Suno: AI sound effects, music with lyrics, text-to-speech and voice cloning from open-weight models. Desktop app for Windows, macOS and Linux, an HTTP API, and a 49-tool MCP server with skills for Claude Code
 ## MacBook Pro M1
 
 Open-source models and runtimes that run **locally** on a MacBook Pro with the original **M1** (Apple Silicon). Use Metal, MLX, Core ML, MPS, or CPU. Target **8–16 GB** unified memory: 8 GB covers Whisper-class ASR and small TTS; 16 GB is the practical floor for song generation and larger TTS. Entries below are drawn from this README plus GitHub projects with a documented Apple Silicon, macOS, or CPU path that fits that RAM budget. Verify quantized weights, disk, and license on each repo.
@@ -376,6 +381,7 @@ ControlNet, T2I-Adapter, IP-Adapter, and audio counterparts / controllable-gener
 
 New or structured conditioning signals (chroma, structure, captions, melody/MIDI, reference audio, CLAP, and related).
 
+- [agent-plugin](https://github.com/ChatCut-Inc/agent-plugin) (Signals): AI video editor for agents. ChatCut plugin and MCP server for Codex, ChatGPT, Claude Code, Cursor, Grok, Gemini CLI, WorkBuddy, Doubao Work and Qwen Work: edit your own footage by chatting, add captions and subtitles, remove silences and filler words, create motion graphics, and export an editable timeline
 # Model Types
 
 Open-source audio / music / speech models organized by architecture family. Daily scout fills these subsections when matches appear.
@@ -569,6 +575,7 @@ Open-source audio / music / speech models organized by architecture family. Dail
 - [USS](https://github.com/bytedance/uss): This is the PyTorch implementation of the Universal Source Separation with Weakly labelled Data
 - [Woosh](https://github.com/SonyResearch/Woosh): Public release of the Sound Effect Foundation model by Sony AI
 
+- [uvrstem](https://github.com/marrionesa/uvrstem): UVR Stem: desktop audio source separation with a Rust processing engine
 ## Generation
 
 - [ai-dj](https://github.com/innermost47/ai-dj): AI music generation for live performance - Standalone (Ableton Link) + VST3/AU. 8 tracks, 9 AI models. It occasionally hallucinates. Not a song generator - you still have to do the work. Stay human
@@ -677,3 +684,6 @@ Open-source audio / music / speech models organized by architecture family. Dail
 - [TTS-arxiv-daily](https://github.com/liutaocode/TTS-arxiv-daily?tab=readme-ov-file): Automatically Update Text-to-speech (TTS) Papers Daily using Github Actions (Update Every 12th hours)
 - [tts-generation-webui](https://github.com/rsxdalv/tts-generation-webui): TTS Generation Web UI (Bark, MusicGen + AudioGen, Tortoise, RVC, Vocos, Demucs, SeamlessM4T, MAGNet)
 - [wavenet](https://github.com/ibab/tensorflow-wavenet): A TensorFlow implementation of DeepMind's WaveNet paper
+- [TTS-Audio-Suite](https://github.com/diodiogod/TTS-Audio-Suite): A ComfyUI custom node integration for local multi-engine multi-language Text-to-Speech and Voice Conversion. Supports: RVC, Echo-TTS, Qwen3-TTS, Cozy Voice 3, Step Audio EditX, IndexTTS-2, Chatterbox (classic and multilingual), F5-TTS, Higgs Audio 2, 3, and VibeVoice with unlimited text length, SRT timing, Character support, and many audio tools
+- [any-audio](https://github.com/cloudoyx/any-audio): Agent-led audio production toolkit: sampled instruments, timeline-based arranging, sound effects, TTS, multitrack mixing, and video muxing
+- [awesome-free-ai](https://github.com/yanstd888/awesome-free-ai): Every free AI in one place: free LLM APIs, chat apps, coding agents, image, video and audio generators, free GPUs and credits. Each entry shows the limits, the catch and its source. Checked daily. JSON API
