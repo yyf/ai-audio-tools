@@ -11,6 +11,10 @@ Community list of **open-source** AI tools, models, and datasets for audio, musi
   - [Applications](#applications-1)
 - [Local](#local)
   - [Model](#model)
+  - [MacBook Pro M1](#macbook-pro-m1)
+  - [MacBook Pro M5 Pro / M5 Max](#macbook-pro-m5-pro--m5-max)
+  - [Mac mini (M1, 2020)](#mac-mini-m1-2020)
+  - [Mac mini M6 / M5 Pro](#mac-mini-m6--m5-pro)
 - [Latency](#latency)
   - [Realtime](#realtime)
   - [Non-realtime](#non-realtime)
@@ -131,6 +135,226 @@ AI audio, video, and multimodal models and runtimes that run **locally** on reso
 - [VoiceStudio](https://github.com/debpalash/VoiceStudio): VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages
 - [yovoice](https://github.com/leemysw/yovoice): Open-source local AI audio & music studio for macOS and Windows — TTS, voice cloning, songs with lyrics, and multi-track scores, 100% offline
 - [YuE2-Studio](https://github.com/timoncool/YuE2-Studio): Local AI song generator with an editable score — YuE2 on your GPU: full songs with vocals, sheet music, covers, exact replay. Native Windows app, no Python, installer with auto-update
+
+## MacBook Pro M1
+
+Open-source models and runtimes that run **locally** on a MacBook Pro with the original **M1** (Apple Silicon). Use Metal, MLX, Core ML, MPS, or CPU. Target **8–16 GB** unified memory: 8 GB covers Whisper-class ASR and small TTS; 16 GB is the practical floor for song generation and larger TTS. Entries below are drawn from this README plus GitHub projects with a documented Apple Silicon, macOS, or CPU path that fits that RAM budget. Verify quantized weights, disk, and license on each repo.
+
+- [ACE-Step-1.5](https://github.com/ace-step/ACE-Step-1.5): music foundation model with official macOS MLX scripts and a portable Apple Silicon package; on 16 GB M1 use turbo/sft DiT plus the 0.6B LM planner (MIT)
+- [akou](https://github.com/GeiserX/akou): local-first call/meeting recorder and transcription for Apple Silicon Macs
+- [Applio](https://github.com/IAHispano/Applio): RVC-based voice conversion with a macOS install script and Apple Silicon desktop builds (MIT)
+- [Argmax OSS](https://github.com/argmaxinc/argmax-oss-swift): on-device WhisperKit STT, SpeakerKit diarization, and TTSKit for Apple Silicon via Core ML (MIT; formerly WhisperKit)
+- [audio.cpp](https://github.com/0xShug0/audio.cpp): C++ ggml audio inference engine (TTS, STT, VAD, music); Metal on Apple Silicon
+- [AudioCraft](https://github.com/facebookresearch/audiocraft): MusicGen / AudioGen; MusicGen-small runs on M1 via CPU (small ~2 GB; medium prefers 16 GB) (MIT code; MusicGen weights CC-BY-NC 4.0)
+- [Bark](https://github.com/suno-ai/bark): Suno text-to-audio / TTS; CPU on Mac, small models with `SUNO_USE_SMALL_MODELS` fit ~8 GB (MIT)
+- [basic-pitch](https://github.com/spotify/basic-pitch): lightweight audio-to-MIDI transcription on CPU / Apple Silicon
+- [chatterbox](https://github.com/resemble-ai/chatterbox): Resemble TTS / cloning; official `device="cpu"` / `"mps"` path; Nano (110M) is the 8 GB-friendly size (MIT; archived)
+- [ChatTTS](https://github.com/2noise/ChatTTS): conversational TTS (~4 GB); practical M1 path is CPU (AGPL-3.0)
+- [Coqui TTS](https://github.com/coqui-ai/TTS): XTTS and other TTS models; XTTS-v2 inference on M1 CPU (~4 GB) (MPL-2.0)
+- [CrispASR](https://github.com/CrispStrobe/CrispASR): C++ ggml hub for Parakeet, Whisper-class ASR, TTS, and forced alignment
+- [csm](https://github.com/SesameAILabs/csm): Sesame CSM-1B conversational speech model; ~3 GB fp16 / ~1–4 GB quantized, fits 8–16 GB M1 (Apache-2.0 weights; gated HF access)
+- [csm-mlx](https://github.com/senstella/csm-mlx): CSM-1B on Apple Silicon via MLX (Apache-2.0)
+- [Deep Speech](https://github.com/mozilla/DeepSpeech): Mozilla offline STT; archived, still runs on M1 CPU (MPL-2.0)
+- [demucs](https://github.com/adefossez/demucs): Hybrid Transformer Demucs stem separation; Apple Silicon uses MPS automatically, with CPU fallback (MIT)
+- [demucs-mlx](https://github.com/ssmall256/demucs-mlx): native Apple Silicon MLX Demucs (~160 MB `htdemucs`) (MIT)
+- [Descript audio codec](https://github.com/descriptinc/descript-audio-codec): 44.1 kHz neural codec; small enough for M1 CPU/MPS (MIT)
+- [EfficientAT](https://github.com/fschmid56/EfficientAT): efficient CNN AudioSet tagging models for M1 CPU/MPS
+- [f5-tts-mlx](https://github.com/lucasnewman/f5-tts-mlx): F5-TTS (~0.3B) on Apple Silicon MLX; 4/8-bit options for lower memory (MIT)
+- [faster-whisper](https://github.com/SYSTRAN/faster-whisper): CTranslate2 Whisper; CPU + int8 on Mac, lower RAM than stock Whisper (MIT)
+- [FastSpeech2](https://github.com/ming024/FastSpeech2): non-autoregressive transformer TTS; small enough for M1 CPU (MIT)
+- [fish-speech-mlx](https://github.com/gafiatulin/fish-speech-mlx): Fish Audio S2 Pro (4.5B) on Apple Silicon MLX; int4 ~8.7 GB peak, int8 ~10.5 GB, so 16 GB M1 (MIT code; Fish Audio Research License weights)
+- [FluidAudio](https://github.com/FluidInference/FluidAudio): Core ML TTS, STT, VAD, and diarization for Apple Silicon
+- [franken_tts](https://github.com/Dicklesworthstone/franken_tts): CPU-optimized Rust runtime for Qwen3-TTS voice cloning
+- [FunASR](https://github.com/modelscope/FunASR): end-to-end ASR toolkit; SenseVoiceSmall and related models run on M1 CPU
+- [GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS): few-shot TTS / cloning; official Apple Silicon install uses CPU inference
+- [HoldSpeak](https://github.com/karolswdev/HoldSpeak): local voice typing and meeting transcription for macOS
+- [HOT-Step-CPP](https://github.com/scragnog/HOT-Step-CPP): local GGML music studio with a macOS Apple Silicon Metal build; on 16 GB use ACE-Step Minimal/Quick Start or YuE2 Compact/Recommended packs
+- [ianiv/YuE2](https://github.com/ianiv/YuE2): YuE2-3B local song studio on Apple Silicon MLX; **16 GB** M1 with low-memory mode (~5–10 GiB peak) (MIT)
+- [izwi](https://github.com/izwi-ai/izwi): local voice runtime (STT, TTS, cloning, dictation); Apple Silicon DMG, **8 GB min / 16 GB recommended**
+- [julius](https://github.com/julius-speech/julius): classical large-vocabulary continuous speech recognition; CPU on M1
+- [KittenTTS](https://github.com/KittenML/KittenTTS): compact TTS model under 25 MB; CPU-friendly on 8 GB M1
+- [kokoro](https://github.com/hexgrad/kokoro): 82M-parameter TTS (~330 MB); 8 GB M1 via CPU/MPS or MLX
+- [LocalAI](https://github.com/mudler/LocalAI): local AI engine for voice and other models on CPU
+- [localvoxtral](https://github.com/T0mSIlver/localvoxtral): fully local macOS dictation on Apple Silicon
+- [lokalbot](https://github.com/stevyhacker/lokalbot): on-device meeting notes and dictation for macOS (GPLv3)
+- [macparakeet](https://github.com/moona3k/macparakeet): local-first Apple Silicon dictation, transcription, and meeting recording
+- [MagentaRT](https://github.com/magenta/magenta-realtime): live music model with MLX on Apple Silicon; `mrt2_small` (230M) streams in real time on M1, larger models run offline
+- [matrix-live-diarizer](https://github.com/lgy1027/matrix-live-diarizer): local-first meeting transcription and diarization
+- [Meta encodec](https://github.com/facebookresearch/encodec): 24/48 kHz neural audio codec; small enough for M1 CPU (MIT)
+- [mila](https://github.com/island-io/mila): native macOS transcription app built on whisper.cpp (Apache-2.0)
+- [mlx-audio](https://github.com/Neywa-Labs/mlx-audio): Apple Silicon MLX runtime for Kokoro, Chatterbox, Qwen3-TTS/ASR, Whisper, Moshi, and music models; M1+ (MIT)
+- [mlx-examples](https://github.com/ml-explore/mlx-examples): Apple MLX examples including Whisper (`mlx-whisper`), EnCodec, and MusicGen for M-series Macs (MIT)
+- [mlx-tune](https://github.com/ARahim3/mlx-tune): Apple Silicon MLX LoRA fine-tuning for TTS, STT, and audio models (Apache-2.0)
+- [mlx-Yue](https://github.com/vanch007/mlx-Yue): native MLX port of the YuE2 pipeline for Apple Silicon
+- [moonshine](https://github.com/moonshine-ai/moonshine): on-device low-latency STT/TTS; tiny models fit 8 GB M1 (MIT code; some legacy non-English models Community License)
+- [moshi](https://github.com/kyutai-labs/moshi): full-duplex speech-text model with official MLX (`moshi_mlx`); q4 ~8 GB, q8 ~16 GB on M1 (Apache-2.0 code; CC-BY 4.0 weights)
+- [murmur](https://github.com/janisbelozerovs-dev/murmur): private on-device voice dictation for macOS
+- [MusicGPT](https://github.com/gabotechs/MusicGPT): local text-to-music using LLMs on-device
+- [OGAM](https://github.com/off-grid-ai/OGAM): offline Mac toolkit including Whisper STT on CPU/GPU/NPU
+- [OpenVoice](https://github.com/myshell-ai/OpenVoice): instant voice cloning; OpenVoice v2 runs on M1 MPS/CPU (MIT)
+- [openwhispr](https://github.com/OpenWhispr/openwhispr): local Whisper / Parakeet dictation, including macOS
+- [parakeet-mlx](https://github.com/senstella/parakeet-mlx): NVIDIA Parakeet ASR on Apple Silicon via MLX; ~0.6B, fits 8–16 GB M1 (Apache-2.0)
+- [petal](https://github.com/Aayush9029/petal): native macOS menu-bar local transcription
+- [Picovoice](https://github.com/Picovoice/picovoice): on-device wake word, NLU, and speech recognition with macOS/Apple Silicon SDKs
+- [piper](https://github.com/rhasspy/piper): fast local neural TTS; ARM64 / ONNX on Apple Silicon, tiny RAM
+- [pocketsphinx](https://github.com/cmusphinx/pocketsphinx): compact HMM speech recognizer; CPU on M1
+- [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS): Alibaba TTS / voice design / cloning; official experimental MLX path on Apple Silicon; 0.6B fits 8 GB, 1.7B prefers 16 GB (Apache-2.0)
+- [RAVE](https://github.com/acids-ircam/RAVE): realtime variational autoencoder for audio; designed for local/laptop inference
+- [Real-Time-Voice-Cloning](https://github.com/CorentinJ/Real-Time-Voice-Cloning): few-shot voice cloning (encoder + synthesizer + vocoder) on M1 CPU
+- [RealTimeSTT](https://github.com/KoljaB/RealtimeSTT): low-latency local STT with VAD; CPU/MPS on Mac
+- [remiqora](https://github.com/inikolax/remiqora): local ACE-Step 1.5 + YuE2-3B music studio with an Apple Silicon DMG and Metal/MPS backends; ACE-Step on 16 GB, YuE2 `q4_0` for tighter RAM (YuE2 weights CC BY-NC 4.0)
+- [Retrieval-based-Voice-Conversion-WebUI](https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI): RVC voice conversion; M1 inference typically on CPU (MPS fallbacks) (MIT)
+- [SenseVoice](https://github.com/QwenAudio/SenseVoice): SenseVoiceSmall ASR / LID / emotion / events; ~256 MB Q8 CPU CLI on Apple Silicon (MIT)
+- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx): offline ASR, TTS, VAD, and diarization via ONNX Runtime on macOS CPU (Apache-2.0)
+- [Silero VAD](https://github.com/snakers4/silero-vad): compact voice activity detector; CPU on M1 (MIT)
+- [Sotto](https://github.com/stofll/Sotto): local-first dictation with an Apple Silicon macOS build; Whisper, Parakeet, Moonshine, SenseVoice, and related models (MIT)
+- [Spleeter](https://github.com/deezer/spleeter): 2/4/5-stem source separation; U-Net models run on M1 CPU
+- [StableAudio](https://github.com/Stability-AI/stable-audio-tools): Stable Audio Open on Apple MPS; **16 GB** M1 recommended
+- [vernacula](https://github.com/christopherthompson81/vernacula): local ONNX speech pipeline (Parakeet, Whisper, Qwen3-ASR, diarization); macOS desktop/CLI with CPU inference
+- [Vocello](https://github.com/PowerBeef/Vocello): Apple Silicon on-device TTS; faster-than-realtime on an 8 GB Mac
+- [VoiceStudio](https://github.com/debpalash/VoiceStudio): fully local voice studio (clone, TTS, dictation, dubbing) with an Apple Silicon macOS build and Metal/MPS
+- [Vosk](https://github.com/alphacep/vosk-api): offline Kaldi-based STT; small models, CPU on M1 (Apache-2.0)
+- [Whisper](https://github.com/openai/whisper): OpenAI Whisper ASR; tiny/base/small/medium and large-v3-turbo fit M1 (MIT)
+- [whisper.cpp](https://github.com/ggml-org/whisper.cpp): C/C++ Whisper with first-class Apple Silicon support (NEON, Accelerate, Metal, Core ML) (MIT)
+- [yovoice](https://github.com/leemysw/yovoice): local AI audio and music studio for macOS (TTS, cloning, songs), offline
+
+## MacBook Pro M5 Pro / M5 Max
+
+Open-source models and runtimes that run **locally** on a 2026 14- or 16-inch MacBook Pro with **M5 Pro** (24–64 GB unified memory) or **M5 Max** (36–128 GB). Every [MacBook Pro M1](#macbook-pro-m1) entry also runs here, typically at higher precision, longer clips, and larger checkpoints. The list below covers those higher-RAM configs plus additional models that fit this unified-memory range via Metal, MLX, Core ML, MPS, or CPU. M5 chips need **macOS 26.2+** for some MLX runtimes such as mlx-Yue. Verify quantized weights, disk, and license on each repo.
+
+- [ACE-Step-1.5](https://github.com/ace-step/ACE-Step-1.5): music foundation model with official macOS MLX scripts; the ≥24 GB tier runs XL DiT plus the 4B LM planner without offload (MIT)
+- [Audio-Flamingo-3](https://huggingface.co/nvidia/audio-flamingo-3): 8B audio-language model for speech, sound, and music; Transformers inference on Apple MPS, ~16.6 GB BF16 weights, so 24 GB+ (NVIDIA non-commercial weights)
+- [AudioCraft](https://github.com/facebookresearch/audiocraft): MusicGen / AudioGen; MusicGen-large (~10 GB required memory) fits 24 GB+ M5 Pro / Max (MIT code; MusicGen weights CC-BY-NC 4.0)
+- [CosyVoice-MPS](https://github.com/ZoneTwelve/CosyVoice-MPS): Fun-CosyVoice 3.0 0.5B TTS / cloning fork with first-class Apple Silicon MPS inference
+- [fish-speech-mlx](https://github.com/gafiatulin/fish-speech-mlx): Fish Audio S2 Pro on Apple Silicon MLX; bf16 peak ~14.4 GB, comfortable on 24 GB+ M5 Pro / Max (MIT code; Fish Audio Research License weights)
+- [heartlib](https://github.com/HeartMuLa/heartlib): official HeartMuLa-oss-3B song model; PyTorch MPS inference on Apple Silicon, with lazy load for tighter unified memory (Apache-2.0)
+- [heartlib-mlx](https://github.com/Acelogic/heartlib-mlx): HeartMuLa MLX port for Apple Silicon; ~11 GB for a 1-minute song at bf16, 24 GB covers ~3–4 minutes (Apache-2.0)
+- [HOT-Step-CPP](https://github.com/scragnog/HOT-Step-CPP): local GGML music studio with a macOS Metal build for ACE-Step 1.5, MiniMax-Music3, YuE2, Stable Audio 3, and HeartMuLa
+- [ianiv/YuE2](https://github.com/ianiv/YuE2): YuE2-3B local song studio on Apple Silicon MLX; 24 GB uses auto low-memory mode, 32 GB+ runs full speed (MIT; macOS 26.2+ on M5)
+- [MagentaRT](https://github.com/magenta/magenta-realtime): live music model with MLX on Apple Silicon; Magenta lists M5 Max for real-time `mrt2_base` (2.4B) and `mrt3_base`, and Pro/Max-class chips for those larger models
+- [milimomusic](https://github.com/mainza-ai/milimomusic): MiniMax Music 3 music studio with native Apple Silicon MLX; 32 GB recommended for full neural generation (Apache-2.0)
+- [mlx-audio](https://github.com/Neywa-Labs/mlx-audio): Apple Silicon MLX runtime with MiniMax Music 3 (BF16 / 8-bit / 4-bit / MXFP), Stable Audio 3, VibeVoice-ASR, and Orpheus (MIT)
+- [mlx-heartmula-swift](https://github.com/xocialize/mlx-heartmula-swift): HeartMuLa-oss-3B Swift-MLX port; default 8-bit LM + fp16 codec fits a 24 GB Mac, measured on M5 Max (MIT code; Apache-2.0 weights)
+- [mlx-indextts2](https://github.com/vanch007/mlx-indextts2): IndexTTS 2.0 / 2.5 on Apple Silicon MLX with voice cloning and emotion control; 8-bit defaults tuned on M3 Max (MIT)
+- [mlx-minimax-music3](https://github.com/vanch007/mlx-minimax-music3): native MLX MiniMax Music 3; ~13 GiB weights, ~23 GiB peak on a short clip; 32 GB can be tight, 36 GB+ is more comfortable (MiniMax-Music3 Community License)
+- [MMAudio](https://github.com/hkchengrex/MMAudio): video-to-audio / text-to-audio flow model; ~6 GB fp16, with a community Apple Silicon MPS path (MIT code; checkpoints CC-BY-NC 4.0)
+- [moshi](https://github.com/kyutai-labs/moshi): full-duplex speech-text model with official MLX; bf16 weights are available alongside q4/q8, and 24 GB+ holds the larger checkpoints (Apache-2.0 code; CC-BY 4.0 weights)
+- [remiqora](https://github.com/inikolax/remiqora): local ACE-Step 1.5 + YuE2-3B music studio with an Apple Silicon DMG; 24 GB runs YuE2 `q8_0` (~9 GB), ACE Music V1 Flash MLX 4-bit, and optional ACE-Step XL (~20 GB)
+- [stable-audio-3](https://github.com/Stability-AI/stable-audio-3): Stable Audio 3 on Apple Silicon MLX, including Small-Music / Small-SFX (~2 GB peak) and Medium (~4–5 GB peak) (Stability AI Community License)
+- [VibeVoice](https://github.com/microsoft/VibeVoice): Microsoft long-form ASR; official Gradio path auto-detects Apple MPS, and 7B FP16/BF16 uses ~17 GB so 32 GB is the comfortable floor (MIT)
+- [vibevoice-mlx](https://github.com/gafiatulin/vibevoice-mlx): VibeVoice 1.5B / 7B TTS on Apple Silicon MLX; 7B fp16 peak ~21.7 GB, int8 ~14.9 GB, so 24 GB+ for fp16 (MIT code; MIT weights)
+- [Whisper](https://github.com/openai/whisper): OpenAI Whisper ASR; `large` needs ~10 GB and `large-v3` fits 24 GB+ M5 Pro / Max (MIT)
+- [Woosh](https://github.com/SonyResearch/Woosh): Sony AI sound-effect foundation model; official test scripts auto-select Apple MPS (MIT code; CC-BY-NC weights)
+
+## Mac mini (M1, 2020)
+
+Open-source models and runtimes that run **locally** on the 2020 Mac mini with the original **M1**. Apple ships this machine with **8 GB** unified memory, configurable to **16 GB**. Use Metal, MLX, Core ML, MPS, or CPU. 8 GB covers Whisper-class ASR and small TTS; 16 GB is the practical floor for song generation and larger TTS. The same 8–16 GB M1 budget as the [MacBook Pro M1](#macbook-pro-m1) applies here. Entries below are drawn from this README plus GitHub projects with a documented Apple Silicon, macOS, or CPU path that fits that RAM budget. Verify quantized weights, disk, and license on each repo.
+
+- [ACE-Step-1.5](https://github.com/ace-step/ACE-Step-1.5): music foundation model with official macOS MLX scripts and a portable Apple Silicon package; on 16 GB M1 use turbo/sft DiT plus the 0.6B LM planner (MIT)
+- [akou](https://github.com/GeiserX/akou): local-first call/meeting recorder and transcription for Apple Silicon Macs
+- [Applio](https://github.com/IAHispano/Applio): RVC-based voice conversion with a macOS install script and Apple Silicon desktop builds (MIT)
+- [Argmax OSS](https://github.com/argmaxinc/argmax-oss-swift): on-device WhisperKit STT, SpeakerKit diarization, and TTSKit for Apple Silicon via Core ML (MIT; formerly WhisperKit)
+- [audio.cpp](https://github.com/0xShug0/audio.cpp): C++ ggml audio inference engine (TTS, STT, VAD, music); Metal on Apple Silicon
+- [AudioCraft](https://github.com/facebookresearch/audiocraft): MusicGen / AudioGen; MusicGen-small runs on M1 via CPU (small ~2 GB; medium prefers 16 GB) (MIT code; MusicGen weights CC-BY-NC 4.0)
+- [Bark](https://github.com/suno-ai/bark): Suno text-to-audio / TTS; CPU on Mac, small models with `SUNO_USE_SMALL_MODELS` fit ~8 GB (MIT)
+- [basic-pitch](https://github.com/spotify/basic-pitch): lightweight audio-to-MIDI transcription on CPU / Apple Silicon
+- [chatterbox](https://github.com/resemble-ai/chatterbox): Resemble TTS / cloning; official `device="cpu"` / `"mps"` path; Nano (110M) is the 8 GB-friendly size (MIT; archived)
+- [ChatTTS](https://github.com/2noise/ChatTTS): conversational TTS (~4 GB); practical M1 path is CPU (AGPL-3.0)
+- [Coqui TTS](https://github.com/coqui-ai/TTS): XTTS and other TTS models; XTTS-v2 inference on M1 CPU (~4 GB) (MPL-2.0)
+- [CrispASR](https://github.com/CrispStrobe/CrispASR): C++ ggml hub for Parakeet, Whisper-class ASR, TTS, and forced alignment
+- [csm](https://github.com/SesameAILabs/csm): Sesame CSM-1B conversational speech model; ~3 GB fp16 / ~1–4 GB quantized, fits 8–16 GB M1 (Apache-2.0 weights; gated HF access)
+- [csm-mlx](https://github.com/senstella/csm-mlx): CSM-1B on Apple Silicon via MLX (Apache-2.0)
+- [Deep Speech](https://github.com/mozilla/DeepSpeech): Mozilla offline STT; archived, still runs on M1 CPU (MPL-2.0)
+- [demucs](https://github.com/adefossez/demucs): Hybrid Transformer Demucs stem separation; Apple Silicon uses MPS automatically, with CPU fallback (MIT)
+- [demucs-mlx](https://github.com/ssmall256/demucs-mlx): native Apple Silicon MLX Demucs (~160 MB `htdemucs`) (MIT)
+- [Descript audio codec](https://github.com/descriptinc/descript-audio-codec): 44.1 kHz neural codec; small enough for M1 CPU/MPS (MIT)
+- [EfficientAT](https://github.com/fschmid56/EfficientAT): efficient CNN AudioSet tagging models for M1 CPU/MPS
+- [f5-tts-mlx](https://github.com/lucasnewman/f5-tts-mlx): F5-TTS (~0.3B) on Apple Silicon MLX; 4/8-bit options for lower memory (MIT)
+- [faster-whisper](https://github.com/SYSTRAN/faster-whisper): CTranslate2 Whisper; CPU + int8 on Mac, lower RAM than stock Whisper (MIT)
+- [FastSpeech2](https://github.com/ming024/FastSpeech2): non-autoregressive transformer TTS; small enough for M1 CPU (MIT)
+- [fish-speech-mlx](https://github.com/gafiatulin/fish-speech-mlx): Fish Audio S2 Pro (4.5B) on Apple Silicon MLX; int4 ~8.7 GB peak, int8 ~10.5 GB, so 16 GB M1 (MIT code; Fish Audio Research License weights)
+- [FluidAudio](https://github.com/FluidInference/FluidAudio): Core ML TTS, STT, VAD, and diarization for Apple Silicon
+- [franken_tts](https://github.com/Dicklesworthstone/franken_tts): CPU-optimized Rust runtime for Qwen3-TTS voice cloning
+- [FunASR](https://github.com/modelscope/FunASR): end-to-end ASR toolkit; SenseVoiceSmall and related models run on M1 CPU
+- [GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS): few-shot TTS / cloning; official Apple Silicon install uses CPU inference
+- [HoldSpeak](https://github.com/karolswdev/HoldSpeak): local voice typing and meeting transcription for macOS
+- [HOT-Step-CPP](https://github.com/scragnog/HOT-Step-CPP): local GGML music studio with a macOS Apple Silicon Metal build; on 16 GB use ACE-Step Minimal/Quick Start or YuE2 Compact/Recommended packs
+- [ianiv/YuE2](https://github.com/ianiv/YuE2): YuE2-3B local song studio on Apple Silicon MLX; **16 GB** M1 with low-memory mode (~5–10 GiB peak) (MIT)
+- [izwi](https://github.com/izwi-ai/izwi): local voice runtime (STT, TTS, cloning, dictation); Apple Silicon DMG, **8 GB min / 16 GB recommended**
+- [julius](https://github.com/julius-speech/julius): classical large-vocabulary continuous speech recognition; CPU on M1
+- [KittenTTS](https://github.com/KittenML/KittenTTS): compact TTS model under 25 MB; CPU-friendly on 8 GB M1
+- [kokoro](https://github.com/hexgrad/kokoro): 82M-parameter TTS (~330 MB); 8 GB M1 via CPU/MPS or MLX
+- [LocalAI](https://github.com/mudler/LocalAI): local AI engine for voice and other models on CPU
+- [localvoxtral](https://github.com/T0mSIlver/localvoxtral): fully local macOS dictation on Apple Silicon
+- [lokalbot](https://github.com/stevyhacker/lokalbot): on-device meeting notes and dictation for macOS (GPLv3)
+- [macparakeet](https://github.com/moona3k/macparakeet): local-first Apple Silicon dictation, transcription, and meeting recording
+- [MagentaRT](https://github.com/magenta/magenta-realtime): live music model with MLX on Apple Silicon; `mrt2_small` (230M) streams in real time on M1, larger models run offline
+- [matrix-live-diarizer](https://github.com/lgy1027/matrix-live-diarizer): local-first meeting transcription and diarization
+- [Meta encodec](https://github.com/facebookresearch/encodec): 24/48 kHz neural audio codec; small enough for M1 CPU (MIT)
+- [mila](https://github.com/island-io/mila): native macOS transcription app built on whisper.cpp (Apache-2.0)
+- [mlx-audio](https://github.com/Neywa-Labs/mlx-audio): Apple Silicon MLX runtime for Kokoro, Chatterbox, Qwen3-TTS/ASR, Whisper, Moshi, and music models; M1+ (MIT)
+- [mlx-examples](https://github.com/ml-explore/mlx-examples): Apple MLX examples including Whisper (`mlx-whisper`), EnCodec, and MusicGen for M-series Macs (MIT)
+- [mlx-tune](https://github.com/ARahim3/mlx-tune): Apple Silicon MLX LoRA fine-tuning for TTS, STT, and audio models (Apache-2.0)
+- [mlx-Yue](https://github.com/vanch007/mlx-Yue): native MLX port of the YuE2 pipeline for Apple Silicon
+- [moonshine](https://github.com/moonshine-ai/moonshine): on-device low-latency STT/TTS; tiny models fit 8 GB M1 (MIT code; some legacy non-English models Community License)
+- [moshi](https://github.com/kyutai-labs/moshi): full-duplex speech-text model with official MLX (`moshi_mlx`); q4 ~8 GB, q8 ~16 GB on M1 (Apache-2.0 code; CC-BY 4.0 weights)
+- [murmur](https://github.com/janisbelozerovs-dev/murmur): private on-device voice dictation for macOS
+- [MusicGPT](https://github.com/gabotechs/MusicGPT): local text-to-music using LLMs on-device
+- [OGAM](https://github.com/off-grid-ai/OGAM): offline Mac toolkit including Whisper STT on CPU/GPU/NPU
+- [OpenVoice](https://github.com/myshell-ai/OpenVoice): instant voice cloning; OpenVoice v2 runs on M1 MPS/CPU (MIT)
+- [openwhispr](https://github.com/OpenWhispr/openwhispr): local Whisper / Parakeet dictation, including macOS
+- [parakeet-mlx](https://github.com/senstella/parakeet-mlx): NVIDIA Parakeet ASR on Apple Silicon via MLX; ~0.6B, fits 8–16 GB M1 (Apache-2.0)
+- [petal](https://github.com/Aayush9029/petal): native macOS menu-bar local transcription
+- [Picovoice](https://github.com/Picovoice/picovoice): on-device wake word, NLU, and speech recognition with macOS/Apple Silicon SDKs
+- [piper](https://github.com/rhasspy/piper): fast local neural TTS; ARM64 / ONNX on Apple Silicon, tiny RAM
+- [pocketsphinx](https://github.com/cmusphinx/pocketsphinx): compact HMM speech recognizer; CPU on M1
+- [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS): Alibaba TTS / voice design / cloning; official experimental MLX path on Apple Silicon; 0.6B fits 8 GB, 1.7B prefers 16 GB (Apache-2.0)
+- [RAVE](https://github.com/acids-ircam/RAVE): realtime variational autoencoder for audio; designed for local/laptop inference
+- [Real-Time-Voice-Cloning](https://github.com/CorentinJ/Real-Time-Voice-Cloning): few-shot voice cloning (encoder + synthesizer + vocoder) on M1 CPU
+- [RealTimeSTT](https://github.com/KoljaB/RealtimeSTT): low-latency local STT with VAD; CPU/MPS on Mac
+- [remiqora](https://github.com/inikolax/remiqora): local ACE-Step 1.5 + YuE2-3B music studio with an Apple Silicon DMG and Metal/MPS backends; ACE-Step on 16 GB, YuE2 `q4_0` for tighter RAM (YuE2 weights CC BY-NC 4.0)
+- [Retrieval-based-Voice-Conversion-WebUI](https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI): RVC voice conversion; M1 inference typically on CPU (MPS fallbacks) (MIT)
+- [SenseVoice](https://github.com/QwenAudio/SenseVoice): SenseVoiceSmall ASR / LID / emotion / events; ~256 MB Q8 CPU CLI on Apple Silicon (MIT)
+- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx): offline ASR, TTS, VAD, and diarization via ONNX Runtime on macOS CPU (Apache-2.0)
+- [Silero VAD](https://github.com/snakers4/silero-vad): compact voice activity detector; CPU on M1 (MIT)
+- [Sotto](https://github.com/stofll/Sotto): local-first dictation with an Apple Silicon macOS build; Whisper, Parakeet, Moonshine, SenseVoice, and related models (MIT)
+- [Spleeter](https://github.com/deezer/spleeter): 2/4/5-stem source separation; U-Net models run on M1 CPU
+- [StableAudio](https://github.com/Stability-AI/stable-audio-tools): Stable Audio Open on Apple MPS; **16 GB** M1 recommended
+- [vernacula](https://github.com/christopherthompson81/vernacula): local ONNX speech pipeline (Parakeet, Whisper, Qwen3-ASR, diarization); macOS desktop/CLI with CPU inference
+- [Vocello](https://github.com/PowerBeef/Vocello): Apple Silicon on-device TTS; faster-than-realtime on an 8 GB Mac
+- [VoiceStudio](https://github.com/debpalash/VoiceStudio): fully local voice studio (clone, TTS, dictation, dubbing) with an Apple Silicon macOS build and Metal/MPS
+- [Vosk](https://github.com/alphacep/vosk-api): offline Kaldi-based STT; small models, CPU on M1 (Apache-2.0)
+- [Whisper](https://github.com/openai/whisper): OpenAI Whisper ASR; tiny/base/small/medium and large-v3-turbo fit M1 (MIT)
+- [whisper.cpp](https://github.com/ggml-org/whisper.cpp): C/C++ Whisper with first-class Apple Silicon support (NEON, Accelerate, Metal, Core ML) (MIT)
+- [yovoice](https://github.com/leemysw/yovoice): local AI audio and music studio for macOS (TTS, cloning, songs), offline
+
+## Mac mini M6 / M5 Pro
+
+Open-source models and runtimes that run **locally** on the 2026 Mac mini. Apple ships this generation with **M6** (16 GB unified memory, configurable to 24 GB or 32 GB) or **M5 Pro** (24 GB, configurable to 48 GB or 64 GB). Every [Mac mini (M1, 2020)](#mac-mini-m1-2020) entry also runs here. On **16 GB M6**, use that 8–16 GB list; 24 GB+ M6 and every M5 Pro config unlock the higher-RAM models below. M5-class MLX runtimes such as mlx-Yue need **macOS 26.2+**. Verify quantized weights, disk, and license on each repo.
+
+- [ACE-Step-1.5](https://github.com/ace-step/ACE-Step-1.5): music foundation model with official macOS MLX scripts; the ≥24 GB tier runs XL DiT plus the 4B LM planner without offload (MIT)
+- [Audio-Flamingo-3](https://huggingface.co/nvidia/audio-flamingo-3): 8B audio-language model for speech, sound, and music; Transformers inference on Apple MPS, ~16.6 GB BF16 weights, so 24 GB+ M6 or M5 Pro (NVIDIA non-commercial weights)
+- [AudioCraft](https://github.com/facebookresearch/audiocraft): MusicGen / AudioGen; MusicGen-large (~10 GB required memory) fits 16 GB M6 and is more comfortable on 24 GB+ (MIT code; MusicGen weights CC-BY-NC 4.0)
+- [CosyVoice-MPS](https://github.com/ZoneTwelve/CosyVoice-MPS): Fun-CosyVoice 3.0 0.5B TTS / cloning fork with first-class Apple Silicon MPS inference
+- [fish-speech-mlx](https://github.com/gafiatulin/fish-speech-mlx): Fish Audio S2 Pro on Apple Silicon MLX; bf16 peak ~14.4 GB, comfortable on 24 GB+ M6 / M5 Pro (MIT code; Fish Audio Research License weights)
+- [heartlib](https://github.com/HeartMuLa/heartlib): official HeartMuLa-oss-3B song model; PyTorch MPS inference on Apple Silicon, with lazy load for tighter unified memory (Apache-2.0)
+- [heartlib-mlx](https://github.com/Acelogic/heartlib-mlx): HeartMuLa MLX port for Apple Silicon; ~11 GB for a 1-minute song at bf16, 24 GB covers ~3–4 minutes (Apache-2.0)
+- [HOT-Step-CPP](https://github.com/scragnog/HOT-Step-CPP): local GGML music studio with a macOS Metal build for ACE-Step 1.5, MiniMax-Music3, YuE2, Stable Audio 3, and HeartMuLa
+- [ianiv/YuE2](https://github.com/ianiv/YuE2): YuE2-3B local song studio on Apple Silicon MLX; 16 GB uses low-memory mode, 24 GB uses auto low-memory mode, 32 GB+ runs full speed (MIT; macOS 26.2+ on M5)
+- [MagentaRT](https://github.com/magenta/magenta-realtime): live music model with MLX on Apple Silicon; `mrt2_small` streams in real time on M6 and M5 Pro; `mrt2_base` / `mrt3_base` need Pro/Max-class bandwidth, Magenta lists M4 Pro for those larger models, and they also run offline
+- [milimomusic](https://github.com/mainza-ai/milimomusic): MiniMax Music 3 music studio with native Apple Silicon MLX; 32 GB recommended for full neural generation (Apache-2.0)
+- [mlx-audio](https://github.com/Neywa-Labs/mlx-audio): Apple Silicon MLX runtime with MiniMax Music 3 (BF16 / 8-bit / 4-bit / MXFP), Stable Audio 3, VibeVoice-ASR, and Orpheus (MIT)
+- [mlx-heartmula-swift](https://github.com/xocialize/mlx-heartmula-swift): HeartMuLa-oss-3B Swift-MLX port; default 8-bit LM + fp16 codec fits a 24 GB Mac (MIT code; Apache-2.0 weights)
+- [mlx-indextts2](https://github.com/vanch007/mlx-indextts2): IndexTTS 2.0 / 2.5 on Apple Silicon MLX with voice cloning and emotion control; 8-bit defaults, comfortable on 24 GB+ (MIT)
+- [mlx-minimax-music3](https://github.com/vanch007/mlx-minimax-music3): native MLX MiniMax Music 3; ~13 GiB weights, ~23 GiB peak on a short clip; 32 GB M6 or 48 GB+ M5 Pro is more comfortable (MiniMax-Music3 Community License)
+- [MMAudio](https://github.com/hkchengrex/MMAudio): video-to-audio / text-to-audio flow model; ~6 GB fp16, with a community Apple Silicon MPS path (MIT code; checkpoints CC-BY-NC 4.0)
+- [moshi](https://github.com/kyutai-labs/moshi): full-duplex speech-text model with official MLX; q4/q8 fit 16 GB M6, bf16 weights fit 24 GB+ (Apache-2.0 code; CC-BY 4.0 weights)
+- [remiqora](https://github.com/inikolax/remiqora): local ACE-Step 1.5 + YuE2-3B music studio with an Apple Silicon DMG; 24 GB runs YuE2 `q8_0` (~9 GB), ACE Music V1 Flash MLX 4-bit, and optional ACE-Step XL (~20 GB)
+- [stable-audio-3](https://github.com/Stability-AI/stable-audio-3): Stable Audio 3 on Apple Silicon MLX, including Small-Music / Small-SFX (~2 GB peak) and Medium (~4–5 GB peak) (Stability AI Community License)
+- [VibeVoice](https://github.com/microsoft/VibeVoice): Microsoft long-form ASR; official Gradio path auto-detects Apple MPS, and 7B FP16/BF16 uses ~17 GB so 32 GB M6 or M5 Pro is the comfortable floor (MIT)
+- [vibevoice-mlx](https://github.com/gafiatulin/vibevoice-mlx): VibeVoice 1.5B / 7B TTS on Apple Silicon MLX; 7B fp16 peak ~21.7 GB, int8 ~14.9 GB, so 16 GB M6 for int8 and 24 GB+ for fp16 (MIT code; MIT weights)
+- [Whisper](https://github.com/openai/whisper): OpenAI Whisper ASR; `large` needs ~10 GB and fits 16 GB M6; `large-v3` is comfortable on 24 GB+ (MIT)
+- [Woosh](https://github.com/SonyResearch/Woosh): Sony AI sound-effect foundation model; official test scripts auto-select Apple MPS (MIT code; CC-BY-NC weights)
 
 # Latency
 
