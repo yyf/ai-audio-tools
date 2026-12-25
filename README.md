@@ -65,6 +65,7 @@ Emerging and popular AI audio pipelines that chain or orchestrate models for rea
 - [voice-ai](https://github.com/rapidaai/voice-ai): Rapida is an open-source, end-to-end voice AI orchestration platform for building real-time conversational voice agents with audio streaming, STT, TTS, VAD, multi-channel integration, agent state management, and observability
 - [voiceblender](https://github.com/VoiceBlender/voiceblender): A programmable Voice AI platform: SIP and WebRTC call control, multi-party mixing, recording, TTS/STT, and pluggable AI agents (ElevenLabs, VAPI, Pipecat, Deepgram) — all driven through a REST API, webhooks, and a WebSocket event stream
 
+- [OpenVideoHarness](https://github.com/ZLHad/OpenVideoHarness): A controllable workflow for making videos with code, open source: say one sentence, a coding agent (Claude Code, Codex) writes the code and renders the film, and you direct every step in a visual Studio. 用代码做视频的一套可控工作流：说一句话，agent 写代码出片；每一步看得见、改得动、能重做，你在 Studio 里当导演。
 # LoRA
 
 Popular and emerging LoRA / PEFT adapters and fine-tunes for AI audio, speech, and music applications. Daily scout fills this section when matches appear.
@@ -136,6 +137,9 @@ AI audio, video, and multimodal models and runtimes that run **locally** on reso
 - [yovoice](https://github.com/leemysw/yovoice): Open-source local AI audio & music studio for macOS and Windows — TTS, voice cloning, songs with lyrics, and multi-track scores, 100% offline
 - [YuE2-Studio](https://github.com/timoncool/YuE2-Studio): Local AI song generator with an editable score — YuE2 on your GPU: full songs with vocals, sheet music, covers, exact replay. Native Windows app, no Python, installer with auto-update
 
+- [unsloth](https://github.com/unslothai/unsloth) (MLX · macOS): Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more
+- [hex](https://github.com/anomalyco/hex) (unknown · Linux / Windows): Local voice dictation for mac, windows and linux
+- [dictate](https://github.com/0xbrando/dictate) (MLX · macOS): Push-to-talk voice dictation for macOS. 100% local, free, open source. Apple Silicon MLX. No cloud, no subscription
 ## MacBook Pro M1
 
 Open-source models and runtimes that run **locally** on a MacBook Pro with the original **M1** (Apple Silicon). Use Metal, MLX, Core ML, MPS, or CPU. Target **8–16 GB** unified memory: 8 GB covers Whisper-class ASR and small TTS; 16 GB is the practical floor for song generation and larger TTS. Entries below are drawn from this README plus GitHub projects with a documented Apple Silicon, macOS, or CPU path that fits that RAM budget. Verify quantized weights, disk, and license on each repo.
@@ -417,6 +421,7 @@ Open-source audio / music / speech models organized by architecture family. Dail
 - [wavenet](https://github.com/ibab/tensorflow-wavenet): WaveNet dilated causal convolution speech / audio model
 - [YuE](https://github.com/multimodal-art-projection/YuE): two-stage LLaMA-style autoregressive lyrics-to-song foundation model
 
+- [ai-music-studio](https://github.com/pierrecinema/ai-music-studio) (Autoregressive): Free, open-source AI music studio and DAW for Windows. Make songs, seamless loops and stems with AI on your own PC (ACE-Step, MusicGen, Demucs), then arrange them in a full studio with mixer, piano roll and automation. Runs on CPU, NVIDIA, AMD and Intel. No account, no subscription
 ## Flow
 
 - [ACE-Step-1.5](https://github.com/ace-step/ACE-Step-1.5): hybrid LM planner + DiT synthesizer trained with flow matching
@@ -569,6 +574,7 @@ Open-source audio / music / speech models organized by architecture family. Dail
 - [USS](https://github.com/bytedance/uss): This is the PyTorch implementation of the Universal Source Separation with Weakly labelled Data
 - [Woosh](https://github.com/SonyResearch/Woosh): Public release of the Sound Effect Foundation model by Sony AI
 
+- [uvrstem](https://github.com/marrionesa/uvrstem): UVR Stem: desktop audio source separation with a Rust processing engine
 ## Generation
 
 - [ai-dj](https://github.com/innermost47/ai-dj): AI music generation for live performance - Standalone (Ableton Link) + VST3/AU. 8 tracks, 9 AI models. It occasionally hallucinates. Not a song generator - you still have to do the work. Stay human
@@ -614,6 +620,7 @@ Open-source audio / music / speech models organized by architecture family. Dail
 - [Vision2Audio](https://github.com/Xiaohao-Liu/Awesome-Vison2Audio): A curated list of Vision (video/image) to Audio Generation
 - [WaveGAN](https://github.com/chrisdonahue/wavegan): WaveGAN: Learn to synthesize raw audio with generative adversarial networks
 
+- [musicmakerunlimited-utility](https://github.com/canimibo0-max/musicmakerunlimited-utility): Filter loops by genre and arrange layered tracks in MusicMakerUnlimited Utility
 # Speech
 
 ## Model
@@ -677,3 +684,6 @@ Open-source audio / music / speech models organized by architecture family. Dail
 - [TTS-arxiv-daily](https://github.com/liutaocode/TTS-arxiv-daily?tab=readme-ov-file): Automatically Update Text-to-speech (TTS) Papers Daily using Github Actions (Update Every 12th hours)
 - [tts-generation-webui](https://github.com/rsxdalv/tts-generation-webui): TTS Generation Web UI (Bark, MusicGen + AudioGen, Tortoise, RVC, Vocos, Demucs, SeamlessM4T, MAGNet)
 - [wavenet](https://github.com/ibab/tensorflow-wavenet): A TensorFlow implementation of DeepMind's WaveNet paper
+- [TTS-Audio-Suite](https://github.com/diodiogod/TTS-Audio-Suite): A ComfyUI custom node integration for local multi-engine multi-language Text-to-Speech and Voice Conversion. Supports: RVC, Echo-TTS, Qwen3-TTS, Cozy Voice 3, Step Audio EditX, IndexTTS-2, Chatterbox (classic and multilingual), F5-TTS, Higgs Audio 2, 3, and VibeVoice with unlimited text length, SRT timing, Character support, and many audio tools
+- [any-audio](https://github.com/cloudoyx/any-audio): Agent-led audio production toolkit: sampled instruments, timeline-based arranging, sound effects, TTS, multitrack mixing, and video muxing
+- [jarvis-ai-assistant](https://github.com/AnubhavChaturvedi-GitHub/jarvis-ai-assistant): Talk to your Windows PC: a Python voice assistant that opens apps and websites, presses keys, sets alarms and answers out loud. From 2024, with an honest list of what works today and what needs repair
