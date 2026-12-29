@@ -92,6 +92,7 @@ Popular and emerging LoRA / PEFT adapters and fine-tunes for AI audio, speech, a
 - [voicehub](https://github.com/kadirnar/voicehub): unified speech inference and training API with native LoRA support for Qwen3-TTS and Chatterbox (Apache-2.0)
 - [Whisper-Finetune](https://github.com/yeyupiaoling/Whisper-Finetune): PEFT LoRA and AdaLoRA fine-tuning for Whisper ASR (tiny through large-v3-turbo) with adapter merging and CTranslate2/GGML export (Apache-2.0)
 
+- [guaardvark](https://github.com/guaardvark/guaardvark): Self-hosted AI studio on your own GPU: chat with your files (RAG), screen and browser agents, coding swarms, LoRA training, an MCP server for Claude Code and Cursor, and local video, image, music and voice generation. No telemetry
 # Local
 
 AI audio, video, and multimodal models and runtimes that run **locally** on resource-constrained hardware (macOS, Apple Silicon / MLX, CPU or quantized, consumer GPU, edge devices) — not cloud server farms. Prefer on-device / offline tools; verify accelerator, OS, and RAM/disk requirements in each README.
@@ -136,6 +137,9 @@ AI audio, video, and multimodal models and runtimes that run **locally** on reso
 - [yovoice](https://github.com/leemysw/yovoice): Open-source local AI audio & music studio for macOS and Windows — TTS, voice cloning, songs with lyrics, and multi-track scores, 100% offline
 - [YuE2-Studio](https://github.com/timoncool/YuE2-Studio): Local AI song generator with an editable score — YuE2 on your GPU: full songs with vocals, sheet music, covers, exact replay. Native Windows app, no Python, installer with auto-update
 
+- [unsloth](https://github.com/unslothai/unsloth) (MLX · macOS): Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more
+- [hex](https://github.com/anomalyco/hex) (unknown · Linux / Windows): Local voice dictation for mac, windows and linux
+- [NarrateClaude](https://github.com/nicedreamzapp/NarrateClaude) (unknown · macOS / Linux / Windows): Hands-free voice loop for Claude Code on macOS, Linux and Windows. Whisper.cpp transcribes you on your own machine, then it talks back in a cloned voice. Continuous listening, zero cloud. Originally built to drive claude-code-local
 ## MacBook Pro M1
 
 Open-source models and runtimes that run **locally** on a MacBook Pro with the original **M1** (Apple Silicon). Use Metal, MLX, Core ML, MPS, or CPU. Target **8–16 GB** unified memory: 8 GB covers Whisper-class ASR and small TTS; 16 GB is the practical floor for song generation and larger TTS. Entries below are drawn from this README plus GitHub projects with a documented Apple Silicon, macOS, or CPU path that fits that RAM budget. Verify quantized weights, disk, and license on each repo.
@@ -417,6 +421,8 @@ Open-source audio / music / speech models organized by architecture family. Dail
 - [wavenet](https://github.com/ibab/tensorflow-wavenet): WaveNet dilated causal convolution speech / audio model
 - [YuE](https://github.com/multimodal-art-projection/YuE): two-stage LLaMA-style autoregressive lyrics-to-song foundation model
 
+- [ai-music-studio](https://github.com/pierrecinema/ai-music-studio) (Autoregressive): Free, open-source AI music studio and DAW for Windows. Make songs, seamless loops and stems with AI on your own PC (ACE-Step, MusicGen, Demucs), then arrange them in a full studio with mixer, piano roll and automation. Runs on CPU, NVIDIA, AMD and Intel. No account, no subscription
+- [musicgen-forge](https://github.com/FurhanShaikh/musicgen-forge) (Autoregressive): AI MusicGen Trainer Studio 2026: Build Custom Audio Models Without Coding
 ## Flow
 
 - [ACE-Step-1.5](https://github.com/ace-step/ACE-Step-1.5): hybrid LM planner + DiT synthesizer trained with flow matching
@@ -569,6 +575,7 @@ Open-source audio / music / speech models organized by architecture family. Dail
 - [USS](https://github.com/bytedance/uss): This is the PyTorch implementation of the Universal Source Separation with Weakly labelled Data
 - [Woosh](https://github.com/SonyResearch/Woosh): Public release of the Sound Effect Foundation model by Sony AI
 
+- [uvrstem](https://github.com/marrionesa/uvrstem): UVR Stem: desktop audio source separation with a Rust processing engine
 ## Generation
 
 - [ai-dj](https://github.com/innermost47/ai-dj): AI music generation for live performance - Standalone (Ableton Link) + VST3/AU. 8 tracks, 9 AI models. It occasionally hallucinates. Not a song generator - you still have to do the work. Stay human
@@ -650,6 +657,7 @@ Open-source audio / music / speech models organized by architecture family. Dail
 - [speechbrain](https://speechbrain.github.io/): an open-source and all-in-one conversational AI toolkit based on PyTorch
 - [Whisper](https://github.com/openai/whisper): a multitasking model that can perform multilingual speech recognition, speech translation, and language identification
 
+- [Murmur](https://github.com/mattmartinez/Murmur): Background dictation for Hyprland, KDE, GNOME, and X11 desktops, built in Blood
 ## Production
 
 - [Descript audio codec](https://github.com/descriptinc/descript-audio-codec): State-of-the-art audio codec with 90x compression factor. Supports 44.1kHz, 24kHz, and 16kHz mono/stereo audio
@@ -677,3 +685,6 @@ Open-source audio / music / speech models organized by architecture family. Dail
 - [TTS-arxiv-daily](https://github.com/liutaocode/TTS-arxiv-daily?tab=readme-ov-file): Automatically Update Text-to-speech (TTS) Papers Daily using Github Actions (Update Every 12th hours)
 - [tts-generation-webui](https://github.com/rsxdalv/tts-generation-webui): TTS Generation Web UI (Bark, MusicGen + AudioGen, Tortoise, RVC, Vocos, Demucs, SeamlessM4T, MAGNet)
 - [wavenet](https://github.com/ibab/tensorflow-wavenet): A TensorFlow implementation of DeepMind's WaveNet paper
+- [TTS-Audio-Suite](https://github.com/diodiogod/TTS-Audio-Suite): A ComfyUI custom node integration for local multi-engine multi-language Text-to-Speech and Voice Conversion. Supports: RVC, Echo-TTS, Qwen3-TTS, Cozy Voice 3, Step Audio EditX, IndexTTS-2, Chatterbox (classic and multilingual), F5-TTS, Higgs Audio 2, 3, and VibeVoice with unlimited text length, SRT timing, Character support, and many audio tools
+- [any-audio](https://github.com/cloudoyx/any-audio): Agent-led audio production toolkit: sampled instruments, timeline-based arranging, sound effects, TTS, multitrack mixing, and video muxing
+- [OpenTV](https://github.com/RetroBunn/OpenTV): Centigram's TruVoice text-to-speech system, rebuilt in portable C
