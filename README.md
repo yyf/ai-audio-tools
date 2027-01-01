@@ -127,6 +127,7 @@ AI audio, video, and multimodal models and runtimes that run **locally** on reso
 - [remiqora](https://github.com/inikolax/remiqora): Local AI music studio unifying ACE-Step 1.5 and YuE2-3B in one Vue interface — text-to-music generation, stem separation, MIDI transcription, and LoRA fine-tuning, with a built-in multitrack DAW
 - [Sotto](https://github.com/stofll/Sotto): Free, open-source, local-first voice dictation for Windows and macOS. Offline speech-to-text with Whisper, Parakeet and GigaAM. Dictate into any app with a hotkey
 - [speech-android](https://github.com/soniqo/speech-android): On-device speech SDK for Android — ASR, TTS, VAD, and noise cancellation powered by ONNX Runtime with Qualcomm NNAPI acceleration
+- [stem-fission](https://github.com/facebookresearch/stem-fission): Meta FAIR four-stem music source separation (vocals, drums, bass, other) plus vocal dereverb; CUDA when available, otherwise CPU, with `--device mps` on Apple Silicon (MIT)
 - [typewhisper-win](https://github.com/TypeWhisper/typewhisper-win): TypeWhisper for Windows - Local speech-to-text with translation
 - [vernacula](https://github.com/christopherthompson81/vernacula): ONNX speech pipeline library for ASR (diarization, VAD), and TTS
 - [vocalinux](https://github.com/VocaHQ/vocalinux): Free, open-source, 100% offline voice dictation for Linux. Speak and type anywhere via whisper.cpp, Whisper & VOSK engines, GPU-accelerated, works on X11 + Wayland!
@@ -209,6 +210,7 @@ Open-source models and runtimes that run **locally** on a MacBook Pro with the o
 - [Sotto](https://github.com/stofll/Sotto): local-first dictation with an Apple Silicon macOS build; Whisper, Parakeet, Moonshine, SenseVoice, and related models (MIT)
 - [Spleeter](https://github.com/deezer/spleeter): 2/4/5-stem source separation; U-Net models run on M1 CPU
 - [StableAudio](https://github.com/Stability-AI/stable-audio-tools): Stable Audio Open on Apple MPS; **16 GB** M1 recommended
+- [stem-fission](https://github.com/facebookresearch/stem-fission): Meta FAIR four-stem source separation; `v1-Small` (~4 GB bf16) for 8–16 GB, `v1-Large` (~7 GB bf16) prefers 16 GB. Pass `--device mps` on Apple Silicon; CLI defaults to CPU without CUDA (MIT)
 - [vernacula](https://github.com/christopherthompson81/vernacula): local ONNX speech pipeline (Parakeet, Whisper, Qwen3-ASR, diarization); macOS desktop/CLI with CPU inference
 - [Vocello](https://github.com/PowerBeef/Vocello): Apple Silicon on-device TTS; faster-than-realtime on an 8 GB Mac
 - [VoiceStudio](https://github.com/debpalash/VoiceStudio): fully local voice studio (clone, TTS, dictation, dubbing) with an Apple Silicon macOS build and Metal/MPS
@@ -240,6 +242,7 @@ Open-source models and runtimes that run **locally** on a 2026 14- or 16-inch Ma
 - [moshi](https://github.com/kyutai-labs/moshi): full-duplex speech-text model with official MLX; bf16 weights are available alongside q4/q8, and 24 GB+ holds the larger checkpoints (Apache-2.0 code; CC-BY 4.0 weights)
 - [remiqora](https://github.com/inikolax/remiqora): local ACE-Step 1.5 + YuE2-3B music studio with an Apple Silicon DMG; 24 GB runs YuE2 `q8_0` (~9 GB), ACE Music V1 Flash MLX 4-bit, and optional ACE-Step XL (~20 GB)
 - [stable-audio-3](https://github.com/Stability-AI/stable-audio-3): Stable Audio 3 on Apple Silicon MLX, including Small-Music / Small-SFX (~2 GB peak) and Medium (~4–5 GB peak) (Stability AI Community License)
+- [stem-fission](https://github.com/facebookresearch/stem-fission): Meta FAIR four-stem source separation and vocal dereverb; `v1-Large` / `dereverb-v1-Large` (~7 GB bf16) fit 24 GB+ M5 Pro / Max. Pass `--device mps`; set bf16 in Python for Apple GPU (MIT)
 - [VibeVoice](https://github.com/microsoft/VibeVoice): Microsoft long-form ASR; official Gradio path auto-detects Apple MPS, and 7B FP16/BF16 uses ~17 GB so 32 GB is the comfortable floor (MIT)
 - [vibevoice-mlx](https://github.com/gafiatulin/vibevoice-mlx): VibeVoice 1.5B / 7B TTS on Apple Silicon MLX; 7B fp16 peak ~21.7 GB, int8 ~14.9 GB, so 24 GB+ for fp16 (MIT code; MIT weights)
 - [Whisper](https://github.com/openai/whisper): OpenAI Whisper ASR; `large` needs ~10 GB and `large-v3` fits 24 GB+ M5 Pro / Max (MIT)
@@ -319,6 +322,7 @@ Open-source models and runtimes that run **locally** on the 2020 Mac mini with t
 - [Sotto](https://github.com/stofll/Sotto): local-first dictation with an Apple Silicon macOS build; Whisper, Parakeet, Moonshine, SenseVoice, and related models (MIT)
 - [Spleeter](https://github.com/deezer/spleeter): 2/4/5-stem source separation; U-Net models run on M1 CPU
 - [StableAudio](https://github.com/Stability-AI/stable-audio-tools): Stable Audio Open on Apple MPS; **16 GB** M1 recommended
+- [stem-fission](https://github.com/facebookresearch/stem-fission): Meta FAIR four-stem source separation; `v1-Small` (~4 GB bf16) for 8–16 GB, `v1-Large` (~7 GB bf16) prefers 16 GB. Pass `--device mps` on Apple Silicon; CLI defaults to CPU without CUDA (MIT)
 - [vernacula](https://github.com/christopherthompson81/vernacula): local ONNX speech pipeline (Parakeet, Whisper, Qwen3-ASR, diarization); macOS desktop/CLI with CPU inference
 - [Vocello](https://github.com/PowerBeef/Vocello): Apple Silicon on-device TTS; faster-than-realtime on an 8 GB Mac
 - [VoiceStudio](https://github.com/debpalash/VoiceStudio): fully local voice studio (clone, TTS, dictation, dubbing) with an Apple Silicon macOS build and Metal/MPS
@@ -350,6 +354,7 @@ Open-source models and runtimes that run **locally** on the 2026 Mac mini. Apple
 - [moshi](https://github.com/kyutai-labs/moshi): full-duplex speech-text model with official MLX; q4/q8 fit 16 GB M6, bf16 weights fit 24 GB+ (Apache-2.0 code; CC-BY 4.0 weights)
 - [remiqora](https://github.com/inikolax/remiqora): local ACE-Step 1.5 + YuE2-3B music studio with an Apple Silicon DMG; 24 GB runs YuE2 `q8_0` (~9 GB), ACE Music V1 Flash MLX 4-bit, and optional ACE-Step XL (~20 GB)
 - [stable-audio-3](https://github.com/Stability-AI/stable-audio-3): Stable Audio 3 on Apple Silicon MLX, including Small-Music / Small-SFX (~2 GB peak) and Medium (~4–5 GB peak) (Stability AI Community License)
+- [stem-fission](https://github.com/facebookresearch/stem-fission): Meta FAIR four-stem source separation and vocal dereverb; `v1-Large` / `dereverb-v1-Large` (~7 GB bf16) fit 24 GB+ M6 or M5 Pro. Pass `--device mps`; set bf16 in Python for Apple GPU (MIT)
 - [VibeVoice](https://github.com/microsoft/VibeVoice): Microsoft long-form ASR; official Gradio path auto-detects Apple MPS, and 7B FP16/BF16 uses ~17 GB so 32 GB M6 or M5 Pro is the comfortable floor (MIT)
 - [vibevoice-mlx](https://github.com/gafiatulin/vibevoice-mlx): VibeVoice 1.5B / 7B TTS on Apple Silicon MLX; 7B fp16 peak ~21.7 GB, int8 ~14.9 GB, so 16 GB M6 for int8 and 24 GB+ for fp16 (MIT code; MIT weights)
 - [Whisper](https://github.com/openai/whisper): OpenAI Whisper ASR; `large` needs ~10 GB and fits 16 GB M6; `large-v3` is comfortable on 24 GB+ (MIT)
@@ -461,6 +466,7 @@ Open-source audio / music / speech models organized by architecture family. Dail
 - [Retrieval-based-Voice-Conversion-WebUI](https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI): retrieval-based singing / speech voice conversion
 - [Sci-Phi](https://sci-phi-audio.github.io/demo/): LLM spatial-audio descriptor
 - [Spleeter](https://github.com/deezer/spleeter): U-Net music source separation
+- [stem-fission](https://github.com/facebookresearch/stem-fission): Mel-Band RoFormer music source separation conditioned on frozen PupuM2D embeddings
 - [USS](https://github.com/bytedance/uss): universal source separation with weakly labelled data
 - [Wavmark](https://github.com/wavmark/wavmark): neural audio watermarking model
 - [Whisper](https://github.com/openai/whisper): encoder-decoder transformer for ASR, translation, and language ID
@@ -564,6 +570,7 @@ Open-source audio / music / speech models organized by architecture family. Dail
 - [milimomusic](https://github.com/mainza-ai/milimomusic): Open-source AI music generation, neural transcription, multitrack DAW, stem separation, and music video studio powered by MiniMax Music 3
 - [OpenVINO](https://github.com/intel/openvino-plugins-ai-audacity/tree/main): OpenVINO AI effects for Audacity (Windows, Linux)
 - [Spleeter](https://github.com/deezer/spleeter): Deezer source separation library including pretrained models
+- [stem-fission](https://github.com/facebookresearch/stem-fission): Meta FAIR music source separation into vocals, drums, bass, and other, plus a vocal dereverb model (MIT)
 - [TuneFlow](https://github.com/tuneflow/tuneflow-py): TuneFlow is a next-gen DAW that aims to boost music making productivity through the power of AI
 - [USS](https://github.com/bytedance/uss): This is the PyTorch implementation of the Universal Source Separation with Weakly labelled Data
 - [Woosh](https://github.com/SonyResearch/Woosh): Public release of the Sound Effect Foundation model by Sony AI
